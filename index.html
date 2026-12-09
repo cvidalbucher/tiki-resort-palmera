@@ -388,6 +388,13 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .jzg{position:relative;width:50px;height:56px;display:block}.jzg i{position:absolute;left:9px;bottom:2px;width:30px;height:40px;border-radius:4px 4px 10px 10px;border:3px solid #3b200d;box-shadow:inset 4px 0 0 rgba(255,255,255,.45)}
 .jzg img,.jzg b{position:absolute;right:-4px;top:-2px;width:26px;height:26px;font-size:20px;line-height:26px}
 @media(max-width:520px){.jzr{grid-template-columns:44px 1fr}.jza{grid-column:1/-1;justify-items:stretch;text-align:left}.jzbar{width:100%}}
+
+.jzim{width:50px;height:56px;object-fit:contain;filter:drop-shadow(0 2px 1px rgba(0,0,0,.25))}
+.jzok{display:flex;align-items:center;gap:4px}.jzok img{width:28px;height:28px}
+.jzt2{display:inline-flex;align-items:center;gap:3px;flex-wrap:wrap;justify-content:flex-end}.jzt2 img{width:16px;height:16px;object-fit:contain}
+.jzgo{display:inline-flex;align-items:center;gap:4px}.jzgo img{width:22px;height:26px;object-fit:contain;margin-left:-4px}
+.jzhd{display:grid;grid-template-columns:56px 1fr auto;gap:10px;align-items:center;text-align:left;margin:0 0 10px}.jzhd img{width:56px}.jzhd p{margin:0;font-weight:800;font-size:14px}
+.jzfr{display:flex;align-items:center;gap:4px;font:400 20px "Lilita One";color:#7a3b1c}.jzfr img{width:44px!important}
 </style>
 <script>
 {
@@ -568,7 +575,7 @@ function showCtx(bb){CTXB=bb;const it=IT[bb.id],u=bu(bb),up=!!UPN[bb.id],back=Ma
   const ic=(c,t)=>`<i style="background:${c}">${t}</i>`;
   $('ctx').innerHTML=`<h3>${bname(bb)}<span class="lvl">${up?`Nivel ${u+1} de ${maxU(bb)}`:'Decoración'}${bz?' · en obras':''}</span></h3>
    <button id="cUp" ${up&&(u<maxU(bb)-1||bz)?'':'disabled'}>${ic('#5fae2e','★')}${bz?'Ver obra':u>=maxU(bb)-1&&up?'Nivel máximo':up?'Mejorar':'No se mejora'}</button>
-   ${bb.id==='juice'?`<button id="cJz">${ic('#ff9f1c','🥤')}Recetas de zumo${S.jz&&S.jz.r&&S.jz.r.end<=Date.now()?' · ¡lista!':''}</button>`:''}
+   ${bb.id==='juice'?`<button id="cJz"><i style="background:#fff4dc url(ui/jz_book.webp) center/90% no-repeat"></i>Recetas de zumo${S.jz&&S.jz.r&&S.jz.r.end<=Date.now()?' · ¡lista!':''}</button>`:''}
    <button id="cIn">${ic('#e2b64e','i')}Información</button>
    <button id="cMv">${ic('#118ab2','✥')}Mover</button>
    <button id="cRo">${ic('#c77dff','↻')}Rotar</button>
@@ -1161,16 +1168,15 @@ function showWork(k){const w=WK[k],on=wOn(k),port=`ui/${w.pre}_portrait.webp`;
 const jzMax=()=>S.b.filter(b=>b.id==='juice').reduce((m,b)=>Math.max(m,bu(b)+1),0);
 function jzTick(){const z=jzS();if(z.r&&z.r.end<=Date.now()){const j=JZ.find(x=>x.id===z.r.id);z.r=null;if(j&&!z.k.includes(j.id)){z.k.push(j.id);S.jzN=(S.jzN||0)+1;toast(`¡Nueva receta: ${j.n}! Tus puestos de zumos ganan más`);save();if($('jzList'))showJuice()}}}
 setInterval(jzTick,2000);
-function jzIcon(j){const fr={orange:'sprites/fr_orange.webp',banana:'sprites/fr_banana.webp',mango:'sprites/fr_mango.webp'}[j.fr];
-  return `<span class="jzg"><i style="background:${j.col}"></i>${fr?`<img src="${fr}" alt="">`:j.fr==='coco'?'<b>🥥</b>':j.fr==='pina'?'<b>🍍</b>':'<b>🌈</b>'}</span>`}
+function jzIcon(j,lock){return `<img class="jzim" src="ui/${lock?'jz_lock':'jz_'+j.id}.webp" alt="">`}
 function showJuice(){jzTick();const z=jzS(),lv=jzMax();
   const row=j=>{const known=z.k.includes(j.id),res=z.r&&z.r.id===j.id,lock=lv<j.need,c=j.cost;
-    let act;if(known)act=`<span class="jzok">✓ En la carta</span>`;
-    else if(res){const left=Math.max(0,z.r.end-Date.now()),pct=100-left/(j.t*1e3)*100,sk=Math.max(1,Math.ceil(left/60000));act=`<div class="jzbar"><i style="width:${pct}%"></i></div><small>Faltan ${fmtT(left)}</small><button class="b3 g" data-fast="${sk}" style="font-size:13px">Terminar ya · ${sk} 🐚</button>`}
+    let act;if(known)act=`<span class="jzok"><img src="ui/jz_ok.webp" alt="">En la carta</span>`;
+    else if(res){const left=Math.max(0,z.r.end-Date.now()),pct=100-left/(j.t*1e3)*100,sk=Math.max(1,Math.ceil(left/60000));act=`<div class="jzbar"><i style="width:${pct}%"></i></div><small class="jzt2"><img src="ui/jz_hour.webp" alt="">Faltan ${fmtT(left)}</small><button class="b3 g" data-fast="${sk}" style="font-size:13px">Terminar ya · ${sk} 🐚</button>`}
     else if(lock)act=`<span class="jzlk">🔒 Mejora el puesto a nivel ${j.need}</span>`;
-    else{const can=!z.r&&S.fruit>=(c.f||0)&&S.coins>=(c.c||0)&&S.shells>=(c.sh||0);act=`<small>${c.f} fruta · ${c.c} monedas${c.sh?` · ${c.sh} conchas`:''} · ${fmtT(j.t*1e3)}</small><button class="b3 g" data-res="${j.id}" ${can?'':'disabled'} style="font-size:14px">${z.r?'Ya investigas otra':'Investigar'}</button>`}
-    return `<div class="jzr${known?' kn':''}">${jzIcon(j)}<div class="jzt"><b>${j.n}</b><small>${j.b?`+${Math.round(j.b*100)} % monedas en tus puestos de zumos`:'La receta de la casa'}</small></div><div class="jza">${act}</div></div>`};
-  modal(`<h2>Recetas de zumo</h2><p style="margin:0 0 8px;font-weight:800">Investiga recetas nuevas: tus puestos de zumos usan siempre la mejor y ganan más monedas. Ahora: <span style="color:#3f9a1c">+${Math.round(jzBonus()*100)} %</span> · Tienes ${S.fruit} de fruta.</p><div class="jzl" id="jzList">${JZ.map(row).join('')}</div>`);
+    else{const can=!z.r&&S.fruit>=(c.f||0)&&S.coins>=(c.c||0)&&S.shells>=(c.sh||0);act=`<small class="jzt2">${c.f} fruta · ${c.c} monedas${c.sh?` · ${c.sh} conchas`:''} · <img src="ui/jz_hour.webp" alt="">${fmtT(j.t*1e3)}</small><button class="b3 g jzgo" data-res="${j.id}" ${can?'':'disabled'} style="font-size:14px"><img src="ui/jz_blender.webp" alt="">${z.r?'Ya investigas otra':'Investigar'}</button>`}
+    return `<div class="jzr${known?' kn':''}">${jzIcon(j,lock&&!known)}<div class="jzt"><b>${j.n}</b><small>${j.b?`+${Math.round(j.b*100)} % monedas en tus puestos de zumos`:'La receta de la casa'}</small></div><div class="jza">${act}</div></div>`};
+  modal(`<h2>Recetas de zumo</h2><div class="jzhd"><img src="ui/jz_book.webp" alt=""><p>Investiga recetas nuevas: tus puestos de zumos usan siempre la mejor y ganan más monedas. Ahora: <span style="color:#3f9a1c">+${Math.round(jzBonus()*100)} %</span></p><span class="jzfr"><img src="ui/jz_basket.webp" alt="">${S.fruit}</span></div><div class="jzl" id="jzList">${JZ.map(row).join('')}</div>`);
   $('parch').style.width='min(640px,100%)';
   $('parch').querySelectorAll('[data-res]').forEach(b=>b.onclick=()=>{const j=JZ.find(x=>x.id===b.dataset.res),c=j.cost;if(z.r||S.fruit<(c.f||0)||S.coins<(c.c||0)||S.shells<(c.sh||0)){toast('No tienes lo necesario');return}S.fruit-=c.f||0;S.coins-=c.c||0;S.shells-=c.sh||0;z.r={id:j.id,end:Date.now()+j.t*1e3};save();hud();toast(`Investigando: ${j.n}`);showJuice()});
   $('parch').querySelectorAll('[data-fast]').forEach(b=>b.onclick=()=>{const n=+b.dataset.fast;if(S.shells<n){toast('No tienes conchas suficientes');return}S.shells-=n;z.r.end=Date.now();save();hud();jzTick()});
