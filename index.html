@@ -956,54 +956,61 @@ const CARVE_CD=2*3600e3;
 const carveLeft=()=>Math.max(0,(S.carveT||0)+CARVE_CD-Date.now());
 const fmtT=ms=>{const m=Math.ceil(ms/60000);return m>=60?`${Math.floor(m/60)} h ${m%60} min`:`${m} min`};
 function showCarve(){
-  if(carveLeft()>0){modal(`<h2>Taller tiki</h2><img src="sprites/totem2_0.webp" alt="" style="height:110px"><p style="font-weight:800">Tus herramientas se están afilando.<br>Podrás tallar otro tiki en <b>${fmtT(carveLeft())}</b>.</p><div class="btns"><button class="b3 g" id="cvOk">Vale</button></div>`);$('cvOk').onclick=closeM;return}
-  modal(`<h2>Taller tiki</h2><p style="margin:0 0 8px;font-weight:800">Pulsa cuando la gubia esté en la zona <span style="color:#3f9a1c">verde</span> para tallar. ¡En la <span style="color:#c98a00">dorada</span> es un golpe perfecto! Tres fallos y el tiki se rompe. (También puedes tocar la madera o pulsar espacio.)</p>
-  <canvas id="cvc" width="560" height="380" style="width:100%;max-width:560px;border-radius:14px;background:radial-gradient(circle at 50% 40%,#fff8e4,#f1d9a6);touch-action:manipulation;cursor:pointer"></canvas>
+  if(carveLeft()>0){modal(`<h2>Taller tiki</h2><img src="ui/mg_half.webp" alt="" style="height:130px"><p style="font-weight:800">Tus herramientas se están afilando.<br>Podrás tallar otro tiki en <b>${fmtT(carveLeft())}</b>.</p><div class="btns"><button class="b3 g" id="cvOk">Vale</button></div>`);$('cvOk').onclick=closeM;return}
+  modal(`<h2>Taller tiki</h2><p style="margin:0 0 8px;font-weight:800">Pulsa cuando la gubia esté en la zona <span style="color:#3f9a1c">verde</span> para tallar. ¡En la <span style="color:#c98a00">dorada</span> es un golpe perfecto! Tres fallos y el tiki se rompe.</p>
+  <canvas id="cvc" width="560" height="440" style="width:100%;max-width:560px;border-radius:14px;background:radial-gradient(circle at 50% 35%,#fff8e4,#f1d9a6);touch-action:manipulation;cursor:pointer"></canvas>
   <div class="btns" style="margin-top:10px"><button class="b3 g" id="cvHit">¡Tallar!</button></div>`);
   $('parch').style.width='min(640px,100%)';S.carveT=Date.now();save();carveUI();
-  const cv=$('cvc'),c=cv.getContext('2d'),W=cv.width,H=cv.height,id=pick(['totem','totem2','totem3']),im=sprOf(id,0);
-  const N=8;let hit=0,pts=0,miss=0,pos=0,dir=1,speed=.75,done=false,fx=[],cracks=[],flash=null,last=performance.now(),zone=newZone(),raf;
+  const ld=n=>{const i=new Image();i.src=`ui/${n}.webp`;return i};
+  const I={log:ld('mg_log'),half:ld('mg_half'),done:ld('mg_done'),broken:ld('mg_broken'),chisel:ld('mg_chisel'),mallet:ld('mg_mallet'),bench:ld('mg_bench'),bar:ld('mg_bar'),chips:[1,2,3,4,5].map(k=>ld('mg_chip'+k))};
+  const ok=i=>i.complete&&i.naturalWidth;
+  const cv=$('cvc'),c=cv.getContext('2d'),W=cv.width,H=cv.height;
+  const N=8;let hit=0,pts=0,miss=0,pos=0,dir=1,speed=.75,done=false,broke=false,fx=[],cracks=[],flash=null,swing=0,last=performance.now(),zone=newZone(),raf;
   function newZone(){const g=Math.max(.13,.24-hit*.014),p=g*.32,cx=.2+Math.random()*.6;return {a:cx-g/2,b:cx+g/2,pa:cx-p/2,pb:cx+p/2}}
-  const bx=W/2-80,by=24,bw=160,bh=250;
+  // layout
+  const benchW=250,benchH=benchW*256/277,benchX=W/2-benchW/2,benchY=H-66-benchH;
+  const logH=200,logW=logH*147/274,logX=W/2-logW/2-10,logY=benchY+benchH*.42-logH;
+  function img(i,x,y,w,h){if(ok(i))c.drawImage(i,x,y,w,h)}
+  function reveal(i,frac){if(!ok(i)||frac<=0)return;const w=logH*i.width/i.height;c.save();c.beginPath();c.rect(W/2-w/2-10-4,logY-6,w+8,(logH+12)*frac);c.clip();c.drawImage(i,W/2-w/2-10,logY,w,logH);c.restore()}
   function draw(t){const dt=Math.min(.05,(t-last)/1000);last=t;
     if(!done){pos+=dir*speed*dt;if(pos>1){pos=1;dir=-1}if(pos<0){pos=0;dir=1}}
     c.clearRect(0,0,W,H);
-    // tiki revealed from top
-    const rev=hit/N,ry=by+bh*rev;
-    if(im){const ih=bh-10,iw=ih*im.width/im.height;c.drawImage(im,W/2-iw/2,by+4,iw,ih)}
-    // wood block below reveal line
-    c.save();c.beginPath();c.rect(bx,ry,bw,by+bh-ry);c.clip();
-    const g=c.createLinearGradient(bx,0,bx+bw,0);g.addColorStop(0,'#9a6232');g.addColorStop(.5,'#c08447');g.addColorStop(1,'#8a5428');c.fillStyle=g;c.fillRect(bx,by,bw,bh);
-    c.strokeStyle='rgba(90,50,20,.35)';c.lineWidth=2;for(let k=0;k<7;k++){c.beginPath();const x=bx+12+k*22;c.moveTo(x,by);c.bezierCurveTo(x+8,by+80,x-8,by+160,x+4,by+bh);c.stroke()}
-    c.strokeStyle='#3b200d';c.lineWidth=3;for(const k of cracks){c.beginPath();c.moveTo(k[0],k[1]);for(let j=2;j<k.length;j+=2)c.lineTo(k[j],k[j+1]);c.stroke()}
-    c.restore();c.strokeStyle='#3b200d';c.lineWidth=3;c.strokeRect(bx,ry,bw,by+bh-ry);
+    img(I.bench,benchX,benchY,benchW,benchH);
+    if(broke){const bw=logH*1.05*182/272;img(I.broken,W/2-bw/2-10,logY-6,bw,logH*1.05)}
+    else{
+      if(hit<4){img(I.log,logX,logY,logW,logH);reveal(I.half,hit/4)}
+      else{const w=logH*140/268;img(I.half,W/2-w/2-10,logY,w,logH);reveal(I.done,(hit-4)/4)}
+      c.save();c.beginPath();c.rect(logX,logY,logW,logH);c.clip();c.strokeStyle='#3b200d';c.lineWidth=3;for(const k of cracks){c.beginPath();c.moveTo(k[0],k[1]);for(let j=2;j<k.length;j+=2)c.lineTo(k[j],k[j+1]);c.stroke()}c.restore()}
+    // tools: chisel against the log at the carving line, mallet swings onto it
+    const ly=logY+Math.min(.92,.12+hit/N*.8)*logH,sw=swing>0?Math.sin(Math.min(1,swing/0.22)*Math.PI):0;if(swing>0)swing=Math.max(0,swing-dt);
+    if(!broke&&!done||swing>0){c.save();c.translate(logX+logW-6+sw*6,ly);c.rotate(-.35);img(I.chisel,-8,-60,62,67);c.restore();
+      c.save();c.translate(logX+logW+70,ly-70);c.rotate(-.9+sw*1.1);img(I.mallet,-22,-70,60,68);c.restore()}
     // chips
-    fx=fx.filter(f=>(f.t+=dt)<.8);for(const f of fx){f.x+=f.vx*dt;f.y+=f.vy*dt;f.vy+=600*dt;c.fillStyle=f.col;c.globalAlpha=1-f.t/.8;c.fillRect(f.x,f.y,f.s,f.s*.6);c.globalAlpha=1}
-    // bar
-    const X0=60,X1=W-60,Y=by+bh+40;c.fillStyle='#4a2a12';c.beginPath();c.roundRect(X0-6,Y-16,X1-X0+12,32,16);c.fill();
-    c.fillStyle='#e2574c';c.beginPath();c.roundRect(X0,Y-10,X1-X0,20,10);c.fill();
-    c.fillStyle='#6cc644';c.fillRect(X0+(X1-X0)*zone.a,Y-10,(X1-X0)*(zone.b-zone.a),20);
-    c.fillStyle='#ffd23f';c.fillRect(X0+(X1-X0)*zone.pa,Y-10,(X1-X0)*(zone.pb-zone.pa),20);
-    const nx=X0+(X1-X0)*pos;c.fillStyle='#fff';c.strokeStyle='#3b200d';c.lineWidth=3;c.beginPath();c.moveTo(nx,Y-26);c.lineTo(nx-11,Y-44);c.lineTo(nx+11,Y-44);c.closePath();c.fill();c.stroke();c.fillRect(nx-2,Y-14,4,28);c.strokeRect(nx-2,Y-14,4,28);
-    // hud
-    c.font='22px "Lilita One",sans-serif';c.textAlign='left';c.fillStyle='#7a3b1c';c.fillText(`Golpes ${hit}/${N}`,16,34);c.textAlign='right';c.fillText('Fallos '+'✖'.repeat(miss)+'○'.repeat(3-miss),W-16,34);
-    if(flash){flash.t+=dt;c.textAlign='center';c.font='34px "Lilita One",sans-serif';c.lineWidth=6;c.strokeStyle='#3b200d';c.fillStyle=flash.col;c.globalAlpha=Math.max(0,1-flash.t/0.9);const yy=by+bh*.45-flash.t*40;c.strokeText(flash.txt,W/2,yy);c.fillText(flash.txt,W/2,yy);c.globalAlpha=1;if(flash.t>.9)flash=null}
+    fx=fx.filter(f=>(f.t+=dt)<.9);for(const f of fx){f.x+=f.vx*dt;f.y+=f.vy*dt;f.vy+=650*dt;f.r+=f.vr*dt;c.save();c.globalAlpha=Math.min(1,2*(1-f.t/.9));c.translate(f.x,f.y);c.rotate(f.r);img(f.i,-f.s/2,-f.s/2,f.s,f.s*f.i.height/(f.i.width||1));c.restore()}
+    // bamboo meter
+    const BX=W/2-200,BW=400,BY=H-30,BH=48;img(I.bar,BX,BY-BH/2,BW,BH);
+    const X0=BX+BW*.045,X1=BX+BW*.97,ty=BY-8,th=16;
+    c.globalAlpha=.9;c.fillStyle='#e2574c';c.beginPath();c.roundRect(X0,ty,X1-X0,th,8);c.fill();
+    c.fillStyle='#6cc644';c.fillRect(X0+(X1-X0)*zone.a,ty,(X1-X0)*(zone.b-zone.a),th);c.fillStyle='#ffd23f';c.fillRect(X0+(X1-X0)*zone.pa,ty,(X1-X0)*(zone.pb-zone.pa),th);c.globalAlpha=1;
+    const nx=X0+(X1-X0)*pos;c.fillStyle='#fff';c.strokeStyle='#3b200d';c.lineWidth=3;c.beginPath();c.moveTo(nx,ty-4);c.lineTo(nx-10,ty-22);c.lineTo(nx+10,ty-22);c.closePath();c.fill();c.stroke();c.fillRect(nx-2,ty-2,4,th+4);c.strokeRect(nx-2,ty-2,4,th+4);
+    c.font='22px "Lilita One",sans-serif';c.textAlign='left';c.lineWidth=5;c.strokeStyle='#fff4dc';c.fillStyle='#7a3b1c';c.strokeText(`Golpes ${hit}/${N}`,16,32);c.fillText(`Golpes ${hit}/${N}`,16,32);c.textAlign='right';const ft='Fallos '+'✖'.repeat(miss)+'○'.repeat(3-miss);c.strokeText(ft,W-16,32);c.fillText(ft,W-16,32);
+    if(flash){flash.t+=dt;c.textAlign='center';c.font='36px "Lilita One",sans-serif';c.lineWidth=6;c.strokeStyle='#3b200d';c.fillStyle=flash.col;c.globalAlpha=Math.max(0,1-flash.t/0.9);const yy=logY+40-flash.t*40;c.strokeText(flash.txt,W/2-10,yy);c.fillText(flash.txt,W/2-10,yy);c.globalAlpha=1;if(flash.t>.9)flash=null}
     if($('cvc')===cv&&$('modal').classList.contains('on'))raf=requestAnimationFrame(draw)}
   raf=requestAnimationFrame(draw);
-  function chips(n,col){const y=by+bh*hit/N;for(let k=0;k<n;k++)fx.push({x:W/2+(Math.random()-.5)*bw,y,vx:(Math.random()-.5)*360,vy:-150-Math.random()*250,s:5+Math.random()*7,col,t:0})}
-  function strike(){if(done)return;
-    if(pos>=zone.pa&&pos<=zone.pb){pts+=2;hit++;chips(22,'#d9a066');flash={txt:'¡Perfecto!',col:'#ffd23f',t:0}}
-    else if(pos>=zone.a&&pos<=zone.b){pts+=1;hit++;chips(12,'#c08447');flash={txt:'¡Bien!',col:'#8ef27a',t:0}}
-    else{miss++;const x=bx+20+Math.random()*(bw-40),y=by+bh*hit/N+20;cracks.push([x,y,x+12,y+20,x-6,y+38,x+10,y+60]);flash={txt:'¡Ups!',col:'#ff6b5e',t:0}}
+  function chips(n){const y=logY+Math.min(.92,.12+hit/N*.8)*logH;for(let k=0;k<n;k++)fx.push({x:logX+logW*.5+(Math.random()-.3)*logW,y,vx:(Math.random()-.4)*380,vy:-180-Math.random()*260,r:Math.random()*6,vr:(Math.random()-.5)*14,s:14+Math.random()*12,i:pick(I.chips),t:0})}
+  function strike(){if(done)return;swing=.22;
+    if(pos>=zone.pa&&pos<=zone.pb){pts+=2;chips(12);hit++;flash={txt:'¡Perfecto!',col:'#ffd23f',t:0}}
+    else if(pos>=zone.a&&pos<=zone.b){pts+=1;chips(7);hit++;flash={txt:'¡Bien!',col:'#8ef27a',t:0}}
+    else{miss++;const x=logX+15+Math.random()*(logW-30),y=logY+30+Math.random()*(logH-80);cracks.push([x,y,x+10,y+18,x-6,y+34,x+9,y+56]);flash={txt:'¡Ups!',col:'#ff6b5e',t:0}}
     speed+=.09;zone=newZone();
     if(hit>=N||miss>=3)end()}
-  function end(){done=true;
-    const sh=miss>=3?0:pts>=14?3:pts>=10?2:1,co=miss>=3?10:pts*5;S.shells+=sh;S.coins+=co;gain(miss>=3?2:8);save();hud();buildShop();
+  function end(){done=true;broke=miss>=3;if(broke){chips(16);flash={txt:'¡Crac!',col:'#ff6b5e',t:0}}
+    const sh=broke?0:pts>=14?3:pts>=10?2:1,co=broke?10:pts*5;S.shells+=sh;S.coins+=co;gain(broke?2:8);save();hud();
     setTimeout(()=>{if($('cvc')!==cv)return;cancelAnimationFrame(raf);
-      modal(`<h2>${miss>=3?'¡El tiki se ha roto!':pts>=14?'¡Obra maestra!':'¡Tiki terminado!'}</h2>${miss>=3?'':`<img src="sprites/${id}_0.webp" alt="" style="height:130px">`}<div class="ul" style="padding-right:18px;text-align:center"><p>Puntos de tallado: ${pts} de ${N*2}</p><p>${sh?`Ganas <b>${sh} ${sh>1?'conchas':'concha'}</b> y ${co} monedas`:`Ganas ${co} monedas por el esfuerzo`}</p></div><p style="font-weight:700">Podrás volver a tallar dentro de 2 horas.</p><div class="btns"><button class="b3 g" id="cvOk">¡Genial!</button></div>`);$('cvOk').onclick=closeM},900)}
+      const stars=[1,2,3].map(k=>`<img src="ui/mg_star.webp" alt="" style="width:${k===2?58:46}px;${k>sh?'filter:grayscale(1) brightness(1.4);opacity:.45':''}">`).join('');
+      modal(`<h2>${broke?'¡El tiki se ha roto!':pts>=14?'¡Obra maestra!':'¡Tiki terminado!'}</h2><img src="ui/${broke?'mg_broken':'mg_done'}.webp" alt="" style="height:150px">${broke?'':`<div style="display:flex;gap:6px;justify-content:center;align-items:flex-end;margin:4px 0">${stars}</div>`}<div class="ul" style="padding-right:18px;text-align:center"><p>Puntos de tallado: ${pts} de ${N*2}</p><p>${sh?`Ganas <b>${sh} ${sh>1?'conchas':'concha'}</b> y ${co} monedas`:`Ganas ${co} monedas por el esfuerzo`}</p></div><p style="font-weight:700">Podrás volver a tallar dentro de 2 horas.</p><div class="btns"><button class="b3 g" id="cvOk">¡Genial!</button></div>`);$('cvOk').onclick=closeM},1100)}
   $('cvHit').onclick=strike;cv.onpointerdown=e=>{e.preventDefault();strike()};
   const kd=e=>{if($('cvc')!==cv){removeEventListener('keydown',kd);return}if(e.code==='Space'){e.preventDefault();strike()}};addEventListener('keydown',kd)}
-
 function shopOpen(o){$('shopP').classList.toggle('open',o);$('shopBg').classList.toggle('on',o);$('shopBtn').classList.toggle('on',o)}
 $('shopBtn').onclick=()=>shopOpen(!$('shopP').classList.contains('open'));$('shopX').onclick=()=>shopOpen(false);$('shopBg').onclick=()=>shopOpen(false);
 let misSeen=-1;$('misBtn').onclick=()=>{const on=!$('mis').classList.contains('on');$('mis').classList.toggle('on',on);if(on){misSeen=S.mi;$('misDot').hidden=true;$('misBtn').classList.remove('new')}};
