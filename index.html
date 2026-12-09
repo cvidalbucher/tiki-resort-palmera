@@ -312,6 +312,14 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .avc img{width:84px;height:84px}.avc:hover{border-color:#5fae2e}.avc.cur{border-color:#5fae2e;box-shadow:0 0 0 3px #5fae2e,0 3px 0 #2c6410}
 .fav{display:flex;gap:8px;align-items:center}.fav img{width:42px;height:42px;flex:none;border-radius:10px;background:#fbecc8;border:2px solid #d9a24a}.fav>span{display:grid}
 .vav{position:absolute;left:-10px;top:-64px;width:64px;height:64px;filter:drop-shadow(0 3px 2px rgba(0,0,0,.35))}
+
+/* Avatar más grande y sin solapes */
+.hud{justify-content:flex-start;padding-right:86px}
+.who{position:static;margin-right:10px;flex:none}
+.ava{width:88px;height:84px;background-size:82%,contain;background-position:50% 62%,center}
+.who b{max-width:230px;overflow:hidden;text-overflow:ellipsis}
+.hud .stat{margin-top:8px}
+@media(max-width:700px){.ava{width:60px;height:57px}.who b{max-width:150px}.hud .stat{margin-top:0}}
 </style>
 <script>
 {
