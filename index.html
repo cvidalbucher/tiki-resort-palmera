@@ -78,8 +78,8 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
   <div class="mis" id="mis"></div>
   <div class="wants" id="wants"></div>
   <div class="mapbtns"><button class="hb" id="zin" aria-label="Acercar" title="Acercar">+</button><button class="hb" id="zout" aria-label="Alejar" title="Alejar">−</button></div>
-  <div class="corner bl"><button class="bigb" id="shopBtn"><span>Tienda</span></button></div>
-  <div class="corner br"><button class="sq lbl" id="helpBtn" title="Ayuda" aria-label="Ayuda"><span>Ayuda</span></button><button class="sq lbl" id="friendsBtn"><span>Entrar</span></button></div>
+  <div class="corner bl"><button class="sq lbl big" id="shopBtn" aria-label="Tienda"><span>Tienda</span></button><button class="sq lbl" id="giftBtn" aria-label="Regalos"><span>Regalos</span></button></div>
+  <div class="corner br"><button class="sq lbl" id="helpBtn" title="Ayuda" aria-label="Ayuda"><span>Ayuda</span></button><button class="sq lbl big" id="friendsBtn"><span>Entrar</span></button></div>
   <div class="toasts" id="toasts"></div>
   <div class="ctx" id="ctx"></div>
   <div class="hint">Toca a un turista triste para darle un raspado (10 monedas)<br>Arrastra para mover · rueda para zoom · Esc para soltar</div>
@@ -157,6 +157,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .ctx button.dang{color:#b8352b}
 </style>
 <div class="modal" id="modal"><div class="parch" id="parch"></div></div>
+<div class="shopbg" id="shopBg"></div>
 <footer class="shop" id="shopP">
   <button class="x shx" id="shopX" aria-label="Cerrar tienda">✕</button>
   <div class="tabs" id="tabs"></div>
@@ -262,6 +263,37 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .parch .x{width:48px;height:48px;right:-26px;top:-54px;border:0;border-radius:0;box-shadow:none;background:url(ui/s_xsq.webp) center/contain no-repeat;font-size:0;color:transparent}
 @media(max-width:700px){.who{position:static}.who .ava{width:44px;height:44px}.who b{font-size:15px}.tour{font-size:13px}.hud{justify-content:flex-start;padding-right:74px}.stat.ps #xpt{display:none}.mis{top:auto;bottom:90px;right:12px;left:12px}}
 @media(max-width:600px){.hud{flex-wrap:wrap;overflow:visible}.bigb{min-width:120px;height:48px;font-size:19px}.bigb::before{width:66px;height:76px;left:-38px}.sq{width:50px;height:50px}#friendsBtn{width:50px;height:50px}}
+
+/* Tienda en ventana centrada */
+.shop{position:fixed;left:50%;top:50%;bottom:auto;right:auto;width:min(940px,96vw);height:min(660px,88dvh);transform:translate(-50%,-46%) scale(.96);opacity:0;visibility:hidden;transition:opacity .2s,transform .2s,visibility 0s .2s;z-index:15;background:none;border-style:solid;border-width:58px 30px 46px 30px;border-radius:0;border-image:url(ui/panel.webp) 88 75 89 95 fill/66px 56px 67px 71px;box-shadow:none;filter:drop-shadow(0 12px 22px rgba(0,0,0,.45));padding:0 6px;display:flex;flex-direction:column}
+.shop.open{opacity:1;visibility:visible;transform:translate(-50%,-50%);transition:opacity .2s,transform .2s}
+.shopbg{position:fixed;inset:0;background:rgba(10,30,40,.45);z-index:14;display:none}
+.shopbg.on{display:block}
+.shop .tabs{margin:-52px auto 14px;justify-content:center;flex:none;max-width:100%;padding:0 30px}
+.shop .row{flex:1;min-height:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));align-content:start;gap:14px;overflow-y:auto;overflow-x:hidden;padding:6px 6px 10px}
+.shop .card,.shop .tool{width:auto}
+.shop .tool{min-height:120px;font-size:16px}
+.shx{right:-28px;top:-56px;width:50px;height:50px}
+@media(max-width:600px){.shop{width:100vw;height:92dvh;border-width:52px 16px 40px 16px}.shop .tabs{overflow-x:auto;justify-content:flex-start;padding:0 8px;margin-top:-48px}.shop .row{grid-template-columns:1fr 1fr;gap:8px}.shop .card{grid-template-columns:1fr;text-align:center}.shop .card canvas{grid-row:auto;margin:0 auto}.shop .card .buy{grid-column:1;justify-self:center}.shop .card .p{justify-content:center}.shx{right:-6px;top:-50px}}
+
+/* Iconos definitivos */
+.stat.ps,.stat.pc,.stat.pg{height:46px;border-style:solid;border-radius:0;background:none;box-shadow:none;padding:0 6px 0 2px;font-size:20px}
+.stat.ps{border-image:url(ui/n_barstar.webp) 0 56 0 70 fill/0 50px 0 62px;border-width:0 40px 0 60px}
+.stat.pc{border-image:url(ui/n_barcoin.webp) 0 56 0 70 fill/0 52px 0 66px;border-width:0 40px 0 64px}
+.stat.pg{border-image:url(ui/n_barshell.webp) 0 56 0 70 fill/0 52px 0 66px;border-width:0 40px 0 64px}
+.stat.pc .coin,.stat.pg .shell{display:none}
+.ava{width:70px;height:66px;border:0;border-radius:0;box-shadow:none;background:url(ui/i_tiki_h.webp) 52% 42%/40% no-repeat,url(ui/n_avatar.webp) center/contain no-repeat;filter:drop-shadow(0 3px 2px rgba(0,0,0,.3))}
+.tour i{width:24px;height:28px;border:0;border-radius:0;box-shadow:none;background:url(ui/n_tourist.webp) center/contain no-repeat}
+#misBtn{background-image:url(ui/n_scroll.webp);width:62px;height:62px}#misBtn.new{background-image:url(ui/n_scroll_ex.webp);animation:bob 1.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-4px)}}
+#misDot{display:none}
+#zin,#zout{width:52px;height:48px;border:0;border-radius:0;box-shadow:none;background:url(ui/n_zin.webp) center/contain no-repeat;font-size:0;color:transparent;text-shadow:none}
+#zout{background-image:url(ui/n_zout.webp)}
+.sq{width:64px;height:60px}.sq.big{width:84px;height:78px}
+#shopBtn{background-image:url(ui/n_shop.webp)}#giftBtn{background-image:url(ui/n_gift.webp)}#friendsBtn{background-image:url(ui/n_friends.webp);width:84px;height:78px}
+.sq.lbl span{bottom:-8px;font-size:15px}
+.corner{gap:6px}
+@media(max-width:600px){.sq{width:52px;height:50px}.sq.big,#friendsBtn{width:68px;height:63px}.stat.ps,.stat.pc,.stat.pg{height:38px;font-size:16px}.stat.ps{border-image-width:0 41px 0 51px;border-width:0 32px 0 49px}.stat.pc,.stat.pg{border-image-width:0 43px 0 54px;border-width:0 32px 0 52px}.ava{width:54px;height:50px}}
 </style>
 <script>
 {
@@ -372,7 +404,7 @@ const MIS=[
  {t:'Levanta el templo tiki',ok:()=>count('temple')>=1,r:600},
  {t:'Llega al nivel 7',ok:()=>S.lvl>=7,r:1000}
 ];
-const showMis=()=>{const m=MIS[S.mi];if(typeof misSeen!=='undefined'&&misSeen!==S.mi&&$('misDot'))$('misDot').hidden=$('mis').classList.contains('on');$('mis').innerHTML=m?`<b>Misión ${S.mi+1} de ${MIS.length}</b><span></span><em>Recompensa: ${m.r} monedas</em>`:`<b>¡Resort completo!</b><span>Has superado todas las misiones.</span>`;if(m)$('mis').querySelector('span').textContent=m.t};
+const showMis=()=>{const m=MIS[S.mi];if(typeof misSeen!=='undefined'&&misSeen!==S.mi&&$('misBtn'))$('misBtn').classList.toggle('new',!$('mis').classList.contains('on'));$('mis').innerHTML=m?`<b>Misión ${S.mi+1} de ${MIS.length}</b><span></span><em>Recompensa: ${m.r} monedas</em>`:`<b>¡Resort completo!</b><span>Has superado todas las misiones.</span>`;if(m)$('mis').querySelector('span').textContent=m.t};
 function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;$('toasts').appendChild(d);while($('toasts').children.length>3)$('toasts').firstChild.remove();setTimeout(()=>d.remove(),2800)}
 function gain(x){S.xp+=Math.round(x*(PERK.sacred?1.25:1));let up=false;while(S.xp>=need(S.lvl)){S.xp-=need(S.lvl);S.lvl++;const bonus=50*S.lvl;S.coins+=bonus;S.shells++;up=true}if(up){buildShop();showLevel(S.lvl)}}
 
@@ -598,9 +630,10 @@ function guest(c,g){if(g.sp>=0&&GT[g.sp]&&GT[g.sp].ok){guestSpr(c,g);return}cons
   if(g.hat){c.beginPath();c.ellipse(p.x,p.y-24,7.5,2.6,0,0,7);c.fillStyle='#f1d27a';c.fill();c.strokeStyle=OL;c.stroke();c.beginPath();c.ellipse(p.x,p.y-26,3.8,3,0,Math.PI,0);c.fillStyle='#f6dc8f';c.fill();c.stroke()}
   else{c.beginPath();c.arc(p.x,p.y-22.5,4.5,Math.PI*1.05,Math.PI*1.95);c.lineTo(p.x,p.y-23);c.fillStyle='#3b2414';c.fill()}
   moodB(c,g,p.x,p.y-38)}
+const WANTIMG={comida:'food',fiesta:'party',relax:'relax',compras:'shop'};for(const k in WANTIMG){const i=new Image();i.src=`ui/n_b_${WANTIMG[k]}.webp`;WANTIMG[k]=i}
 const FACEIMG=[0,1,2].map(k=>{const i=new Image();i.src=`sprites/face_${k}.webp`;return i});
 function moodB(c,g,px,by){{const k=g.hp>=70?0:g.hp>=40?1:2,fi=FACEIMG[k];if(fi.complete&&fi.naturalWidth){const w=k?18:21,h=w*fi.height/fi.width;c.drawImage(fi,px-w/2+(k?0:-1.5),by+10-h,w,h);
-  if(g.hp<55&&!has(g.want)){circ(c,px+10,by-4,1.6,'#fff',1);ball(c,px+16,by-9,5.5,'#fff','#ddd');circ(c,px+16,by-9,3,CAT[g.want][1])}return}}
+  if(g.hp<55&&!has(g.want)){const wi=WANTIMG[g.want];if(wi&&wi.complete&&wi.naturalWidth){const bw=26,bh=bw*wi.height/wi.width;c.drawImage(wi,px+6,by-bh-2,bw,bh)}else{circ(c,px+10,by-4,1.6,'#fff',1);ball(c,px+16,by-9,5.5,'#fff','#ddd');circ(c,px+16,by-9,3,CAT[g.want][1])}}return}}
   const p={x:px},col=g.hp>=70?'#4cd964':g.hp>=40?'#ffcc00':'#ff3b30';ball(c,p.x,by,6.5,col,shade(col,-.3));c.fillStyle='#222';circ(c,p.x-2.3,by-1.6,1,'#222');circ(c,p.x+2.3,by-1.6,1,'#222');c.strokeStyle='#222';c.lineWidth=1.7;c.beginPath();
   if(g.hp>=70)c.arc(p.x,by+.6,2.8,.25,2.9);else if(g.hp>=40){c.moveTo(p.x-2.3,by+2.6);c.lineTo(p.x+2.3,by+2.6)}else c.arc(p.x,by+4.6,2.6,3.6,5.8);c.stroke();
   if(g.hp<55&&!has(g.want)){circ(c,p.x+6.5,by-2,1.6,'#fff',1);ball(c,p.x+12,by-7,5.5,'#fff','#ddd');circ(c,p.x+12,by-7,3,CAT[g.want][1])}}
@@ -820,7 +853,7 @@ cv.addEventListener('pointerleave',()=>{if(!down)hover=null});
 cv.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY<0?1.12:1/1.12)},{passive:false});
 function zoom(k){cam.z=Math.max(.4,Math.min(2.4,cam.z*k));placeCtx()}
 $('zin').onclick=()=>zoom(1.2);$('zout').onclick=()=>zoom(1/1.2);
-addEventListener('keydown',e=>{if(e.key==='Escape'){closeM();closeCtx();tool=null;moving=null;buildShop()}});
+addEventListener('keydown',e=>{if(e.key==='Escape'){closeM();closeCtx();shopOpen(false);tool=null;moving=null;buildShop()}});
 
 function hud(){$('islName').textContent=ISLAND.name;$('coins').textContent=S.coins.toLocaleString('es-ES');$('shells').textContent=S.shells;$('lvl').textContent=S.lvl;$('xpbar').style.width=Math.min(100,S.xp/need(S.lvl)*100)+'%';$('xpt').textContent=S.xp+'/'+need(S.lvl);
   const h=happyAvg();$('guests').textContent=G.length+'/'+capacity();$('happy').textContent=Math.round(h)+'%';$('face').style.background=h>=70?'#4cd964':h>=40?'#ffcc00':'#ff3b30';$('appeal').textContent=appeal();$('trashN').textContent=S.trash.length;$('fruitN').textContent=S.fruit;$('fruitStat').style.background=S.fruit<=0&&count('fruit')?'rgba(255,59,48,.55)':'';$('trashStat').style.background=S.trash.length>=5?'rgba(255,59,48,.55)':'';
@@ -842,9 +875,9 @@ function buildShop(){$('tabs').innerHTML=TABS.map(([k,n])=>`<button class="tab${
     else{c.beginPath();c.ellipse(0,4,12,15,0,0,7);c.fillStyle='#ffc83d';c.fill();c.strokeStyle='#b37a00';c.stroke();for(let k=0;k<5;k++)poly(c,[-2+k*1,-10,-10+k*5,-26,2+k*1,-11],'#3fbf5f')}
     el.onclick=()=>charm(ch)});
   row.querySelectorAll('.tool').forEach(el=>el.onclick=()=>{const t=el.dataset.t;if(t==='expand'){showExpand();return}tool=t==='none'?null:(tool===t?null:t);moving=null;buildShop();if(tool)shopOpen(false)})}
-function shopOpen(o){$('shopP').classList.toggle('open',o);$('shopBtn').classList.toggle('on',o)}
-$('shopBtn').onclick=()=>shopOpen(!$('shopP').classList.contains('open'));$('shopX').onclick=()=>shopOpen(false);
-let misSeen=-1;$('misBtn').onclick=()=>{const on=!$('mis').classList.contains('on');$('mis').classList.toggle('on',on);if(on){misSeen=S.mi;$('misDot').hidden=true}};
+function shopOpen(o){$('shopP').classList.toggle('open',o);$('shopBg').classList.toggle('on',o);$('shopBtn').classList.toggle('on',o)}
+$('shopBtn').onclick=()=>shopOpen(!$('shopP').classList.contains('open'));$('shopX').onclick=()=>shopOpen(false);$('shopBg').onclick=()=>shopOpen(false);
+let misSeen=-1;$('misBtn').onclick=()=>{const on=!$('mis').classList.contains('on');$('mis').classList.toggle('on',on);if(on){misSeen=S.mi;$('misDot').hidden=true;$('misBtn').classList.remove('new')}};
 $('helpBtn').onclick=()=>modal(`<h2>Cómo se juega</h2><div style="text-align:left;font-weight:700;line-height:1.5"><p>🛖 Abre la <b>Tienda</b> (abajo a la izquierda), elige un edificio y tócalo en la isla para colocarlo.</p><p>🪙 Toca las monedas que salen de tus atracciones para recogerlas.</p><p>🙂 Toca a un turista triste para darle un raspado (10 monedas).</p><p>🗑️ Recoge la basura tocándola: si hay mucha, los turistas se enfadan.</p><p>🏗️ Toca cualquier edificio para mejorarlo, moverlo, rotarlo o venderlo.</p><p>⛵ Pulsa el barco <b>VIAJAR</b> para ir a tus otras islas.</p><p>🏆 En <b>Amigos</b> puedes visitar las islas de tus amigos, recoger su basura y enviarles regalos.</p><p>🔍 Arrastra para moverte por la isla y usa la rueda o los botones + y − para el zoom.</p></div><div class="btns"><button class="b3 g" onclick="document.getElementById('modal').classList.remove('on')">¡Entendido!</button></div>`);
 
 for(const b of S.b)if((b.u||0)>=maxU(b)){b.u=maxU(b)-1;delete b.ut;delete b.nu}
@@ -934,7 +967,7 @@ async function showFriends(){if(!SB){modal(`<h2>Amigos</h2><p style="font-weight
   const iu=location.origin+'/';$('invcp').onclick=async()=>{try{await navigator.clipboard.writeText(iu)}catch(e){$('invurl').select();document.execCommand('copy')}toast('¡Enlace copiado! Pégalo en WhatsApp')};
   if($('invsh'))$('invsh').onclick=()=>navigator.share({title:'Palmera Resort',text:'¡Juega conmigo a Palmera Resort! Crea tu isla tropical:',url:iu}).catch(()=>{});
   $('lout').onclick=async()=>{await cloudSave();await SB.auth.signOut();ME=null;MYNAME='';clearInterval(syncT);clearInterval(liveT);clearInterval(visT);updAcc();closeM();toast('Has cerrado sesión')}}
-$('friendsBtn').onclick=showFriends;updAcc();
+$('friendsBtn').onclick=showFriends;$('giftBtn').onclick=showFriends;updAcc();
 addEventListener('pagehide',()=>{cloudSave()});
 if(SB)(async()=>{try{const {data}=await SB.auth.getSession();if(data&&data.session)await onLogin(data.session.user,false)}catch(e){console.warn('sesion',e)}})();
 
