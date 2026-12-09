@@ -294,6 +294,10 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .sq.lbl span{bottom:-8px;font-size:15px}
 .corner{gap:6px}
 @media(max-width:600px){.sq{width:52px;height:50px}.sq.big,#friendsBtn{width:68px;height:63px}.stat.ps,.stat.pc,.stat.pg{height:38px;font-size:16px}.stat.ps{border-image-width:0 41px 0 51px;border-width:0 32px 0 49px}.stat.pc,.stat.pg{border-image-width:0 43px 0 54px;border-width:0 32px 0 52px}.ava{width:54px;height:50px}}
+
+.card .buy:not(.use){width:118px;height:37px;padding:0;border:0;border-radius:0;box-shadow:none;background:url(ui/n_buy.webp) center/contain no-repeat;color:transparent;font-size:0;text-shadow:none;filter:drop-shadow(0 2px 1px rgba(0,0,0,.25))}
+.card:hover .buy:not(.use){filter:drop-shadow(0 2px 1px rgba(0,0,0,.25)) brightness(1.08)}
+.card.off .buy:not(.use){filter:grayscale(.7)}
 </style>
 <script>
 {
@@ -865,7 +869,7 @@ function buildShop(){$('tabs').innerHTML=TABS.map(([k,n])=>`<button class="tab${
   $('tabs').querySelectorAll('.tab').forEach(el=>el.onclick=()=>{tab=el.dataset.k;buildShop()});
   const e=EXP[S.ring];
   let h=`<button class="tool${tool==='expand'?' sel':''}" data-t="expand"><svg viewBox="0 0 34 34"><path d="M5 22l12-12 12 12-12 7z" fill="#7ccf5a" stroke="#2b1a0e" stroke-width="2"/><path d="M17 4v10M12 9h10" stroke="#ff5a5f" stroke-width="3"/></svg>Mis islas<small>${S.owned.length} de ${ISLANDS.length}</small></button>`;
-  if(tab==='amul')h+=CHARMS.map(ch=>`<button class="card" data-ch="${ch.id}"><div class="n">${ch.n}</div><canvas width="152" height="128"></canvas><div><div class="p"><span class="shell"></span>${costOf(ch)}</div><div class="d">${ch.txt}. Échalo al volcán.</div></div><span class="buy">Usar</span></button>`).join('');
+  if(tab==='amul')h+=CHARMS.map(ch=>`<button class="card" data-ch="${ch.id}"><div class="n">${ch.n}</div><canvas width="152" height="128"></canvas><div><div class="p"><span class="shell"></span>${costOf(ch)}</div><div class="d">${ch.txt}. Échalo al volcán.</div></div><span class="buy use">Usar</span></button>`).join('');
   else h+=Object.keys(IT).filter(id=>{const c=IT[id].c;return tab==='aloj'?c==='aloj':tab==='deco'?c==='deco':c!=='aloj'&&c!=='deco'}).map(id=>{const it=IT[id];return `<button class="card${tool===id?' sel':''}${S.coins<it.cost?' off':''}" data-id="${id}"><div class="n">${it.n}</div><canvas width="152" height="128"></canvas><span class="chip" style="background:${CAT[it.c][1]}">${CAT[it.c][0]}</span><div><div class="p"><span class="coin"></span>${it.cost}</div><div class="d">${DESC[id]}</div></div><span class="buy">${tool===id?'Elegido':'Comprar'}</span>${S.lvl<it.lvl?`<div class="lock">Nivel ${it.lvl}</div>`:''}</button>`}).join('');
   const row=$('shop');row.innerHTML=h;
   row.querySelectorAll('.card[data-id]').forEach(el=>{const id=el.dataset.id,c=el.querySelector('canvas').getContext('2d'),big=IT[id].sz>1||IT[id].h>70;c.scale(2,2);c.translate(38,big?46:56);if(big)c.scale(.55,.55);if(sprOf(id,0)){const im=sprOf(id,0),w=SPRDEF[id][0],h=w*im.height/im.width,f=Math.min(70/w,60/h);c.setTransform(2,0,0,2,0,0);c.translate(38,62);c.scale(f,f);drawSpr(c,id,0,0,-TH/2*IT[id].sz-4,0)}else D[id](c,0,0,0,0);
