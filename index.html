@@ -396,12 +396,27 @@ const IT={
  heli:{n:'Helipuerto',cost:400,lvl:4,app:6,sz:2,h:60,c:'aloj',note:'Llegan turistas en helicóptero'},
  hotel:{n:'Torre tiki',cost:350,lvl:4,cap:8,app:6,sz:1,h:96,c:'aloj'},
  stage:{n:'Escenario luau',cost:450,lvl:5,inc:22,app:10,sz:2,h:46,c:'fiesta'},
- temple:{n:'Templo tiki',cost:600,lvl:5,inc:18,app:14,sz:2,h:84,c:'compras'}
+ temple:{n:'Templo tiki',cost:600,lvl:5,inc:18,app:14,sz:2,h:84,c:'compras'},
+ umbrella:{n:'Sombrilla y tumbonas',cost:500,lvl:16,inc:14,app:8,sz:1,h:50,c:'relax',zone:'beach'},
+ shower:{n:'Ducha de bambú',cost:450,lvl:16,inc:12,app:7,sz:1,h:60,c:'relax',zone:'beach'},
+ bonfire:{n:'Hoguera de playa',cost:600,lvl:16,inc:16,app:9,sz:1,h:30,c:'fiesta',zone:'beach'},
+ beachbar:{n:'Chiringuito de playa',cost:900,lvl:16,inc:22,app:11,sz:1,h:60,c:'fiesta',zone:'beach'},
+ surf:{n:'Alquiler de surf',cost:800,lvl:16,inc:20,app:10,sz:1,h:60,c:'compras',zone:'beach'},
+ massage:{n:'Cabaña de masajes',cost:1100,lvl:16,inc:24,app:12,sz:1,h:62,c:'relax',zone:'beach'},
+ lifeguard:{n:'Torre de socorrista',cost:700,lvl:16,app:12,sz:1,h:90,c:'deco',zone:'beach'},
+ volley:{n:'Vóley playa',cost:1400,lvl:16,inc:30,app:14,sz:2,h:40,c:'fiesta',zone:'beach'},
+ flamingo:{n:'Flotador de flamenco',cost:250,lvl:16,app:6,sz:1,h:30,c:'deco',zone:'water'},
+ donut:{n:'Flotador de donut',cost:250,lvl:16,app:6,sz:1,h:20,c:'deco',zone:'water'},
+ kayak:{n:'Kayaks e hidropedales',cost:1800,lvl:16,inc:32,app:14,sz:2,h:40,c:'relax',zone:'water'},
+ wbar:{n:'Bar flotante',cost:2200,lvl:16,inc:36,app:16,sz:2,h:60,c:'fiesta',zone:'water'},
+ glassboat:{n:'Barco de fondo de cristal',cost:2400,lvl:16,inc:38,app:16,sz:2,h:50,c:'compras',zone:'water'},
+ slide:{n:'Plataforma con tobogán',cost:2800,lvl:16,inc:42,app:18,sz:2,h:70,c:'fiesta',zone:'water'},
+ wbunga:{n:'Bungalow sobre el agua',cost:3000,lvl:16,cap:12,app:16,sz:2,h:70,c:'aloj',zone:'water'}
 };
-const DESC={hut:'Cabaña de playa para turistas felices.',fruit:'Zumos y fruta fresca. Les encanta a los que vienen a comer.',bar:'Cócteles al atardecer. Ideal para los fiesteros.',palm:'Sombra y ambiente tropical.',ftree:'Naranjas recién cogidas del árbol.',banana:'Racimos de plátanos para los turistas.',coco:'Cocos frescos para los cócteles.',banpalm:'Una palmera cargada de plátanos.',mango:'Mangos dulces y mucha sombra.',torch:'Ilumina tu isla por la noche.',hammock:'Siesta asegurada para los que buscan relax.',hammock2:'Una red fresquita para echarse la siesta.',lounger:'Cojines mullidos y un coco bien frío.',lounger2:'Sol, zumo de naranja y cero prisas.',ice:'Helados de coco y mango.',castle:'Una obra maestra de arena.',food:'Barbacoa con brasas a fuego lento.',souv:'Recuerdos para llevarse a casa.',totem:'Dicen que trae buena suerte.',totem2:'Protege la isla de los malos espíritus.',totem3:'Transmite calma a todos los turistas.',fount:'Agua fresca y mucho estilo.',fount2:'Una cascada entre rocas y flores.',pool:'La estrella del relax del resort.',bunga:'Bungalow sobre pilotes con vistas.',heli:'Llegan turistas en helicóptero.',hotel:'Torre de tres plantas: muchas camas.',stage:'¡Noches de luau con baile!',temple:'Templo misterioso lleno de tesoros.'};
+const DESC={umbrella:'Sombra, tumbonas y el ruido de las olas.',shower:'Agua dulce para quitarse la arena.',bonfire:'Cuentos y malvaviscos al anochecer.',beachbar:'Cócteles con los pies en la arena.',surf:'Tablas para coger las mejores olas.',massage:'Masajes junto al mar. Relax total.',lifeguard:'Vigila la playa y da mucho ambiente.',volley:'Partidos en la arena para los fiesteros.',flamingo:'Un flamenco hinchable flotando en la laguna.',donut:'Un donut gigante para flotar al sol.',kayak:'Paseos por la laguna entre corales.',wbar:'Un bar en medio del agua. ¡Se llega nadando!',glassboat:'Mira los corales sin mojarte.',slide:'Toboganes y chapuzones en la laguna.',wbunga:'Dormir sobre el agua turquesa. Lujo total.',hut:'Cabaña de playa para turistas felices.',fruit:'Zumos y fruta fresca. Les encanta a los que vienen a comer.',bar:'Cócteles al atardecer. Ideal para los fiesteros.',palm:'Sombra y ambiente tropical.',ftree:'Naranjas recién cogidas del árbol.',banana:'Racimos de plátanos para los turistas.',coco:'Cocos frescos para los cócteles.',banpalm:'Una palmera cargada de plátanos.',mango:'Mangos dulces y mucha sombra.',torch:'Ilumina tu isla por la noche.',hammock:'Siesta asegurada para los que buscan relax.',hammock2:'Una red fresquita para echarse la siesta.',lounger:'Cojines mullidos y un coco bien frío.',lounger2:'Sol, zumo de naranja y cero prisas.',ice:'Helados de coco y mango.',castle:'Una obra maestra de arena.',food:'Barbacoa con brasas a fuego lento.',souv:'Recuerdos para llevarse a casa.',totem:'Dicen que trae buena suerte.',totem2:'Protege la isla de los malos espíritus.',totem3:'Transmite calma a todos los turistas.',fount:'Agua fresca y mucho estilo.',fount2:'Una cascada entre rocas y flores.',pool:'La estrella del relax del resort.',bunga:'Bungalow sobre pilotes con vistas.',heli:'Llegan turistas en helicóptero.',hotel:'Torre de tres plantas: muchas camas.',stage:'¡Noches de luau con baile!',temple:'Templo misterioso lleno de tesoros.'};
 const UPN={castle:['Castillo de arena','Fortaleza de arena','Palacio de arena'],hut:['Cabaña tiki','Cabaña del surfista','Cabaña del capitán','Casa de la playa','Villa tiki','Villa de la cascada'],bar:['Chiringuito','Bar tiki','Beach club tiki'],fruit:['Puesto de frutas','Frutería tropical','Mercado de frutas','Gran mercado tropical'],food:['Barbacoa','Barbacoa luau','Asador tiki','Gran banquete luau'],ice:['Heladería','Heladería tropical','Palacio del helado'],souv:['Souvenirs','Tienda de recuerdos','Bazar de la isla','Gran bazar tiki'],pool:['Piscina','Piscina con cascada','Laguna termal'],stage:['Escenario luau','Teatro luau','Gran festival luau'],bunga:['Bungalow','Bungalow con porche','Bungalow familiar','Bungalow de lujo','Bungalow de dos plantas','Gran villa bungalow'],hotel:['Torre tiki','Torre del vigía','Gran torre tiki','Torre del gran jefe'],temple:['Templo tiki','Templo dorado','Santuario del volcán'],heli:['Helipuerto','Helipuerto VIP','Aeródromo tiki']};
 const MUL=[1,1.6,2.4,3.2,4.2,5.5],CMUL=[1,1.5,2,2.5,3,4],SC=[1,1.14,1.28,1.36,1.44,1.52];
-const SPRDEF={hut:[76,86,95,96,97,100],bunga:[88,94,104,98,102,108],hotel:[64,72,72,80],fruit:[72,80,86,88],food:[72,80,86,88],souv:[70,78,86,90],ice:[70,80,88],ftree:[60],banana:[58],mango:[62],palm:[58],coco:[62],banpalm:[60],bar:[76,88,96],totem:[44],totem2:[46],totem3:[46],hammock:[82],hammock2:[82],lounger:[72],lounger2:[72],stage:[160,176,184],fount:[64],fount2:[70],temple:[140,160,180],pool:[160,184,196],castle:[62,72,80],heli:[168,186,196]},SPR={};
+const SPRDEF={umbrella:[92],shower:[70],bonfire:[84],beachbar:[96],surf:[88],massage:[96],lifeguard:[78],volley:[176],flamingo:[58],donut:[58],kayak:[180],wbar:[186],glassboat:[176],slide:[184],wbunga:[184],hut:[76,86,95,96,97,100],bunga:[88,94,104,98,102,108],hotel:[64,72,72,80],fruit:[72,80,86,88],food:[72,80,86,88],souv:[70,78,86,90],ice:[70,80,88],ftree:[60],banana:[58],mango:[62],palm:[58],coco:[62],banpalm:[60],bar:[76,88,96],totem:[44],totem2:[46],totem3:[46],hammock:[82],hammock2:[82],lounger:[72],lounger2:[72],stage:[160,176,184],fount:[64],fount2:[70],temple:[140,160,180],pool:[160,184,196],castle:[62,72,80],heli:[168,186,196]},SPR={};
 for(const id in SPRDEF)SPRDEF[id].forEach((w,u)=>{const im=new Image();im.onload=()=>{SPR[id+u]=im;if(typeof buildShop==='function')buildShop()};im.src=`sprites/${id}_${u}.webp`});
 const sprOf=(id,u)=>SPR[id+u]||null,maxU=b=>UPN[b.id]?UPN[b.id].length:1;
 function sprH(id,u){const im=sprOf(id,u);return im?SPRDEF[id][u]*im.height/im.width:0}
@@ -434,13 +449,14 @@ if(!S||!Array.isArray(S.b))S=NEW();
 S.b=S.b.filter(b=>IT[b.id]);S.trash=Array.isArray(S.trash)?S.trash:[];if(!(S.fruit>=0))S.fruit=10;if(!(S.isl>=0&&S.isl<ISLANDS.length)){S.isl=(Math.random()*4)|0;S.welcome=1}if(!Array.isArray(S.owned))S.owned=[S.isl];if(!S.other||typeof S.other!=='object')S.other={};applyIsland(S.isl);S.shells=S.shells||0;S.ring=S.ring||0;
 const save=()=>{S.ts=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const R=()=>4.8+S.ring*1.6;
+const tileOK=(id,x,y)=>{if(x<0||y<0||x>=N||y>=N)return false;const z=IT[id]&&IT[id].zone,t=T[y*N+x];return z==='water'?t===7:z==='beach'?t===6:own(x,y)};
 const own=(x,y)=>x>=0&&y>=0&&x<N&&y<N&&(T[y*N+x]===2||(ISLAND.sandBuild&&T[y*N+x]===6));
 
 let OCC=new Map();
 const reocc=()=>{OCC=new Map();for(const b of S.b){const z=IT[b.id].sz;for(let i=0;i<z;i++)for(let j=0;j<z;j++)OCC.set((b.x+i)+','+(b.y+j),b)}};
 reocc();
-function fixLayout(){let moved=0;for(const b of [...S.b]){const z=IT[b.id].sz;let ok=true;for(let i=0;i<z;i++)for(let j=0;j<z;j++){const o=OCC.get((b.x+i)+','+(b.y+j));if(!own(b.x+i,b.y+j)||(o&&o!==b))ok=false}
-  if(ok)continue;let best=null,bd=1e9;for(let y=0;y<N;y++)for(let x=0;x<N;x++){let f=true;for(let i=0;i<z&&f;i++)for(let j=0;j<z;j++){const o=OCC.get((x+i)+','+(y+j));if(!own(x+i,y+j)||(o&&o!==b)){f=false;break}}if(f){const d=Math.hypot(x-b.x,y-b.y);if(d<bd){bd=d;best={x,y}}}}
+function fixLayout(){let moved=0;for(const b of [...S.b]){const z=IT[b.id].sz;let ok=true;for(let i=0;i<z;i++)for(let j=0;j<z;j++){const o=OCC.get((b.x+i)+','+(b.y+j));if(!tileOK(b.id,b.x+i,b.y+j)||(o&&o!==b))ok=false}
+  if(ok)continue;let best=null,bd=1e9;for(let y=0;y<N;y++)for(let x=0;x<N;x++){let f=true;for(let i=0;i<z&&f;i++)for(let j=0;j<z;j++){const o=OCC.get((x+i)+','+(y+j));if(!tileOK(b.id,x+i,y+j)||(o&&o!==b)){f=false;break}}if(f){const d=Math.hypot(x-b.x,y-b.y);if(d<bd){bd=d;best={x,y}}}}
   if(best){b.x=best.x;b.y=best.y}else{S.coins+=IT[b.id].cost;S.b.splice(S.b.indexOf(b),1)}reocc();moved++}return moved}
 fixLayout();
 const capacity=()=>Math.min(30,2+Math.round(S.b.reduce((a,b)=>a+(IT[b.id].cap||0)*CMUL[bu(b)],0)*.5));
@@ -799,10 +815,11 @@ const toWorld=(sx,sy)=>({x:(sx-W/2-cam.x)/cam.z+ctr.x,y:(sy-H/2-cam.y)/cam.z+ctr
 const toTile=w=>({x:Math.floor((w.x/(TW/2)+w.y/(TH/2))/2),y:Math.floor((w.y/(TH/2)-w.x/(TW/2))/2)});
 const center=b=>{const z=IT[b.id].sz;return iso(b.x+z/2,b.y+z/2)};
 
-function canPlace(id,x,y,ign){const it=IT[id];if(!ign&&(S.lvl<it.lvl||S.coins<it.cost))return false;
-  for(let i=0;i<it.sz;i++)for(let j=0;j<it.sz;j++){const a=x+i,b=y+j,o=OCC.get(a+','+b);if(!own(a,b)||T[b*N+a]===3||(o&&o!==ign)||(a===dock.x&&b===dock.y)||hasTrash(a,b))return false}return true}
+function canPlace(id,x,y,ign){const it=IT[id];if(!ign&&(S.lvl<it.lvl||S.coins<it.cost))return false;if(it.zone&&!ISLAND.sandBuild)return false;
+  for(let i=0;i<it.sz;i++)for(let j=0;j<it.sz;j++){const a=x+i,b=y+j,o=OCC.get(a+','+b);if(!tileOK(id,a,b)||T[b*N+a]===3||(o&&o!==ign)||(a===dock.x&&b===dock.y)||hasTrash(a,b))return false}if(it.zone==='water'&&(it.inc||it.cap)){let sh=false;for(let i=-1;i<=it.sz&&!sh;i++)for(let j=-1;j<=it.sz;j++){if(i>=0&&i<it.sz&&j>=0&&j<it.sz)continue;const a=x+i,b=y+j;if(a>=0&&b>=0&&a<N&&b<N&&(T[b*N+a]===6||T[b*N+a]===2)){sh=true;break}}if(!sh)return false}return true}
 
-function pickTarget0(g){const at=S.b.filter(b=>IT[b.id].inc&&!busy(b));
+const nearWalk=b=>{const z=IT[b.id].sz;for(let i=-1;i<=z;i++)for(let j=-1;j<=z;j++){if(i>=0&&i<z&&j>=0&&j<z)continue;if(walkable(b.x+i,b.y+j))return true}return false};
+function pickTarget0(g){const at=S.b.filter(b=>IT[b.id].inc&&!busy(b)&&(!IT[b.id].zone||nearWalk(b)));
   if(g.v>=g.max||(!at.length&&g.v>=2)){g.leave=true;g.tg=null;g.tx=SPAWN.x+.5;g.ty=SPAWN.y+.5;return}
   if(!at.length||rnd()<.15){let x,y,k=0;do{x=(rnd()*N)|0;y=(rnd()*N)|0}while(!(own(x,y)&&T[y*N+x]!==3)&&++k<200);g.tg=null;g.tx=x+.5;g.ty=y+.5;return}
   const fav=at.filter(b=>IT[b.id].c===g.want),b=fav.length&&rnd()<.65?pick(fav):pick(at),z=IT[b.id].sz;g.tg=b;
@@ -880,7 +897,7 @@ function render(){const c=cx,nt=night();L=[];c.setTransform(dpr,0,0,dpr,0,0);c.c
   if(ISIMG){const k=ISLAND.k;c.drawImage(ISIMG,ctr.x-ISLAND.cx*k,ctr.y-ISLAND.cy*k,ISLAND.w*k,ISLAND.h*k);volFX(c)}
   if(!ISIMG){c.setTransform(dpr,0,0,dpr,0,0);c.textAlign='center';c.font='26px "Lilita One",sans-serif';c.lineWidth=6;c.strokeStyle='#3b200d';c.fillStyle='#fff4dc';const tx='Cargando la isla'+'.'.repeat(1+((performance.now()/400)|0)%3);c.strokeText(tx,W/2,H/2);c.fillText(tx,W/2,H/2);return}
   const tiles=[];for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(T[y*N+x])tiles.push([x,y]);
-  if(tool&&tool!=='none'){c.strokeStyle='rgba(255,255,255,.28)';c.lineWidth=1;for(const[x,y]of tiles){if(!own(x,y)||T[y*N+x]===3||OCC.has(x+','+y))continue;const p=iso(x+.5,y+.5);rdia(c,p.x,p.y,TW/2-2,TH/2-1,5);c.stroke()}}
+  if(tool&&tool!=='none'){c.strokeStyle='rgba(255,255,255,.28)';c.lineWidth=1;for(const[x,y]of tiles){if(!(IT[tool]?tileOK(tool,x,y):own(x,y))||T[y*N+x]===3||OCC.has(x+','+y))continue;const p=iso(x+.5,y+.5);rdia(c,p.x,p.y,TW/2-2,TH/2-1,5);c.stroke()}}
   if(tool==='expand'&&S.ring<EXP.length){const nr=4.8+(S.ring+1)*1.6;for(const[x,y]of tiles){const d=DI[y*N+x];if(d>R()&&d<=nr&&T[y*N+x]!==3){const p=iso(x+.5,y+.5);dia(c,p.x,p.y,32,16);c.fillStyle='rgba(255,220,80,.4)';c.fill()}}}
   for(const s of SH)shellDraw(c,s);
   const gid=tool==='move'&&moving?moving.id:(tool&&IT[tool]?tool:null);
@@ -922,7 +939,7 @@ function click(sx,sy){const w=toWorld(sx,sy),t=toTile(w);
   
   if(tool==='move'){if(!moving){const bb=OCC.get(t.x+','+t.y);if(bb){moving=bb;toast('Elige dónde colocarlo')}}else{if(canPlace(moving.id,t.x,t.y,moving)){moving.x=t.x;moving.y=t.y;reocc();G.forEach(o=>o.path=route(o));save();moving=null;tool=null;buildShop()}else toast('No cabe ahí · Esc para cancelar')}return}
   if(tool&&IT[tool]){if(canPlace(tool,t.x,t.y)){const it=IT[tool];S.coins-=it.cost;S.b.push({id:tool,x:t.x,y:t.y,s:0});reocc();G.forEach(o=>o.path=route(o));gain(Math.ceil(it.cost/10));const p=center(S.b[S.b.length-1]);FX.push({x:p.x,y:p.y-20,t:0,txt:'-'+it.cost,col:'#fff'});tool=null;save();hud();buildShop()}
-    else if(hasTrash(t.x,t.y))toast('Limpia primero la basura');else if(S.coins<IT[tool].cost)toast('No tienes monedas suficientes');else if(!own(t.x,t.y)&&land(t.x,t.y))toast('Ese terreno aún no es tuyo: amplía la isla');return}
+    else if(hasTrash(t.x,t.y))toast('Limpia primero la basura');else if(S.coins<IT[tool].cost)toast('No tienes monedas suficientes');else if(IT[tool].zone==='water')toast(T[t.y*N+t.x]===7?'Ponlo pegado a la orilla para que lleguen los turistas':'Este edificio va en el agua de la laguna');else if(IT[tool].zone==='beach')toast('Este edificio va en la arena de la playa');else if(!own(t.x,t.y)&&land(t.x,t.y))toast('Ese terreno aún no es tuyo: amplía la isla');return}
   if(tool==='sell'){const bb=OCC.get(t.x+','+t.y);if(bb){collect(bb);const back=Math.floor(IT[bb.id].cost/2);S.coins+=back;S.b.splice(S.b.indexOf(bb),1);reocc();toast(`Vendido: +${back} monedas`);save();hud();buildShop()}return}
   for(let i=0;i<S.trash.length;i++){const r=S.trash[i],p=iso(r.x+.5,r.y+.5);if((r.x===t.x&&r.y===t.y)||Math.hypot(w.x-p.x,w.y-(p.y-16))<24){cleanTrash(i);return}}
   for(const bb of S.b){if(!(bb.s>=1)&&!ripe(bb))continue;const p=center(bb),by=p.y-hgt(bb)-16;if(Math.hypot(w.x-p.x,w.y-by)<20&&collect(bb))return}
@@ -954,13 +971,13 @@ function hud(){$('islNameT').textContent=islNm();{const av=AVS.includes(S.av)?S.
   $('clock').textContent=(night()>.3?'Noche':'Día')+(pineT>0?` · Piña x2 ${Math.ceil(pineT)} s`:'');
   const wc={};G.forEach(g=>wc[g.want]=(wc[g.want]||0)+1);$('wants').innerHTML='Lo que buscan tus turistas'+WANTS.map(k=>`<div><i style="background:${CAT[k][1]}"></i>${CAT[k][0]}<em>${wc[k]||0}${has(k)?'':' · falta'}</em></div>`).join('');
   document.querySelectorAll('.card[data-id]').forEach(el=>el.classList.toggle('off',S.coins<IT[el.dataset.id].cost))}
-const TABS=[['edif','Atracciones'],['aloj','Alojamiento'],['deco','Decoración'],['amul','Volcán']];
-function buildShop(){$('tabs').innerHTML=TABS.map(([k,n])=>`<button class="tab${tab===k?' sel':''}" data-k="${k}">${n}</button>`).join('');
+const TABS=[['edif','Atracciones'],['aloj','Alojamiento'],['deco','Decoración'],['playa','Playa'],['amul','Volcán']];
+function buildShop(){if(tab==='playa'&&!ISLAND.sandBuild)tab='edif';$('tabs').innerHTML=TABS.filter(([k])=>k!=='playa'||ISLAND.sandBuild).map(([k,n])=>`<button class="tab${tab===k?' sel':''}" data-k="${k}">${n}</button>`).join('');
   $('tabs').querySelectorAll('.tab').forEach(el=>el.onclick=()=>{tab=el.dataset.k;buildShop()});
   const e=EXP[S.ring];
   let h=`<button class="tool${tool==='expand'?' sel':''}" data-t="expand"><img class="tico" src="ui/n_islands.webp" alt="">Mis islas<small>${S.owned.length} de ${islTotal()}</small></button>`;
   if(tab==='amul')h+=CHARMS.map(ch=>`<button class="card" data-ch="${ch.id}"><div class="n">${ch.n}</div><canvas width="152" height="128"></canvas><div><div class="p"><span class="shell"></span>${costOf(ch)}</div><div class="d">${ch.txt}. Échalo al volcán.</div></div><span class="buy use">Usar</span></button>`).join('');
-  else h+=Object.keys(IT).filter(id=>{const c=IT[id].c;return tab==='aloj'?c==='aloj':tab==='deco'?c==='deco':c!=='aloj'&&c!=='deco'}).map(id=>{const it=IT[id];return `<button class="card${tool===id?' sel':''}${S.coins<it.cost?' off':''}" data-id="${id}"><div class="n">${it.n}</div><canvas width="152" height="128"></canvas>${(n=>`<span class="own${n?'':' zero'}" title="Los que tienes en esta isla">Tienes ${n}</span>`)(count(id))}<span class="chip" style="background:${CAT[it.c][1]}">${CAT[it.c][0]}</span><div><div class="p"><span class="coin"></span>${it.cost}</div><div class="d">${DESC[id]}</div></div><span class="buy">${tool===id?'Elegido':'Comprar'}</span>${S.lvl<it.lvl?`<div class="lock">Nivel ${it.lvl}</div>`:''}</button>`}).join('');
+  else h+=Object.keys(IT).filter(id=>{const c=IT[id].c;if(tab==='playa')return !!IT[id].zone;if(IT[id].zone)return false;return tab==='aloj'?c==='aloj':tab==='deco'?c==='deco':c!=='aloj'&&c!=='deco'}).map(id=>{const it=IT[id];return `<button class="card${tool===id?' sel':''}${S.coins<it.cost?' off':''}" data-id="${id}"><div class="n">${it.n}</div><canvas width="152" height="128"></canvas>${(n=>`<span class="own${n?'':' zero'}" title="Los que tienes en esta isla">Tienes ${n}</span>`)(count(id))}<span class="chip" style="background:${CAT[it.c][1]}">${CAT[it.c][0]}</span><div><div class="p"><span class="coin"></span>${it.cost}</div><div class="d">${DESC[id]}</div></div><span class="buy">${tool===id?'Elegido':'Comprar'}</span>${S.lvl<it.lvl?`<div class="lock">Nivel ${it.lvl}</div>`:''}</button>`}).join('');
   const row=$('shop');row.innerHTML=h;
   row.querySelectorAll('.card[data-id]').forEach(el=>{const id=el.dataset.id,c=el.querySelector('canvas').getContext('2d'),big=IT[id].sz>1||IT[id].h>70;c.scale(2,2);c.translate(38,big?46:56);if(big)c.scale(.55,.55);if(sprOf(id,0)){const im=sprOf(id,0),w=SPRDEF[id][0],h=w*im.height/im.width,f=Math.min(70/w,60/h);c.setTransform(2,0,0,2,0,0);c.translate(38,62);c.scale(f,f);drawSpr(c,id,0,0,-TH/2*IT[id].sz-4,0)}else D[id](c,0,0,0,0);
     el.onclick=()=>{if(S.lvl<IT[id].lvl){toast(`Se desbloquea en el nivel ${IT[id].lvl}`);return}tool=tool===id?null:id;moving=null;buildShop();if(tool)shopOpen(false)}});
