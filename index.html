@@ -83,7 +83,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
   <canvas id="cv"></canvas>
   <div class="mis" id="mis"></div>
   <div class="wants" id="wants"></div>
-  <div class="mapbtns"><button class="hb" id="zin" aria-label="Acercar" title="Acercar">+</button><button class="hb" id="zout" aria-label="Alejar" title="Alejar">−</button><button class="hb" id="reset" aria-label="Reiniciar partida" title="Reiniciar partida">Reiniciar</button></div>
+  <div class="mapbtns"><button class="hb" id="zin" aria-label="Acercar" title="Acercar">+</button><button class="hb" id="zout" aria-label="Alejar" title="Alejar">−</button></div>
   <div class="toasts" id="toasts"></div>
   <div class="ctx" id="ctx"></div>
   <div class="hint">Toca a un turista triste para darle un raspado (10 monedas)<br>Arrastra para mover · rueda para zoom · Esc para soltar</div>
@@ -784,7 +784,6 @@ cv.addEventListener('pointerleave',()=>{if(!down)hover=null});
 cv.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY<0?1.12:1/1.12)},{passive:false});
 function zoom(k){cam.z=Math.max(.4,Math.min(2.4,cam.z*k));placeCtx()}
 $('zin').onclick=()=>zoom(1.2);$('zout').onclick=()=>zoom(1/1.2);
-let rs=0;$('reset').onclick=()=>{if(Date.now()-rs<3000){S=NEW();S.isl=(Math.random()*ISLANDS.length)|0;S.owned=[S.isl];S.other={};applyIsland(S.isl);reocc();fixLayout();G=[];SH=[];setTimeout(showWelcome,300);moving=null;tool=null;reocc();save();showMis();buildShop();hud();toast('Isla reiniciada');rs=0}else{rs=Date.now();toast('¿Reiniciar la isla? Pulsa la rueda otra vez para confirmar')}};
 addEventListener('keydown',e=>{if(e.key==='Escape'){closeM();closeCtx();tool=null;moving=null;buildShop()}});
 
 function hud(){$('coins').textContent=S.coins.toLocaleString('es-ES');$('shells').textContent=S.shells;$('lvl').textContent=S.lvl;$('xpbar').style.width=Math.min(100,S.xp/need(S.lvl)*100)+'%';$('xpt').textContent=S.xp+'/'+need(S.lvl);
