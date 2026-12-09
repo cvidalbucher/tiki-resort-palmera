@@ -529,9 +529,9 @@ const ripe=b=>{const tr=TREES[b.id];return tr&&b.gr>=tr.t};
 
 const MIS=[
  {t:'Construye 2 cabañas tiki',ids:['hut'],ok:()=>count('hut')>=2,r:100},
- {t:'Recoge 100 monedas de tus atracciones',ok:()=>S.col>=100,r:80},
+ {t:'Recoge 100 monedas de tus atracciones',ok:()=>ic('col')>=100,r:80},
  {t:'Planta 3 árboles frutales',ids:['ftree','banana','mango'],ok:()=>count('ftree')+count('banana')+count('mango')>=3,r:60},
- {t:'Recoge 5 conchas en la playa',ok:()=>(S.shc||0)>=5,r:100},
+ {t:'Recoge 5 conchas en la playa',ok:()=>ic('shc')>=5,r:100},
  {t:'Ten 5 huéspedes con felicidad media del 70 %',ok:()=>G.length>=5&&happyAvg()>=70,r:150},
  {t:'Mejora una cabaña hasta la Cabaña del capitán',ok:()=>S.b.some(b=>b.id==='hut'&&(b.u||0)>=2),r:200},
  {t:'Abre una tienda de souvenirs',ids:['souv'],ok:()=>count('souv')>=1,r:150},
@@ -539,17 +539,17 @@ const MIS=[
  {t:'Ten 15 huéspedes a la vez',ok:()=>G.length>=15,r:400},
  {t:'Levanta el templo tiki',ids:['temple'],ok:()=>count('temple')>=1,r:600},
  {t:'Llega al nivel 7',ok:()=>S.lvl>=7,r:1000},
- {t:'Recoge fruta de los árboles 10 veces',ok:()=>(S.harv||0)>=10,r:300},
- {t:'Limpia 15 basuras de la isla',ok:()=>(S.cleaned||0)>=15,r:300},
+ {t:'Recoge fruta de los árboles 10 veces',ok:()=>ic('harv')>=10,r:300},
+ {t:'Limpia 15 basuras de la isla',ok:()=>ic('cleaned')>=15,r:300},
  {t:'Talla tu primer tiki en el Taller',ok:()=>(S.carved||0)>=1,r:200,sh:2},
  {t:'Abre una heladería',ids:['ice'],ok:()=>count('ice')>=1,r:350},
  {t:'Coloca 3 tótems tiki',ids:['totem','totem2','totem3'],ok:()=>count('totem')+count('totem2')+count('totem3')>=3,r:400},
  {t:'Lanza un amuleto al volcán',ok:()=>(S.charms||0)>=1,r:300},
  {t:'Monta 2 barbacoas',ids:['food'],ok:()=>count('food')>=2,r:400},
  {t:'Construye una piscina',ids:['pool'],ok:()=>count('pool')>=1,r:600},
- {t:'Recoge 2.000 monedas de tus atracciones',ok:()=>S.col>=2000,r:500},
+ {t:'Recoge 2.000 monedas de tus atracciones',ok:()=>ic('col')>=2000,r:500},
  {t:'Mejora el chiringuito hasta el Bar tiki',ok:()=>S.b.some(b=>b.id==='bar'&&(b.u||0)>=1),r:500},
- {t:'Recoge 30 conchas en la playa',ok:()=>(S.shc||0)>=30,r:600,sh:5},
+ {t:'Recoge 30 conchas en la playa',ok:()=>ic('shc')>=30,r:600,sh:5},
  {t:'Llega al nivel 8',ok:()=>S.lvl>=8,r:1500},
  {t:'Desbloquea una isla nueva',ok:()=>S.owned.length>=2,r:2000,sh:5},
  {t:'Ten 25 huéspedes a la vez',ok:()=>G.length>=25,r:700},
@@ -563,8 +563,48 @@ const MIS=[
  {t:'Ten 50 edificios en una isla',ok:()=>S.b.length>=50,r:3000},
  {t:'Llega al nivel 15',ok:()=>S.lvl>=15,r:5000,sh:10}
 ];
-const misIds=()=>{const m=MIS[S.mi];return m&&m.ids?m.ids:[]};
-const showMis=()=>{const m=MIS[S.mi];if(typeof misSeen!=='undefined'&&misSeen!==S.mi&&$('misBtn'))$('misBtn').classList.toggle('new',!$('mis').classList.contains('on'));$('mis').innerHTML=m?`<b>Misión ${S.mi+1} de ${MIS.length}</b><span></span><em>Recompensa: ${m.r} monedas${m.sh?` y ${m.sh} conchas`:''}</em>`:`<b>¡Resort completo!</b><span>Has superado todas las misiones.</span>`;if(m)$('mis').querySelector('span').textContent=m.t};
+
+const ic=k=>{S.isc=S.isc||{};const o=S.isc[S.isl]||{};return o[k]||0},icAdd=(k,n)=>{S.isc=S.isc||{};const o=S.isc[S.isl]=S.isc[S.isl]||{};o[k]=(o[k]||0)+n};
+const TREE3=['ftree','banana','mango'],cT=()=>count('ftree')+count('banana')+count('mango');
+const MISL={
+ 4:[{t:'Construye 3 cabañas tiki en esta isla',ids:['hut'],ok:()=>count('hut')>=3,r:400},
+  {t:'Planta 4 árboles frutales',ids:TREE3,ok:()=>cT()>=4,r:400},
+  {t:'Abre un puesto de zumos',ids:['juice'],ok:()=>count('juice')>=1,r:500},
+  {t:'Recoge 500 monedas de las atracciones de esta isla',ok:()=>ic('col')>=500,r:500},
+  {t:'Construye una piscina',ids:['pool'],ok:()=>count('pool')>=1,r:700},
+  {t:'Ten 12 huéspedes a la vez',ok:()=>G.length>=12,r:800},
+  {t:'Coloca 3 tótems tiki',ids:['totem','totem2','totem3'],ok:()=>count('totem')+count('totem2')+count('totem3')>=3,r:800},
+  {t:'Monta el escenario luau',ids:['stage'],ok:()=>count('stage')>=1,r:1200},
+  {t:'Levanta el templo tiki',ids:['temple'],ok:()=>count('temple')>=1,r:1500},
+  {t:'Recoge 3.000 monedas en esta isla',ok:()=>ic('col')>=3000,r:2000,sh:5},
+  {t:'Ten 20 huéspedes con felicidad media del 80 %',ok:()=>G.length>=20&&happyAvg()>=80,r:2500,sh:8}],
+ 5:[{t:'Construye 2 bungalows',ids:['bunga'],ok:()=>count('bunga')>=2,r:800},
+  {t:'Abre 2 puestos de zumos',ids:['juice'],ok:()=>count('juice')>=2,r:800},
+  {t:'Construye un helipuerto',ids:['heli'],ok:()=>count('heli')>=1,r:1000},
+  {t:'Mejora un puesto de zumos a Zumería tropical',ok:()=>S.b.some(b=>b.id==='juice'&&(b.u||0)>=1),r:1000},
+  {t:'Planta 6 árboles frutales',ids:TREE3,ok:()=>cT()>=6,r:900},
+  {t:'Recoge fruta 15 veces en esta isla',ok:()=>ic('harv')>=15,r:1000},
+  {t:'Construye 2 torres tiki',ids:['hotel'],ok:()=>count('hotel')>=2,r:1500},
+  {t:'Ten 25 huéspedes a la vez',ok:()=>G.length>=25,r:2000},
+  {t:'Coloca la fuente de bambú y la cascada de piedra',ids:['fount','fount2'],ok:()=>count('fount')>=1&&count('fount2')>=1,r:1500},
+  {t:'Recoge 6.000 monedas en esta isla',ok:()=>ic('col')>=6000,r:3000,sh:8},
+  {t:'Mejora el templo tiki al máximo',ids:['temple'],ok:()=>S.b.some(b=>b.id==='temple'&&(b.u||0)>=maxU(b)-1),r:4000,sh:10}],
+ 6:[{t:'Pon una sombrilla con tumbonas en la playa',ids:['umbrella'],ok:()=>count('umbrella')>=1,r:800},
+  {t:'Abre el chiringuito de playa',ids:['beachbar'],ok:()=>count('beachbar')>=1,r:1000},
+  {t:'Coloca la torre de socorrista',ids:['lifeguard'],ok:()=>count('lifeguard')>=1,r:1000},
+  {t:'Monta un campo de vóley playa',ids:['volley'],ok:()=>count('volley')>=1,r:1500},
+  {t:'Construye un bungalow sobre el agua',ids:['wbunga'],ok:()=>count('wbunga')>=1,r:2500},
+  {t:'Pon el flamenco y el donut en la laguna',ids:['flamingo','donut'],ok:()=>count('flamingo')>=1&&count('donut')>=1,r:800},
+  {t:'Abre el bar flotante',ids:['wbar'],ok:()=>count('wbar')>=1,r:2500},
+  {t:'Construye la plataforma con tobogán',ids:['slide'],ok:()=>count('slide')>=1,r:3000},
+  {t:'Ten 8 edificios de playa o de agua',ok:()=>S.b.filter(b=>IT[b.id].zone).length>=8,r:3000},
+  {t:'Recoge 20 basuras en esta isla',ok:()=>ic('cleaned')>=20,r:2000},
+  {t:'Ten 30 huéspedes a la vez',ok:()=>G.length>=30,r:4000,sh:10},
+  {t:'Recoge 10.000 monedas en esta isla',ok:()=>ic('col')>=10000,r:6000,sh:15}]};
+function migrMis(){if(S.misV)return;S.misV=1;S.mis=S.mis||{};S.isc=S.isc||{};const mi=S.mi||0;for(const i of (S.owned||[S.isl])){if(ISLANDS[i]&&!ISLANDS[i].tier){S.mis[i]=mi;S.isc[i]={col:S.col||0,shc:S.shc||0,harv:S.harv||0,cleaned:S.cleaned||0}}}}
+const curMIS=()=>MISL[S.isl]||MIS,miGet=()=>{S.mis=S.mis||{};return S.mis[S.isl]||0},miInc=()=>{S.mis=S.mis||{};S.mis[S.isl]=miGet()+1};
+const misIds=()=>{const m=curMIS()[miGet()];return m&&m.ids?m.ids:[]};
+const showMis=()=>{const m=curMIS()[miGet()];if(typeof misSeen!=='undefined'&&misSeen!==S.isl+':'+miGet()&&$('misBtn'))$('misBtn').classList.toggle('new',!$('mis').classList.contains('on'));$('mis').innerHTML=m?`<b>Misión ${miGet()+1} de ${curMIS().length}</b><span></span><em>Recompensa: ${m.r} monedas${m.sh?` y ${m.sh} conchas`:''}</em>`:`<b>¡Resort completo!</b><span>Has superado todas las misiones.</span>`;if(m)$('mis').querySelector('span').textContent=m.t};
 function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;$('toasts').appendChild(d);while($('toasts').children.length>3)$('toasts').firstChild.remove();setTimeout(()=>d.remove(),2800)}
 function gain(x){S.xp+=Math.round(x*(PERK.sacred?1.25:1));let up=false;while(S.xp>=need(S.lvl)){S.xp-=need(S.lvl);S.lvl++;const bonus=50*S.lvl;S.coins+=bonus;S.shells++;up=true}if(up){buildShop();showLevel(S.lvl)}}
 
@@ -900,7 +940,7 @@ function trashType(id){return id==='fruit'||id==='ice'?1:id==='food'?2:0}
 function dropTrash(b,t){if(S.trash.length>=10)return;const z=b?IT[b.id].sz:1,cx=b?b.x:SPAWN.x,cy=b?b.y:SPAWN.y,c=[];
   for(let i=-2;i<=z+1;i++)for(let j=-2;j<=z+1;j++){const x=cx+i,y=cy+j;if(walkable(x,y)&&!hasTrash(x,y)&&!(x===SPAWN.x&&y===SPAWN.y)&&coverFrac(x,y)<=.25)c.push([x,y])}
   if(!c.length)return;const [x,y]=pick(c);S.trash.push({x,y,t:t==null?(rnd()*3)|0:t});if(S.trash.length===5||S.trash.length===10)toast('¡Hay mucha basura! Tus turistas están perdiendo la felicidad');save()}
-function cleanTrash(i){const r=S.trash[i];S.trash.splice(i,1);S.coins+=2;S.cleaned=(S.cleaned||0)+1;gain(3);const p=iso(r.x+.5,r.y+.5);FX.push({x:p.x,y:p.y-30,t:0,txt:'¡Limpio! +2',col:'#8ef27a'});save();hud()}
+function cleanTrash(i){const r=S.trash[i];S.trash.splice(i,1);S.coins+=2;S.cleaned=(S.cleaned||0)+1;icAdd('cleaned',1);gain(3);const p=iso(r.x+.5,r.y+.5);FX.push({x:p.x,y:p.y-30,t:0,txt:'¡Limpio! +2',col:'#8ef27a'});save();hud()}
 function trashDraw(c,r){const im=TRIMG[r.t],p=iso(r.x+.5,r.y+.5);shadow(c,p.x,p.y,18);if(im&&im.complete&&im.naturalWidth){const w=42,h=w*im.height/im.width;c.drawImage(im,p.x-w/2,p.y-h+6,w,h)}else{ball(c,p.x,p.y-12,14,'#333','#111')}
   for(let k=0;k<3;k++){const a=time*(3+k)+k*2.1+r.x;circ(c,p.x+Math.cos(a)*16,p.y-34+Math.sin(a*1.3)*7,1.6,'#222')}}
 let trashT=120;
@@ -913,7 +953,7 @@ function fruitIcon(c,x,y,k){c.lineCap='round';{const im=FRIMG[k];if(im&&im.compl
   else{ball(c,x,y,7,'#8a5a2b','#4a2c14');circ(c,x-2,y-2,1.2,'#2a1608');circ(c,x+2,y-2,1.2,'#2a1608')}}
 let noFruitT=0;
 function fruitOk(b){if(b.id!=='fruit'&&b.id!=='juice')return 1;if(S.fruit>0){S.fruit--;return 1}if(time>noFruitT){noFruitT=time+20;toast(b.id==='juice'?'¡Tu puesto de zumos se ha quedado sin fruta! Recógela de los árboles':'¡Tu puesto de frutas se ha quedado sin fruta! Recógela de los árboles')}return 0}
-function harvest(b){const tr=TREES[b.id];b.gr=0;S.fruit+=tr.y;S.harv=(S.harv||0)+1;gain(2);const p=center(b);FX.push({x:p.x,y:p.y-hgt(b)-10,t:0,txt:`+${tr.y} ${tr.n}`,col:'#ffd166'});save();hud()}
+function harvest(b){const tr=TREES[b.id];b.gr=0;S.fruit+=tr.y;S.harv=(S.harv||0)+1;icAdd('harv',1);gain(2);const p=center(b);FX.push({x:p.x,y:p.y-hgt(b)-10,t:0,txt:`+${tr.y} ${tr.n}`,col:'#ffd166'});save();hud()}
 function addShell(){if(SH.length>=10)return;const free=ISLAND.sand.map((p,i)=>i).filter(i=>!SH.some(s=>s.i===i));if(!free.length)return;SH.push({i:pick(free),t:(rnd()*5)|0,c:pick(['#ffd6e0','#fff0c9','#d6f0ff'])})}
 const SHIMG=[0,1,2,3,4].map(k=>{const i=new Image();i.src=`sprites/shell_${k}.webp`;return i});
 function update(dt){time+=dt;S.pt=(S.pt||0)+dt;const cap=capacity(),ap=appeal(),hap=happyAvg();
@@ -943,7 +983,7 @@ function update(dt){time+=dt;S.pt=(S.pt||0)+dt;const cap=capacity(),ap=appeal(),
     else g.hp=Math.min(100,g.hp+2+ap*.03);
     g.v++;pickTarget(g)}
   for(let i=FX.length-1;i>=0;i--){FX[i].t+=dt;if(FX[i].t>1.2)FX.splice(i,1)}
-  tick+=dt;if(tick>.5){tick=0;for(const b of S.b)if(b.ut&&b.ut<=Date.now()){b.u=b.nu;delete b.ut;delete b.nu;toast(`¡Obra terminada: ${bname(b)}!`);const p=center(b);FX.push({x:p.x,y:p.y-60,t:0,txt:'★',col:'#ffd166'});gain(20);save()}const m=MIS[S.mi];if(m&&m.ok()){S.coins+=m.r;S.shells+=m.sh||0;gain(Math.ceil(m.r/5));toast(`Misión completada: +${m.r} monedas${m.sh?` y ${m.sh} conchas`:''}`);S.mi++;showMis();buildShop();save()}hud()}
+  tick+=dt;if(tick>.5){tick=0;for(const b of S.b)if(b.ut&&b.ut<=Date.now()){b.u=b.nu;delete b.ut;delete b.nu;toast(`¡Obra terminada: ${bname(b)}!`);const p=center(b);FX.push({x:p.x,y:p.y-60,t:0,txt:'★',col:'#ffd166'});gain(20);save()}const m=curMIS()[miGet()];if(m&&m.ok()){S.coins+=m.r;S.shells+=m.sh||0;gain(Math.ceil(m.r/5));toast(`Misión completada: +${m.r} monedas${m.sh?` y ${m.sh} conchas`:''}`);miInc();showMis();buildShop();save()}hud()}
   wantT-=dt;if(wantT<=0){wantT=25;const miss=WANTS.filter(w=>!has(w)&&G.some(g=>g.want===w));if(miss.length&&G.length>2)toast(`Tus turistas piden: ${CAT[miss[0]][0].toLowerCase()}`)}
 }
 
@@ -991,7 +1031,7 @@ let last=performance.now();
 function loop(n){const dt=Math.min(.1,(n-last)/1000);last=n;update(dt);render();requestAnimationFrame(loop)}
 
 // interacción
-function collect(bb){if(ripe(bb)){harvest(bb);return true}const amt=Math.floor(bb.s);if(amt<1)return false;bb.s-=amt;S.coins+=amt;S.col+=amt;gain(Math.ceil(amt/3));const p=center(bb);FX.push({x:p.x,y:p.y-hgt(bb)-10,t:0,txt:'+'+amt,col:'#ffc83d'});save();hud();return true}
+function collect(bb){if(ripe(bb)){harvest(bb);return true}const amt=Math.floor(bb.s);if(amt<1)return false;bb.s-=amt;S.coins+=amt;S.col+=amt;icAdd('col',amt);gain(Math.ceil(amt/3));const p=center(bb);FX.push({x:p.x,y:p.y-hgt(bb)-10,t:0,txt:'+'+amt,col:'#ffc83d'});save();hud();return true}
 function click(sx,sy){const w=toWorld(sx,sy),t=toTile(w);
   
   if(tool==='move'){if(!moving){const bb=OCC.get(t.x+','+t.y);if(bb){moving=bb;toast('Elige dónde colocarlo')}}else{if(canPlace(moving.id,t.x,t.y,moving)){moving.x=t.x;moving.y=t.y;reocc();G.forEach(o=>{const p=route(o);if(p)o.path=p;else pickTarget(o)});save();moving=null;tool=null;buildShop()}else toast('No cabe ahí · Esc para cancelar')}return}
@@ -1000,7 +1040,7 @@ function click(sx,sy){const w=toWorld(sx,sy),t=toTile(w);
   if(tool==='sell'){const bb=OCC.get(t.x+','+t.y);if(bb){collect(bb);const back=Math.floor(IT[bb.id].cost/2);S.coins+=back;S.b.splice(S.b.indexOf(bb),1);reocc();toast(`Vendido: +${back} monedas`);save();hud();buildShop()}return}
   for(let i=0;i<S.trash.length;i++){const r=S.trash[i],p=iso(r.x+.5,r.y+.5);if((r.x===t.x&&r.y===t.y)||Math.hypot(w.x-p.x,w.y-(p.y-16))<24){cleanTrash(i);return}}
   for(const bb of S.b){if(!(bb.s>=1)&&!ripe(bb))continue;const p=center(bb),by=p.y-hgt(bb)-16;if(Math.hypot(w.x-p.x,w.y-by)<20&&collect(bb))return}
-  for(let i=0;i<SH.length;i++){const sp=ISLAND.sand[SH[i].i]||[0,0],p=ipx(sp[0],sp[1]);if(Math.hypot(w.x-p.x,w.y-p.y+10)<18){SH.splice(i,1);S.shells++;S.shc=(S.shc||0)+1;gain(2);FX.push({x:p.x,y:p.y-14,t:0,txt:'+1 concha',col:'#ffd6e0'});save();hud();buildShop();return}}
+  for(let i=0;i<SH.length;i++){const sp=ISLAND.sand[SH[i].i]||[0,0],p=ipx(sp[0],sp[1]);if(Math.hypot(w.x-p.x,w.y-p.y+10)<18){SH.splice(i,1);S.shells++;S.shc=(S.shc||0)+1;icAdd('shc',1);gain(2);FX.push({x:p.x,y:p.y-14,t:0,txt:'+1 concha',col:'#ffd6e0'});save();hud();buildShop();return}}
   {const bb=hitB(w)||OCC.get(t.x+','+t.y);if(bb){if(!collect(bb))showCtx(bb);return}}
   if(boatHit(w)){showExpand();return}
   if(volHit(w)){showVolcano();return}
@@ -1195,11 +1235,11 @@ function showJuice(){jzTick();const z=jzS(),lv=jzMax();
 
 function shopOpen(o){$('shopP').classList.toggle('open',o);$('shopBg').classList.toggle('on',o);$('shopBtn').classList.toggle('on',o)}
 $('shopBtn').onclick=()=>shopOpen(!$('shopP').classList.contains('open'));$('shopX').onclick=()=>shopOpen(false);$('shopBg').onclick=()=>shopOpen(false);
-let misSeen=-1;$('misBtn').onclick=()=>{const on=!$('mis').classList.contains('on');$('mis').classList.toggle('on',on);if(on){misSeen=S.mi;$('misDot').hidden=true;$('misBtn').classList.remove('new')}};
+let misSeen=-1;$('misBtn').onclick=()=>{const on=!$('mis').classList.contains('on');$('mis').classList.toggle('on',on);if(on){misSeen=S.isl+':'+miGet();$('misDot').hidden=true;$('misBtn').classList.remove('new')}};
 $('helpBtn').onclick=()=>modal(`<h2>Cómo se juega</h2><div style="text-align:left;font-weight:700;line-height:1.5"><p>🛖 Abre la <b>Tienda</b> (abajo a la izquierda), elige un edificio y tócalo en la isla para colocarlo.</p><p>🪙 Toca las monedas que salen de tus atracciones para recogerlas.</p><p>🙂 Toca a un turista triste para darle un raspado (10 monedas).</p><p>🗑️ Recoge la basura tocándola: si hay mucha, los turistas se enfadan.</p><p>🏗️ Toca cualquier edificio para mejorarlo, moverlo, rotarlo o venderlo.</p><p>⛵ Pulsa el barco <b>VIAJAR</b> para ir a tus otras islas.</p><p>🏆 En <b>Amigos</b> puedes visitar las islas de tus amigos, recoger su basura y enviarles regalos.</p><p>🔍 Arrastra para moverte por la isla y usa la rueda o los botones + y − para el zoom.</p></div><div class="btns"><button class="b3 g" onclick="document.getElementById('modal').classList.remove('on')">¡Entendido!</button></div>`);
 
 for(const b of S.b)if((b.u||0)>=maxU(b)){b.u=maxU(b)-1;delete b.ut;delete b.nu}
-buildShop();showMis();hud();carveUI();workUI();
+migrMis();buildShop();showMis();hud();carveUI();workUI();
 if(S.welcome){delete S.welcome;save();setTimeout(showWelcome,500)}
 setInterval(save,5000);addEventListener('pagehide',save);
 toast('¡Bienvenido a tu isla! Construye y recoge monedas');
@@ -1218,7 +1258,7 @@ async function checkCleanups(){if(!SB||!ME)return;try{const {data,error}=await S
   const ids=[...new Set(data.map(c=>c.from_id))];const {data:ps}=await SB.from('profiles').select('id,name').in('id',ids);const names=(ps||[]).map(p=>p.name).join(', ')||'Un amigo';
   toast(`${names} ha recogido ${n} ${n>1?'basuras':'basura'} de tu isla. ¡Gracias!`);liveSync()}catch(e){console.warn('limpiezas',e)}}
 const toEmail=n=>n.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]/g,'')+'@jugadores.palmeraresort.app';
-function applyState(o){S=o;S.b=(S.b||[]).filter(b=>IT[b.id]);S.trash=Array.isArray(S.trash)?S.trash:[];if(!(S.fruit>=0))S.fruit=10;if(!(S.isl>=0&&S.isl<ISLANDS.length))S.isl=0;if(!Array.isArray(S.owned))S.owned=[S.isl];if(!S.other||typeof S.other!=='object')S.other={};
+function applyState(o){S=o;if(typeof migrMis==='function')migrMis();S.b=(S.b||[]).filter(b=>IT[b.id]);S.trash=Array.isArray(S.trash)?S.trash:[];if(!(S.fruit>=0))S.fruit=10;if(!(S.isl>=0&&S.isl<ISLANDS.length))S.isl=0;if(!Array.isArray(S.owned))S.owned=[S.isl];if(!S.other||typeof S.other!=='object')S.other={};
   for(const b of S.b)if((b.u||0)>=maxU(b)){b.u=maxU(b)-1;delete b.ut;delete b.nu}applyIsland(S.isl);reocc();fixLayout();G=[];SH=[];FX=[];HELI=null;moving=null;tool=null;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}buildShop();showMis();hud()}
 async function cloudSave(){if(!SB||!ME||writing)return;const json=JSON.stringify(S);if(json===lastJson)return;writing=true;
   try{const now=new Date().toISOString();
@@ -1254,7 +1294,7 @@ function showVisit(p){const me=p.id===ME;const day=new Date().toDateString();S.c
     if((S.cl[cur.id]||0)>=5){toast('Ya has recogido 5 basuras hoy en esta isla');return}
     const t=cur.t[best];cur.t=cur.t.filter((_,i)=>i!==best);draw();
     const {error}=await SB.from('cleanups').insert({to_id:cur.id,from_id:ME,x:t[0],y:t[1]});if(error){toast('No se pudo recoger la basura');return}
-    S.cl[cur.id]=(S.cl[cur.id]||0)+1;S.coins+=2;S.cleaned=(S.cleaned||0)+1;gain(3);save();hud();info();toast(`¡Has recogido basura en la isla de ${cur.name}! +2 monedas`)};
+    S.cl[cur.id]=(S.cl[cur.id]||0)+1;S.coins+=2;S.cleaned=(S.cleaned||0)+1;icAdd('cleaned',1);gain(3);save();hud();info();toast(`¡Has recogido basura en la isla de ${cur.name}! +2 monedas`)};
   if($('vS')){$('vS').onclick=()=>sendGift(p.id,'shells',$('vS'));$('vF').onclick=()=>sendGift(p.id,'fruit',$('vF'))}}
 function showLogin(mode='in'){
   modal(`<h2>${mode==='in'?'Entrar':'Crear cuenta'}</h2><p style="margin:0 0 10px;font-weight:700">${mode==='in'?'Entra con tu nombre de jugador para guardar tu partida y jugar con tus amigos.':'Elige un nombre de jugador y una contraseña. Tu partida actual se guardará en tu cuenta.'}</p>
