@@ -399,6 +399,11 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .card .misx{position:absolute;left:-8px;top:-12px;width:30px;height:30px;z-index:2;filter:drop-shadow(0 2px 1px rgba(0,0,0,.35));animation:bob 1.1s ease-in-out infinite}
 .tab{position:relative}.shop .tabs{padding-top:12px;margin-top:-64px}.tab .misx.t{position:absolute;right:-8px;top:-12px;width:22px;height:22px;animation:bob 1.1s ease-in-out infinite;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
 #shopBtn.hasmis::after{content:"";position:absolute;right:-4px;top:-10px;width:26px;height:26px;background:url(ui/i_excl.webp) center/contain no-repeat;animation:bob 1.1s ease-in-out infinite;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
+
+.vtabs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:-4px 0 8px}
+.vtab{border:2px solid #b5762f;background:#fff6dc;color:#7a3b1c;border-radius:10px;padding:4px 10px;font:400 14px "Lilita One";box-shadow:0 2px 0 #8a5a2b;cursor:pointer}
+.vtab.on{background:linear-gradient(#9bd85a,#5fae2e);color:#fff;border-color:#2c6410;box-shadow:0 2px 0 #2c6410;text-shadow:0 1px 0 #2c6410}
+.vtab i{font-style:normal;font-size:12px}
 </style>
 <script>
 {
@@ -1203,9 +1208,10 @@ toast('¡Bienvenido a tu isla! Construye y recoge monedas');
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const SB=(window.SUPA_URL&&window.SUPA_KEY&&!/PEGA_AQUI/.test(window.SUPA_URL)&&window.supabase)?window.supabase.createClient(window.SUPA_URL,window.SUPA_KEY):null;
 let ME=null,MYNAME='',lastJson='',writing=false,syncT=null,liveT=null,lastSig='',visT=null;
-const liveSig=()=>JSON.stringify([S.av,islNm(),S.lvl,S.isl,S.owned.length,S.b.map(b=>[b.id,b.x,b.y,b.u||0,b.r?1:0]),S.trash.map(r=>[r.x,r.y,r.t])]);
+const islsData=()=>{const o={};for(const i of S.owned){const l=i===S.isl?S.b:((S.other||{})[i]||{}).b||[];o[i]={b:l.filter(b=>IT[b.id]).map(b=>[b.id,b.x,b.y,b.u||0,b.r?1:0]),nm:islNm(i)}}return o};
+const liveSig=()=>JSON.stringify([S.owned.length,S.av,islNm(),S.lvl,S.isl,S.owned.length,S.b.map(b=>[b.id,b.x,b.y,b.u||0,b.r?1:0]),S.trash.map(r=>[r.x,r.y,r.t])]);
 async function liveSync(){if(!SB||!ME||writing)return;const sig=liveSig();if(sig===lastSig&&Date.now()-(liveSync.at||0)<45000)return;
-  try{const {error}=await SB.from('profiles').update({av:S.av||'tiki',iname:islNm(),lvl:S.lvl,app:appeal(),isl:S.isl,n:S.owned.length,b:S.b.map(b=>[b.id,b.x,b.y,b.u||0,b.r?1:0]),t:S.trash.map(r=>[r.x,r.y,r.t]),updated_at:new Date().toISOString()}).eq('id',ME);if(!error){lastSig=sig;liveSync.at=Date.now()}}catch(e){}}
+  try{const {error}=await SB.from('profiles').update({av:S.av||'tiki',iname:islNm(),isls:islsData(),lvl:S.lvl,app:appeal(),isl:S.isl,n:S.owned.length,b:S.b.map(b=>[b.id,b.x,b.y,b.u||0,b.r?1:0]),t:S.trash.map(r=>[r.x,r.y,r.t]),updated_at:new Date().toISOString()}).eq('id',ME);if(!error){lastSig=sig;liveSync.at=Date.now()}}catch(e){}}
 async function checkCleanups(){if(!SB||!ME)return;try{const {data,error}=await SB.from('cleanups').select('id,from_id,x,y').eq('to_id',ME);if(error||!data||!data.length)return;
   let n=0;for(const c of data){const i=S.trash.findIndex(r=>r.x===c.x&&r.y===c.y);if(i>=0){const r=S.trash[i];S.trash.splice(i,1);n++;const q=iso(r.x+.5,r.y+.5);FX.push({x:q.x,y:q.y-30,t:0,txt:'¡Limpio!',col:'#8ef27a'})}}
   await SB.from('cleanups').delete().in('id',data.map(c=>c.id));if(!n)return;save();hud();
@@ -1217,7 +1223,7 @@ function applyState(o){S=o;S.b=(S.b||[]).filter(b=>IT[b.id]);S.trash=Array.isArr
 async function cloudSave(){if(!SB||!ME||writing)return;const json=JSON.stringify(S);if(json===lastJson)return;writing=true;
   try{const now=new Date().toISOString();
     const r1=await SB.from('saves').upsert({id:ME,data:S,pt:S.pt||0,updated_at:now});if(r1.error)throw r1.error;
-    const r2=await SB.from('profiles').upsert({id:ME,name:MYNAME,av:S.av||'tiki',iname:islNm(),lvl:S.lvl,app:appeal(),isl:S.isl,n:S.owned.length,b:S.b.map(b=>[b.id,b.x,b.y,b.u||0,b.r?1:0]),t:S.trash.map(r=>[r.x,r.y,r.t]),updated_at:now});if(r2.error)throw r2.error;lastJson=json;lastSig=liveSig()}
+    const r2=await SB.from('profiles').upsert({id:ME,name:MYNAME,av:S.av||'tiki',iname:islNm(),isls:islsData(),lvl:S.lvl,app:appeal(),isl:S.isl,n:S.owned.length,b:S.b.map(b=>[b.id,b.x,b.y,b.u||0,b.r?1:0]),t:S.trash.map(r=>[r.x,r.y,r.t]),updated_at:now});if(r2.error)throw r2.error;lastJson=json;lastSig=liveSig()}
   catch(e){console.warn('nube',e)}writing=false}
 async function checkGifts(){if(!SB||!ME)return;try{const {data,error}=await SB.from('gifts').select('id,from_id,k,n').eq('to_id',ME);if(error||!data||!data.length)return;
   const ids=[...new Set(data.map(g=>g.from_id))];const {data:ps}=await SB.from('profiles').select('id,name').in('id',ids);const nm=id=>(ps||[]).find(p=>p.id===id)?.name||'Un amigo';
@@ -1233,15 +1239,16 @@ function drawSnap(cv,isl,blist,zm){const d=ISLANDS[isl],im=THUMB[isl],c=cv.getCo
 const isOn=p=>p&&p.updated_at&&Date.now()-new Date(p.updated_at).getTime()<70000;
 function visTx(cv,isl){const d=ISLANDS[isl],k=d.k,x0=ICTR.x-d.cx*k,y0=ICTR.y-d.cy*k,f=Math.min(cv.width/(d.w*k),cv.height/(d.h*k));return q=>({x:(q.x-(x0+d.w*k/2))*f+cv.width/2,y:(q.y-(y0+d.h*k/2))*f+cv.height/2,f})}
 function showVisit(p){const me=p.id===ME;const day=new Date().toDateString();S.cl=S.cl&&S.cl.d===day?S.cl:{d:day};
-  modal(`<h2>Isla de ${esc(me?'ti':p.name)}</h2><img class="vav" src="ui/av_${AVS.includes(p.av)?p.av:'tiki'}.webp" alt=""><p style="margin:0 0 8px;font-weight:700">${esc(p.iname||ISLANDS[p.isl]?.name||'')} · nivel <span id="vL">${+p.lvl||1}</span> · atractivo <span id="vA">${+p.app||0}</span> · <span id="vOn"></span></p><canvas id="vis" width="900" height="600" style="width:100%;border-radius:12px;background:#2a8fc2;cursor:pointer"></canvas><p id="vT" style="margin:6px 0 0;font-weight:700"></p>${!me?`<div class="btns" style="margin-top:10px"><button class="b3 g" id="vS">Regalar 2 conchas</button><button class="b3 r" id="vF">Regalar 5 frutas</button></div>`:''}`);
-  $('parch').style.width='min(860px,100%)';const cv=$('vis');let cur=p;
+  modal(`<h2>Isla de ${esc(me?'ti':p.name)}</h2><img class="vav" src="ui/av_${AVS.includes(p.av)?p.av:'tiki'}.webp" alt=""><div class="vtabs" id="vTabs"></div><p style="margin:0 0 8px;font-weight:700"><span id="vN">${esc(p.iname||ISLANDS[p.isl]?.name||'')}</span> · nivel <span id="vL">${+p.lvl||1}</span> · atractivo <span id="vA">${+p.app||0}</span> · <span id="vOn"></span></p><canvas id="vis" width="900" height="600" style="width:100%;border-radius:12px;background:#2a8fc2;cursor:pointer"></canvas><p id="vT" style="margin:6px 0 0;font-weight:700"></p>${!me?`<div class="btns" style="margin-top:10px"><button class="b3 g" id="vS">Regalar 2 conchas</button><button class="b3 r" id="vF">Regalar 5 frutas</button></div>`:''}`);
+  $('parch').style.width='min(860px,100%)';const cv=$('vis');let cur=p,sel=p.isl||0;
+  const tabs=()=>{const L=cur.isls&&Object.keys(cur.isls).length?Object.keys(cur.isls).map(Number):[cur.isl||0];L.sort((a,b)=>(ISLANDS[a].tier||1)-(ISLANDS[b].tier||1)||a-b);$('vTabs').innerHTML=L.length>1?L.map(i=>`<button class="vtab${i===sel?' on':''}" data-vi="${i}">${esc((cur.isls&&cur.isls[i]&&cur.isls[i].nm)||ISLANDS[i].name)}${i===(cur.isl||0)?' <i>📍</i>':''}</button>`).join(''):'';$('vTabs').querySelectorAll('[data-vi]').forEach(b=>b.onclick=()=>{sel=+b.dataset.vi;draw()})};
   const info=()=>{const on=isOn(cur),nt=(cur.t||[]).length,left=5-(S.cl[cur.id]||0);$('vOn').innerHTML=on?'<i class="ondot"></i>Jugando ahora · en directo':'Desconectado · última vez '+(cur.updated_at?new Date(cur.updated_at).toLocaleString('es-ES',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'—');
     $('vL').textContent=+cur.lvl||1;$('vA').textContent=+cur.app||0;
     $('vT').textContent=me?(nt?`Tu isla tiene ${nt} ${nt>1?'basuras':'basura'}.`:'Tu isla está limpia.'):nt?(left>0?`Toca la basura para recogerla (+2 monedas cada una). Hoy puedes recoger ${left} más en esta isla.`:'Ya has recogido 5 basuras hoy en esta isla. ¡Vuelve mañana!'):'¡Su isla está limpia!'};
-  const draw=()=>{cv._t=cur.t||[];drawSnap(cv,cur.isl||0,cur.b);info()};draw();
+  const draw=()=>{const here=sel===(cur.isl||0);cv._t=here?cur.t||[]:[];drawSnap(cv,sel,here?cur.b:((cur.isls||{})[sel]||{}).b||[]);$('vN').textContent=here?(((cur.isls||{})[sel]||{}).nm||cur.iname||ISLANDS[sel].name):(((cur.isls||{})[sel]||{}).nm||ISLANDS[sel].name)+' (aquí no está ahora)';tabs();info()};draw();
   clearInterval(visT);visT=setInterval(async()=>{if(!$('modal').classList.contains('on')||$('vis')!==cv){clearInterval(visT);return}
-    const {data}=await SB.from('profiles').select('id,name,av,iname,lvl,app,isl,n,b,t,updated_at').eq('id',p.id).maybeSingle();if(data&&$('vis')===cv){const ch=JSON.stringify([data.b,data.t,data.isl])!==JSON.stringify([cur.b,cur.t,cur.isl]);cur=data;if(ch)draw();else info()}},4000);
-  if(!me)cv.onclick=async e=>{const r=cv.getBoundingClientRect(),mx=(e.clientX-r.left)*cv.width/r.width,my=(e.clientY-r.top)*cv.height/r.height,T=visTx(cv,cur.isl||0);
+    const {data}=await SB.from('profiles').select('id,name,av,iname,isls,lvl,app,isl,n,b,t,updated_at').eq('id',p.id).maybeSingle();if(data&&$('vis')===cv){const ch=JSON.stringify([data.b,data.t,data.isl,data.isls])!==JSON.stringify([cur.b,cur.t,cur.isl,cur.isls]);if(data.isl!==cur.isl&&sel===cur.isl)sel=data.isl;cur=data;if(ch)draw();else info()}},4000);
+  if(!me)cv.onclick=async e=>{if(sel!==(cur.isl||0))return;const r=cv.getBoundingClientRect(),mx=(e.clientX-r.left)*cv.width/r.width,my=(e.clientY-r.top)*cv.height/r.height,T=visTx(cv,cur.isl||0);
     let best=-1,bd=1e9;(cur.t||[]).forEach((t,i)=>{const q=T(iso(t[0]+.5,t[1]+.5)),dx=mx-q.x,dy=my-(q.y-16*q.f),d=dx*dx+dy*dy;if(d<bd){bd=d;best=i}});
     if(best<0)return;const q=T({x:0,y:0});if(Math.sqrt(bd)>Math.max(26,34*q.f))return;
     if((S.cl[cur.id]||0)>=5){toast('Ya has recogido 5 basuras hoy en esta isla');return}
@@ -1271,7 +1278,7 @@ function updAcc(){$('friendsBtn').querySelector('span').textContent=ME?'Amigos':
 async function showFriends(){if(!SB){modal(`<h2>Amigos</h2><p style="font-weight:700">El juego todavía no está conectado a Supabase. Sigue la guía para pegar tus claves en config.js.</p>`);return}
   if(!ME){showLogin('in');return}
   modal(`<h2>Amigos</h2><p>Cargando jugadores…</p>`);await cloudSave();
-  const {data:ps,error}=await SB.from('profiles').select('id,name,av,iname,lvl,app,isl,n,b,t,updated_at').order('lvl',{ascending:false}).order('app',{ascending:false}).limit(50);
+  const {data:ps,error}=await SB.from('profiles').select('id,name,av,iname,isls,lvl,app,isl,n,b,t,updated_at').order('lvl',{ascending:false}).order('app',{ascending:false}).limit(50);
   if(error){modal(`<h2>Amigos</h2><p>No se han podido cargar los jugadores. Inténtalo de nuevo.</p>`);return}
   const day=new Date().toDateString();S.gl=S.gl||{};
   modal(`<h2>Amigos</h2><p style="margin:0 0 8px;font-weight:700">Clasificación de resorts · has entrado como ${esc(MYNAME)}</p><div class="flist">${ps.map((p,i)=>`<div class="frow${p.id===ME?' me':''}"><span class="pos">${i+1}</span><div class="fav"><img src="ui/av_${AVS.includes(p.av)?p.av:'tiki'}.webp" alt=""><span><span class="nm">${p.id!==ME&&isOn(p)?'<i class="ondot" title="Jugando ahora"></i>':''}${esc(p.id===ME?'Tú':p.name)}</span><small>Nivel ${+p.lvl||1} · atractivo ${+p.app||0} · ${+p.n||1} ${(+p.n||1)>1?'islas':'isla'}</small></span></div><div class="acts"><button class="b3 g" data-v="${i}">Visitar</button>${p.id!==ME?`<button class="b3 r" data-g="${i}" ${giftLeft(p.id)>0?'disabled':''}>${giftLeft(p.id)>0?fmtT(giftLeft(p.id)):'Regalar'}</button>`:''}</div></div>`).join('')}</div>
