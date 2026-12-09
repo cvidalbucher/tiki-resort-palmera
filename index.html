@@ -377,6 +377,17 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .islbtn span b{font-weight:400;color:#ffe27a}
 .islbtn:hover{filter:drop-shadow(0 4px 3px rgba(0,0,0,.35)) brightness(1.08)}.islbtn:active{transform:translateY(2px)}
 @media(max-width:600px){.islbtn img{width:92px}.islbtn span{font-size:13px}}
+
+.jzl{display:grid;gap:8px;max-height:58vh;overflow:auto;text-align:left;padding:2px}
+.jzr{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:10px;align-items:center;background:linear-gradient(#fffaf0,#fbecc8);border:3px solid #d9a24a;border-radius:14px;padding:8px 10px;box-shadow:0 3px 0 #b07c2e}
+.jzr.kn{border-color:#5fae2e;box-shadow:0 3px 0 #2c6410}
+.jzt b{display:block;font:400 17px "Lilita One";color:#7a3b1c}.jzt small{font-weight:700;color:#8a5a2b;font-size:12.5px}
+.jza{display:grid;justify-items:end;gap:4px;text-align:right}.jza small{font-weight:700;color:#7a3b1c;font-size:12px}
+.jzok{font:400 15px "Lilita One";color:#3f9a1c}.jzlk{font-weight:800;color:#8a5a2b;font-size:13px}
+.jzbar{width:150px;height:12px;border-radius:6px;background:#4a2a12;border:2px solid #f3d9a6;overflow:hidden}.jzbar i{display:block;height:100%;background:linear-gradient(#a6ec6a,#4caf2a)}
+.jzg{position:relative;width:50px;height:56px;display:block}.jzg i{position:absolute;left:9px;bottom:2px;width:30px;height:40px;border-radius:4px 4px 10px 10px;border:3px solid #3b200d;box-shadow:inset 4px 0 0 rgba(255,255,255,.45)}
+.jzg img,.jzg b{position:absolute;right:-4px;top:-2px;width:26px;height:26px;font-size:20px;line-height:26px}
+@media(max-width:520px){.jzr{grid-template-columns:44px 1fr}.jza{grid-column:1/-1;justify-items:stretch;text-align:left}.jzbar{width:100%}}
 </style>
 <script>
 {
@@ -413,6 +424,7 @@ const IT={
  hotel:{n:'Torre tiki',cost:350,lvl:4,cap:8,app:6,sz:1,h:96,c:'aloj'},
  stage:{n:'Escenario luau',cost:450,lvl:5,inc:22,app:10,sz:2,h:46,c:'fiesta'},
  temple:{n:'Templo tiki',cost:600,lvl:5,inc:18,app:14,sz:2,h:84,c:'compras'},
+ juice:{n:'Puesto de zumos',cost:180,lvl:3,inc:9,app:4,sz:1,h:50,c:'comida',note:'Investiga recetas de zumo para ganar más'},
  umbrella:{n:'Sombrilla y tumbonas',cost:500,lvl:16,inc:14,app:8,sz:1,h:50,c:'relax',zone:'beach'},
  shower:{n:'Ducha de bambú',cost:450,lvl:16,inc:12,app:7,sz:1,h:60,c:'relax',zone:'beach'},
  bonfire:{n:'Hoguera de playa',cost:600,lvl:16,inc:16,app:9,sz:1,h:30,c:'fiesta',zone:'beach'},
@@ -429,17 +441,26 @@ const IT={
  slide:{n:'Plataforma con tobogán',cost:2800,lvl:16,inc:42,app:18,sz:2,h:70,c:'fiesta',zone:'water'},
  wbunga:{n:'Bungalow sobre el agua',cost:3000,lvl:16,cap:12,app:16,sz:2,h:70,c:'aloj',zone:'water'}
 };
-const DESC={umbrella:'Sombra, tumbonas y el ruido de las olas.',shower:'Agua dulce para quitarse la arena.',bonfire:'Cuentos y malvaviscos al anochecer.',beachbar:'Cócteles con los pies en la arena.',surf:'Tablas para coger las mejores olas.',massage:'Masajes junto al mar. Relax total.',lifeguard:'Vigila la playa y da mucho ambiente.',volley:'Partidos en la arena para los fiesteros.',flamingo:'Un flamenco hinchable flotando en la laguna.',donut:'Un donut gigante para flotar al sol.',kayak:'Paseos por la laguna entre corales.',wbar:'Un bar en medio del agua. ¡Se llega nadando!',glassboat:'Mira los corales sin mojarte.',slide:'Toboganes y chapuzones en la laguna.',wbunga:'Dormir sobre el agua turquesa. Lujo total.',hut:'Cabaña de playa para turistas felices.',fruit:'Zumos y fruta fresca. Les encanta a los que vienen a comer.',bar:'Cócteles al atardecer. Ideal para los fiesteros.',palm:'Sombra y ambiente tropical.',ftree:'Naranjas recién cogidas del árbol.',banana:'Racimos de plátanos para los turistas.',coco:'Cocos frescos para los cócteles.',banpalm:'Una palmera cargada de plátanos.',mango:'Mangos dulces y mucha sombra.',torch:'Ilumina tu isla por la noche.',hammock:'Siesta asegurada para los que buscan relax.',hammock2:'Una red fresquita para echarse la siesta.',lounger:'Cojines mullidos y un coco bien frío.',lounger2:'Sol, zumo de naranja y cero prisas.',ice:'Helados de coco y mango.',castle:'Una obra maestra de arena.',food:'Barbacoa con brasas a fuego lento.',souv:'Recuerdos para llevarse a casa.',totem:'Dicen que trae buena suerte.',totem2:'Protege la isla de los malos espíritus.',totem3:'Transmite calma a todos los turistas.',fount:'Agua fresca y mucho estilo.',fount2:'Una cascada entre rocas y flores.',pool:'La estrella del relax del resort.',bunga:'Bungalow sobre pilotes con vistas.',heli:'Llegan turistas en helicóptero.',hotel:'Torre de tres plantas: muchas camas.',stage:'¡Noches de luau con baile!',temple:'Templo misterioso lleno de tesoros.'};
-const UPN={castle:['Castillo de arena','Fortaleza de arena','Palacio de arena'],hut:['Cabaña tiki','Cabaña del surfista','Cabaña del capitán','Casa de la playa','Villa tiki','Villa de la cascada'],bar:['Chiringuito','Bar tiki','Beach club tiki'],fruit:['Puesto de frutas','Frutería tropical','Mercado de frutas','Gran mercado tropical'],food:['Barbacoa','Barbacoa luau','Asador tiki','Gran banquete luau'],ice:['Heladería','Heladería tropical','Palacio del helado'],souv:['Souvenirs','Tienda de recuerdos','Bazar de la isla','Gran bazar tiki'],pool:['Piscina','Piscina con cascada','Laguna termal'],stage:['Escenario luau','Teatro luau','Gran festival luau'],bunga:['Bungalow','Bungalow con porche','Bungalow familiar','Bungalow de lujo','Bungalow de dos plantas','Gran villa bungalow'],hotel:['Torre tiki','Torre del vigía','Gran torre tiki','Torre del gran jefe'],temple:['Templo tiki','Templo dorado','Santuario del volcán'],heli:['Helipuerto','Helipuerto VIP','Aeródromo tiki']};
+const DESC={juice:'Zumos recién exprimidos. Dentro puedes investigar recetas nuevas.',umbrella:'Sombra, tumbonas y el ruido de las olas.',shower:'Agua dulce para quitarse la arena.',bonfire:'Cuentos y malvaviscos al anochecer.',beachbar:'Cócteles con los pies en la arena.',surf:'Tablas para coger las mejores olas.',massage:'Masajes junto al mar. Relax total.',lifeguard:'Vigila la playa y da mucho ambiente.',volley:'Partidos en la arena para los fiesteros.',flamingo:'Un flamenco hinchable flotando en la laguna.',donut:'Un donut gigante para flotar al sol.',kayak:'Paseos por la laguna entre corales.',wbar:'Un bar en medio del agua. ¡Se llega nadando!',glassboat:'Mira los corales sin mojarte.',slide:'Toboganes y chapuzones en la laguna.',wbunga:'Dormir sobre el agua turquesa. Lujo total.',hut:'Cabaña de playa para turistas felices.',fruit:'Zumos y fruta fresca. Les encanta a los que vienen a comer.',bar:'Cócteles al atardecer. Ideal para los fiesteros.',palm:'Sombra y ambiente tropical.',ftree:'Naranjas recién cogidas del árbol.',banana:'Racimos de plátanos para los turistas.',coco:'Cocos frescos para los cócteles.',banpalm:'Una palmera cargada de plátanos.',mango:'Mangos dulces y mucha sombra.',torch:'Ilumina tu isla por la noche.',hammock:'Siesta asegurada para los que buscan relax.',hammock2:'Una red fresquita para echarse la siesta.',lounger:'Cojines mullidos y un coco bien frío.',lounger2:'Sol, zumo de naranja y cero prisas.',ice:'Helados de coco y mango.',castle:'Una obra maestra de arena.',food:'Barbacoa con brasas a fuego lento.',souv:'Recuerdos para llevarse a casa.',totem:'Dicen que trae buena suerte.',totem2:'Protege la isla de los malos espíritus.',totem3:'Transmite calma a todos los turistas.',fount:'Agua fresca y mucho estilo.',fount2:'Una cascada entre rocas y flores.',pool:'La estrella del relax del resort.',bunga:'Bungalow sobre pilotes con vistas.',heli:'Llegan turistas en helicóptero.',hotel:'Torre de tres plantas: muchas camas.',stage:'¡Noches de luau con baile!',temple:'Templo misterioso lleno de tesoros.'};
+const UPN={juice:['Puesto de zumos','Zumería tropical','Gran bar de zumos'],castle:['Castillo de arena','Fortaleza de arena','Palacio de arena'],hut:['Cabaña tiki','Cabaña del surfista','Cabaña del capitán','Casa de la playa','Villa tiki','Villa de la cascada'],bar:['Chiringuito','Bar tiki','Beach club tiki'],fruit:['Puesto de frutas','Frutería tropical','Mercado de frutas','Gran mercado tropical'],food:['Barbacoa','Barbacoa luau','Asador tiki','Gran banquete luau'],ice:['Heladería','Heladería tropical','Palacio del helado'],souv:['Souvenirs','Tienda de recuerdos','Bazar de la isla','Gran bazar tiki'],pool:['Piscina','Piscina con cascada','Laguna termal'],stage:['Escenario luau','Teatro luau','Gran festival luau'],bunga:['Bungalow','Bungalow con porche','Bungalow familiar','Bungalow de lujo','Bungalow de dos plantas','Gran villa bungalow'],hotel:['Torre tiki','Torre del vigía','Gran torre tiki','Torre del gran jefe'],temple:['Templo tiki','Templo dorado','Santuario del volcán'],heli:['Helipuerto','Helipuerto VIP','Aeródromo tiki']};
 const MUL=[1,1.6,2.4,3.2,4.2,5.5],CMUL=[1,1.5,2,2.5,3,4],SC=[1,1.14,1.28,1.36,1.44,1.52];
-const SPRDEF={umbrella:[92],shower:[70],bonfire:[84],beachbar:[96],surf:[88],massage:[96],lifeguard:[78],volley:[176],flamingo:[58],donut:[58],kayak:[180],wbar:[186],glassboat:[176],slide:[184],wbunga:[184],hut:[76,86,95,96,97,100],bunga:[88,94,104,98,102,108],hotel:[64,72,72,80],fruit:[72,80,86,88],food:[72,80,86,88],souv:[70,78,86,90],ice:[70,80,88],ftree:[60],banana:[58],mango:[62],palm:[58],coco:[62],banpalm:[60],bar:[76,88,96],totem:[44],totem2:[46],totem3:[46],hammock:[82],hammock2:[82],lounger:[72],lounger2:[72],stage:[160,176,184],fount:[64],fount2:[70],temple:[140,160,180],pool:[160,184,196],castle:[62,72,80],heli:[168,186,196]},SPR={};
+const SPRDEF={juice:[84,100,124],umbrella:[92],shower:[70],bonfire:[84],beachbar:[96],surf:[88],massage:[96],lifeguard:[78],volley:[176],flamingo:[58],donut:[58],kayak:[180],wbar:[186],glassboat:[176],slide:[184],wbunga:[184],hut:[76,86,95,96,97,100],bunga:[88,94,104,98,102,108],hotel:[64,72,72,80],fruit:[72,80,86,88],food:[72,80,86,88],souv:[70,78,86,90],ice:[70,80,88],ftree:[60],banana:[58],mango:[62],palm:[58],coco:[62],banpalm:[60],bar:[76,88,96],totem:[44],totem2:[46],totem3:[46],hammock:[82],hammock2:[82],lounger:[72],lounger2:[72],stage:[160,176,184],fount:[64],fount2:[70],temple:[140,160,180],pool:[160,184,196],castle:[62,72,80],heli:[168,186,196]},SPR={};
 for(const id in SPRDEF)SPRDEF[id].forEach((w,u)=>{const im=new Image();im.onload=()=>{SPR[id+u]=im;if(typeof buildShop==='function')buildShop()};im.src=`sprites/${id}_${u}.webp`});
 const sprOf=(id,u)=>SPR[id+u]||null,maxU=b=>UPN[b.id]?UPN[b.id].length:1;
 function sprH(id,u){const im=sprOf(id,u);return im?SPRDEF[id][u]*im.height/im.width:0}
 function drawSpr(c,id,u,x,y,flip){const im=sprOf(id,u);if(!im)return false;const w=SPRDEF[id][u],h=w*im.height/im.width,z=IT[id].sz;c.save();c.translate(x,y+TH/2*z+4);if(flip)c.scale(-1,1);c.drawImage(im,-w/2,-h,w,h);c.restore();return true}
 const hgt=b=>{const h=sprH(b.id,bu(b));return h?h-14:IT[b.id].h*SC[bu(b)]*PS};
 const bu=b=>b.u||0,bname=b=>{const n=UPN[b.id];return n?n[bu(b)]:IT[b.id].n};
-const incOf=b=>(IT[b.id].inc||0)*MUL[bu(b)]*(PERK.inc||1),busy=b=>b.ut&&b.ut>Date.now();
+const incOf=b=>(IT[b.id].inc||0)*MUL[bu(b)]*(PERK.inc||1)*(b.id==='juice'?1+jzBonus():1),busy=b=>b.ut&&b.ut>Date.now();
+const JZ=[
+ {id:'naranja',n:'Zumo de naranja',col:'#ff9f1c',fr:'orange',b:0,t:0,need:0,cost:{}},
+ {id:'platano',n:'Batido de plátano',col:'#ffd84a',fr:'banana',b:.15,t:120,need:1,cost:{f:15,c:150}},
+ {id:'mango',n:'Zumo de mango',col:'#ffb347',fr:'mango',b:.3,t:300,need:2,cost:{f:25,c:300}},
+ {id:'coco',n:'Agua de coco',col:'#e9f5e1',fr:'coco',b:.45,t:600,need:2,cost:{f:35,c:500}},
+ {id:'pina',n:'Piña colada sin alcohol',col:'#fff0a8',fr:'pina',b:.65,t:1200,need:3,cost:{f:50,c:800,sh:3}},
+ {id:'arcoiris',n:'Zumo arcoíris',col:'linear-gradient(#ff5a5f,#ffd23f,#6cc644,#3aa6d6)',fr:'arco',b:1,t:2400,need:3,cost:{f:80,c:1500,sh:8}}];
+const jzS=()=>{S.jz=S.jz||{k:['naranja'],r:null};return S.jz};
+const jzBonus=()=>{const z=jzS();let m=0;for(const j of JZ)if(z.k.includes(j.id))m=Math.max(m,j.b);return m};
 const CHARMS=[{id:'happy',n:'Amuleto de felicidad',cost:8,txt:'Todos los turistas felices'},{id:'pine',n:'Piña de oro',cost:12,txt:'Monedas x2 durante 90 s'}];
 const EXP=[{cost:400,lvl:2},{cost:1000,lvl:3},{cost:2200,lvl:5}];
 const SHIRTS=['#ff5a5f','#ffd166','#06d6a0','#118ab2','#f78c6b','#c77dff','#ffffff'],SKIN=['#f1c27d','#e0ac69','#c68642','#8d5524','#ffdbac'];
@@ -547,12 +568,13 @@ function showCtx(bb){CTXB=bb;const it=IT[bb.id],u=bu(bb),up=!!UPN[bb.id],back=Ma
   const ic=(c,t)=>`<i style="background:${c}">${t}</i>`;
   $('ctx').innerHTML=`<h3>${bname(bb)}<span class="lvl">${up?`Nivel ${u+1} de ${maxU(bb)}`:'Decoración'}${bz?' · en obras':''}</span></h3>
    <button id="cUp" ${up&&(u<maxU(bb)-1||bz)?'':'disabled'}>${ic('#5fae2e','★')}${bz?'Ver obra':u>=maxU(bb)-1&&up?'Nivel máximo':up?'Mejorar':'No se mejora'}</button>
+   ${bb.id==='juice'?`<button id="cJz">${ic('#ff9f1c','🥤')}Recetas de zumo${S.jz&&S.jz.r&&S.jz.r.end<=Date.now()?' · ¡lista!':''}</button>`:''}
    <button id="cIn">${ic('#e2b64e','i')}Información</button>
    <button id="cMv">${ic('#118ab2','✥')}Mover</button>
    <button id="cRo">${ic('#c77dff','↻')}Rotar</button>
    <button id="cSl" class="dang">${ic('#e2574c','$')}Vender · +${back}</button>`;
   $('ctx').classList.add('on');placeCtx();
-  $('cUp').onclick=()=>{closeCtx();showB(bb)};$('cIn').onclick=()=>{closeCtx();showInfo(bb)};
+  $('cUp').onclick=()=>{closeCtx();showB(bb)};if($('cJz'))$('cJz').onclick=()=>{closeCtx();showJuice(bb)};$('cIn').onclick=()=>{closeCtx();showInfo(bb)};
   $('cMv').onclick=()=>{closeCtx();tool='move';moving=bb;buildShop();toast('Toca donde quieras colocarlo · Esc para cancelar')};
   $('cRo').onclick=()=>{bb.r=!bb.r;save()};
   let ok=0;$('cSl').onclick=()=>{if(!ok){ok=1;$('cSl').lastChild.textContent='¿Seguro? Pulsa otra vez';return}collect(bb);S.coins+=back;S.b.splice(S.b.indexOf(bb),1);reocc();toast(`Vendido: +${back} monedas`);closeCtx();save();hud();buildShop()}}
@@ -873,7 +895,7 @@ function fruitIcon(c,x,y,k){c.lineCap='round';{const im=FRIMG[k];if(im&&im.compl
   else if(k==='mango'){c.save();c.translate(x,y);c.rotate(-.5);const g=c.createLinearGradient(-6,0,6,0);g.addColorStop(0,'#ff4d3d');g.addColorStop(1,'#ffd166');c.beginPath();c.ellipse(0,0,6,8,0,0,7);c.fillStyle=g;c.fill();c.strokeStyle=OL;c.lineWidth=1.4;c.stroke();c.restore()}
   else{ball(c,x,y,7,'#8a5a2b','#4a2c14');circ(c,x-2,y-2,1.2,'#2a1608');circ(c,x+2,y-2,1.2,'#2a1608')}}
 let noFruitT=0;
-function fruitOk(b){if(b.id!=='fruit')return 1;if(S.fruit>0){S.fruit--;return 1}if(time>noFruitT){noFruitT=time+20;toast('¡Tu puesto de frutas se ha quedado sin fruta! Recógela de los árboles')}return 0}
+function fruitOk(b){if(b.id!=='fruit'&&b.id!=='juice')return 1;if(S.fruit>0){S.fruit--;return 1}if(time>noFruitT){noFruitT=time+20;toast(b.id==='juice'?'¡Tu puesto de zumos se ha quedado sin fruta! Recógela de los árboles':'¡Tu puesto de frutas se ha quedado sin fruta! Recógela de los árboles')}return 0}
 function harvest(b){const tr=TREES[b.id];b.gr=0;S.fruit+=tr.y;S.harv=(S.harv||0)+1;gain(2);const p=center(b);FX.push({x:p.x,y:p.y-hgt(b)-10,t:0,txt:`+${tr.y} ${tr.n}`,col:'#ffd166'});save();hud()}
 function addShell(){if(SH.length>=10)return;const free=ISLAND.sand.map((p,i)=>i).filter(i=>!SH.some(s=>s.i===i));if(!free.length)return;SH.push({i:pick(free),t:(rnd()*5)|0,c:pick(['#ffd6e0','#fff0c9','#d6f0ff'])})}
 const SHIMG=[0,1,2,3,4].map(k=>{const i=new Image();i.src=`sprites/shell_${k}.webp`;return i});
@@ -924,7 +946,7 @@ function render(){const c=cx,nt=night();L=[];c.setTransform(dpr,0,0,dpr,0,0);c.c
   const ob=[];
   for(const bb of S.b){if(bb===moving)continue;const z=IT[bb.id].sz;ob.push({d:bb.x+bb.y+z,f:()=>{const p=center(bb);drawB(c,bb,p,nt)}})}
   for(const g of G)ob.push({d:g.x+g.y,f:()=>guest(c,g)});for(const k in WK){const g=WK[k].g;if(g)ob.push({d:g.x+g.y,f:()=>drawW(c,k)})}for(const r of S.trash)ob.push({d:r.x+r.y+1,f:()=>trashDraw(c,r)});
-  if(hover&&gid){const z=IT[gid].sz;ob.push({d:hover.x+hover.y+z,f:()=>{c.globalAlpha=.65;const p=iso(hover.x+z/2,hover.y+z/2);if(!drawSpr(c,gid,moving?bu(moving):0,p.x,p.y,moving&&moving.r)){c.save();c.translate(p.x,p.y);c.scale(PS,PS);D[gid](c,0,0,time,nt);c.restore()}c.globalAlpha=1}})}
+  if(hover&&gid){const z=IT[gid].sz;ob.push({d:hover.x+hover.y+z,f:()=>{c.globalAlpha=.65;const p=iso(hover.x+z/2,hover.y+z/2);if(!drawSpr(c,gid,moving?bu(moving):0,p.x,p.y,moving&&moving.r)){c.save();c.translate(p.x,p.y);c.scale(PS,PS);if(D[gid])D[gid](c,0,0,time,nt);c.restore()}c.globalAlpha=1}})}
   ob.sort((p,q)=>p.d-q.d).forEach(o=>o.f());
   for(const g of G){const gp=iso(g.x,g.y),gd=g.x+g.y;let hid=false;
     for(const bb of S.b){const z=IT[bb.id].sz;if(bb.x+bb.y+z<=gd||bb===moving)continue;const p=center(bb),im=sprOf(bb.id,bu(bb));let w,h,bot;
@@ -997,7 +1019,7 @@ function buildShop(){if(tab==='playa'&&!ISLAND.sandBuild)tab='edif';$('tabs').in
   if(tab==='amul')h+=CHARMS.map(ch=>`<button class="card" data-ch="${ch.id}"><div class="n">${ch.n}</div><canvas width="152" height="128"></canvas><div><div class="p"><span class="shell"></span>${costOf(ch)}</div><div class="d">${ch.txt}. Échalo al volcán.</div></div><span class="buy use">Usar</span></button>`).join('');
   else h+=Object.keys(IT).filter(id=>{const c=IT[id].c;if(tab==='playa')return !!IT[id].zone;if(IT[id].zone)return false;return tab==='aloj'?c==='aloj':tab==='deco'?c==='deco':c!=='aloj'&&c!=='deco'}).map(id=>{const it=IT[id];return `<button class="card${tool===id?' sel':''}${S.coins<it.cost?' off':''}" data-id="${id}"><div class="n">${it.n}</div><canvas width="152" height="128"></canvas>${(n=>`<span class="own${n?'':' zero'}" title="Los que tienes en esta isla">Tienes ${n}</span>`)(count(id))}<span class="chip" style="background:${CAT[it.c][1]}">${CAT[it.c][0]}</span><div><div class="p"><span class="coin"></span>${it.cost}</div><div class="d">${DESC[id]}</div></div><span class="buy">${tool===id?'Elegido':'Comprar'}</span>${S.lvl<it.lvl?`<div class="lock">Nivel ${it.lvl}</div>`:''}</button>`}).join('');
   const row=$('shop');row.innerHTML=h;
-  row.querySelectorAll('.card[data-id]').forEach(el=>{const id=el.dataset.id,c=el.querySelector('canvas').getContext('2d'),big=IT[id].sz>1||IT[id].h>70;c.scale(2,2);c.translate(38,big?46:56);if(big)c.scale(.55,.55);if(sprOf(id,0)){const im=sprOf(id,0),w=SPRDEF[id][0],h=w*im.height/im.width,f=Math.min(70/w,60/h);c.setTransform(2,0,0,2,0,0);c.translate(38,62);c.scale(f,f);drawSpr(c,id,0,0,-TH/2*IT[id].sz-4,0)}else D[id](c,0,0,0,0);
+  row.querySelectorAll('.card[data-id]').forEach(el=>{const id=el.dataset.id,c=el.querySelector('canvas').getContext('2d'),big=IT[id].sz>1||IT[id].h>70;c.scale(2,2);c.translate(38,big?46:56);if(big)c.scale(.55,.55);if(sprOf(id,0)){const im=sprOf(id,0),w=SPRDEF[id][0],h=w*im.height/im.width,f=Math.min(70/w,60/h);c.setTransform(2,0,0,2,0,0);c.translate(38,62);c.scale(f,f);drawSpr(c,id,0,0,-TH/2*IT[id].sz-4,0)}else if(D[id])D[id](c,0,0,0,0);
     el.onclick=()=>{if(S.lvl<IT[id].lvl){toast(`Se desbloquea en el nivel ${IT[id].lvl}`);return}tool=tool===id?null:id;moving=null;buildShop();if(tool)shopOpen(false)}});
   row.querySelectorAll('.card[data-ch]').forEach(el=>{const ch=CHARMS.find(k=>k.id===el.dataset.ch),c=el.querySelector('canvas').getContext('2d');c.scale(2,2);c.translate(38,34);
     if(ch.id==='happy'){circ(c,0,0,16,'#4cd964',1);c.fillStyle='#222';c.fillRect(-7,-6,4,4);c.fillRect(3,-6,4,4);c.strokeStyle='#222';c.lineWidth=2.5;c.beginPath();c.arc(0,1,8,.2,2.94);c.stroke()}
@@ -1134,6 +1156,25 @@ function showWork(k){const w=WK[k],on=wOn(k),port=`ui/${w.pre}_portrait.webp`;
   modal(`<h2>${w.name}</h2><div class="exgrid"><img src="${port}" alt="" style="width:100%;max-width:220px;margin:auto"><div><p style="font-weight:800;margin-top:0">${on?`Está trabajando en tu isla. Le queda <b>${fmtT(wLeft(k))}</b> de turno.`:w.txt}</p><div class="ul" style="padding-right:18px;margin:8px 0"><p>Turno de 1 hora · <b>${WORK_PAY} conchas</b></p><p style="font-size:14px">${w.stat}: ${S[k+'N']||0} veces</p></div><p style="font-size:13px;font-weight:700;color:#8a5a2b">Solo trabaja mientras el juego está abierto.</p></div></div><div class="btns"><button class="b3 g" id="wkHire"${S.shells<WORK_PAY?' disabled':''}>${on?'Ampliar 1 hora':'Contratar'} · ${WORK_PAY} conchas</button><button class="b3 r" id="wkNo">Cerrar</button></div>${S.shells<WORK_PAY?'<p style="font-weight:700;color:#b8352b">No tienes conchas suficientes.</p>':''}`);
   $('parch').style.width='min(620px,100%)';$('wkNo').onclick=closeM;
   $('wkHire').onclick=()=>{if(S.shells<WORK_PAY){toast('No tienes conchas suficientes');return}S.shells-=WORK_PAY;S[wKey(k)]=Math.max(Date.now(),S[wKey(k)]||0)+WORK_H;save();hud();workUI();closeM();toast(on?'¡Turno ampliado una hora!':`¡El ${w.name.toLowerCase()} ya está en camino!`)}}
+
+// ---------- Puesto de zumos: investigación de recetas ----------
+const jzMax=()=>S.b.filter(b=>b.id==='juice').reduce((m,b)=>Math.max(m,bu(b)+1),0);
+function jzTick(){const z=jzS();if(z.r&&z.r.end<=Date.now()){const j=JZ.find(x=>x.id===z.r.id);z.r=null;if(j&&!z.k.includes(j.id)){z.k.push(j.id);S.jzN=(S.jzN||0)+1;toast(`¡Nueva receta: ${j.n}! Tus puestos de zumos ganan más`);save();if($('jzList'))showJuice()}}}
+setInterval(jzTick,2000);
+function jzIcon(j){const fr={orange:'sprites/fr_orange.webp',banana:'sprites/fr_banana.webp',mango:'sprites/fr_mango.webp'}[j.fr];
+  return `<span class="jzg"><i style="background:${j.col}"></i>${fr?`<img src="${fr}" alt="">`:j.fr==='coco'?'<b>🥥</b>':j.fr==='pina'?'<b>🍍</b>':'<b>🌈</b>'}</span>`}
+function showJuice(){jzTick();const z=jzS(),lv=jzMax();
+  const row=j=>{const known=z.k.includes(j.id),res=z.r&&z.r.id===j.id,lock=lv<j.need,c=j.cost;
+    let act;if(known)act=`<span class="jzok">✓ En la carta</span>`;
+    else if(res){const left=Math.max(0,z.r.end-Date.now()),pct=100-left/(j.t*1e3)*100,sk=Math.max(1,Math.ceil(left/60000));act=`<div class="jzbar"><i style="width:${pct}%"></i></div><small>Faltan ${fmtT(left)}</small><button class="b3 g" data-fast="${sk}" style="font-size:13px">Terminar ya · ${sk} 🐚</button>`}
+    else if(lock)act=`<span class="jzlk">🔒 Mejora el puesto a nivel ${j.need}</span>`;
+    else{const can=!z.r&&S.fruit>=(c.f||0)&&S.coins>=(c.c||0)&&S.shells>=(c.sh||0);act=`<small>${c.f} fruta · ${c.c} monedas${c.sh?` · ${c.sh} conchas`:''} · ${fmtT(j.t*1e3)}</small><button class="b3 g" data-res="${j.id}" ${can?'':'disabled'} style="font-size:14px">${z.r?'Ya investigas otra':'Investigar'}</button>`}
+    return `<div class="jzr${known?' kn':''}">${jzIcon(j)}<div class="jzt"><b>${j.n}</b><small>${j.b?`+${Math.round(j.b*100)} % monedas en tus puestos de zumos`:'La receta de la casa'}</small></div><div class="jza">${act}</div></div>`};
+  modal(`<h2>Recetas de zumo</h2><p style="margin:0 0 8px;font-weight:800">Investiga recetas nuevas: tus puestos de zumos usan siempre la mejor y ganan más monedas. Ahora: <span style="color:#3f9a1c">+${Math.round(jzBonus()*100)} %</span> · Tienes ${S.fruit} de fruta.</p><div class="jzl" id="jzList">${JZ.map(row).join('')}</div>`);
+  $('parch').style.width='min(640px,100%)';
+  $('parch').querySelectorAll('[data-res]').forEach(b=>b.onclick=()=>{const j=JZ.find(x=>x.id===b.dataset.res),c=j.cost;if(z.r||S.fruit<(c.f||0)||S.coins<(c.c||0)||S.shells<(c.sh||0)){toast('No tienes lo necesario');return}S.fruit-=c.f||0;S.coins-=c.c||0;S.shells-=c.sh||0;z.r={id:j.id,end:Date.now()+j.t*1e3};save();hud();toast(`Investigando: ${j.n}`);showJuice()});
+  $('parch').querySelectorAll('[data-fast]').forEach(b=>b.onclick=()=>{const n=+b.dataset.fast;if(S.shells<n){toast('No tienes conchas suficientes');return}S.shells-=n;z.r.end=Date.now();save();hud();jzTick()});
+  clearTimeout(showJuice.t);showJuice.t=setTimeout(()=>{if($('jzList')&&z.r)showJuice()},5000)}
 
 function shopOpen(o){$('shopP').classList.toggle('open',o);$('shopBg').classList.toggle('on',o);$('shopBtn').classList.toggle('on',o)}
 $('shopBtn').onclick=()=>shopOpen(!$('shopP').classList.contains('open'));$('shopX').onclick=()=>shopOpen(false);$('shopBg').onclick=()=>shopOpen(false);
