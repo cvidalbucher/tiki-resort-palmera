@@ -55,6 +55,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
   <div class="stat pf" id="fruitStat" title="Fruta para los puestos de comida"><span id="fruitN">0</span></div>
   <div hidden><span id="face"></span><span id="happy"></span><span id="trashStat"></span><span id="trashN"></span><span id="appeal"></span><span id="clock"></span></div>
   <button class="sq" id="misBtn" title="Misiones" aria-label="Misiones"><span class="nb" id="misDot" hidden>!</span></button>
+  <button class="sq lbl" id="carveBtn" title="Taller tiki: talla y gana conchas" aria-label="Taller tiki"><span id="carveL">Taller</span></button>
 </header>
 
 <style>
@@ -342,6 +343,12 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 @media(max-width:600px){.stat.pf{height:45px;padding-top:7px}}
 
 .tool.carve img{width:46px;height:62px;object-fit:contain}
+
+#carveBtn{position:absolute;right:12px;top:84px;width:62px;height:62px;background:url(ui/n_avatar_f.webp) center/contain no-repeat,url(sprites/totem_0.webp) 62% 50%/auto 64% no-repeat,linear-gradient(#fbeccb,#f1d9a6) 66% 44%/56% 59% no-repeat}
+#carveBtn.ready{animation:bob 1.4s ease-in-out infinite}
+#carveBtn span{font-size:13px;bottom:-12px}
+.mis{top:166px}
+@media(max-width:700px){.mis{top:auto}}
 </style>
 <script>
 {
@@ -914,7 +921,6 @@ function buildShop(){$('tabs').innerHTML=TABS.map(([k,n])=>`<button class="tab${
   $('tabs').querySelectorAll('.tab').forEach(el=>el.onclick=()=>{tab=el.dataset.k;buildShop()});
   const e=EXP[S.ring];
   let h=`<button class="tool${tool==='expand'?' sel':''}" data-t="expand"><svg viewBox="0 0 34 34"><path d="M5 22l12-12 12 12-12 7z" fill="#7ccf5a" stroke="#2b1a0e" stroke-width="2"/><path d="M17 4v10M12 9h10" stroke="#ff5a5f" stroke-width="3"/></svg>Mis islas<small>${S.owned.length} de ${ISLANDS.length}</small></button>`;
-  h+=`<button class="tool carve" data-t="carve"><img src="sprites/totem_0.webp" alt="">Taller tiki<small>${carveLeft()>0?'Listo en '+fmtT(carveLeft()):'¡Talla y gana conchas!'}</small></button>`;
   if(tab==='amul')h+=CHARMS.map(ch=>`<button class="card" data-ch="${ch.id}"><div class="n">${ch.n}</div><canvas width="152" height="128"></canvas><div><div class="p"><span class="shell"></span>${costOf(ch)}</div><div class="d">${ch.txt}. Échalo al volcán.</div></div><span class="buy use">Usar</span></button>`).join('');
   else h+=Object.keys(IT).filter(id=>{const c=IT[id].c;return tab==='aloj'?c==='aloj':tab==='deco'?c==='deco':c!=='aloj'&&c!=='deco'}).map(id=>{const it=IT[id];return `<button class="card${tool===id?' sel':''}${S.coins<it.cost?' off':''}" data-id="${id}"><div class="n">${it.n}</div><canvas width="152" height="128"></canvas>${(n=>`<span class="own${n?'':' zero'}" title="Los que tienes en esta isla">Tienes ${n}</span>`)(count(id))}<span class="chip" style="background:${CAT[it.c][1]}">${CAT[it.c][0]}</span><div><div class="p"><span class="coin"></span>${it.cost}</div><div class="d">${DESC[id]}</div></div><span class="buy">${tool===id?'Elegido':'Comprar'}</span>${S.lvl<it.lvl?`<div class="lock">Nivel ${it.lvl}</div>`:''}</button>`}).join('');
   const row=$('shop');row.innerHTML=h;
@@ -927,7 +933,8 @@ function buildShop(){$('tabs').innerHTML=TABS.map(([k,n])=>`<button class="tab${
   row.querySelectorAll('.tool').forEach(el=>el.onclick=()=>{const t=el.dataset.t;if(t==='expand'){showExpand();return}if(t==='carve'){shopOpen(false);showCarve();return}tool=t==='none'?null:(tool===t?null:t);moving=null;buildShop();if(tool)shopOpen(false)})}
 function showAvatars(){modal(`<h2>Elige tu avatar</h2><div class="avg">${AVS.map(k=>`<button class="avc${(S.av||'tiki')===k?' cur':''}" data-av="${k}"><img src="ui/av_${k}.webp" alt=""><span>${AVN[k]}</span></button>`).join('')}</div>`);$('parch').style.width='min(720px,100%)';
   $('parch').querySelectorAll('[data-av]').forEach(b=>b.onclick=()=>{S.av=b.dataset.av;save();hud();closeM();toast('¡Avatar cambiado!')})}
-$('ava').onclick=showAvatars;
+$('ava').onclick=showAvatars;$('carveBtn').onclick=showCarve;
+function carveUI(){const l=carveLeft();$('carveL').textContent=l>0?fmtT(l):'¡Tallar!';$('carveBtn').classList.toggle('ready',l<=0)}setInterval(carveUI,20000);
 const MUS=new Audio('audio/musica.mp3');MUS.loop=true;MUS.preload='none';
 let musVol=(()=>{try{const v=+localStorage.getItem('pr-vol');return localStorage.getItem('pr-vol')!=null&&v>=0&&v<=100?v:35}catch(e){return 35}})();MUS.volume=musVol/100;
 let musOn=(()=>{try{return localStorage.getItem('pr-music')!=='off'}catch(e){return true}})();
@@ -953,7 +960,7 @@ function showCarve(){
   modal(`<h2>Taller tiki</h2><p style="margin:0 0 8px;font-weight:800">Pulsa cuando la gubia esté en la zona <span style="color:#3f9a1c">verde</span> para tallar. ¡En la <span style="color:#c98a00">dorada</span> es un golpe perfecto! Tres fallos y el tiki se rompe. (También puedes tocar la madera o pulsar espacio.)</p>
   <canvas id="cvc" width="560" height="380" style="width:100%;max-width:560px;border-radius:14px;background:radial-gradient(circle at 50% 40%,#fff8e4,#f1d9a6);touch-action:manipulation;cursor:pointer"></canvas>
   <div class="btns" style="margin-top:10px"><button class="b3 g" id="cvHit">¡Tallar!</button></div>`);
-  $('parch').style.width='min(640px,100%)';S.carveT=Date.now();save();buildShop();
+  $('parch').style.width='min(640px,100%)';S.carveT=Date.now();save();carveUI();
   const cv=$('cvc'),c=cv.getContext('2d'),W=cv.width,H=cv.height,id=pick(['totem','totem2','totem3']),im=sprOf(id,0);
   const N=8;let hit=0,pts=0,miss=0,pos=0,dir=1,speed=.75,done=false,fx=[],cracks=[],flash=null,last=performance.now(),zone=newZone(),raf;
   function newZone(){const g=Math.max(.13,.24-hit*.014),p=g*.32,cx=.2+Math.random()*.6;return {a:cx-g/2,b:cx+g/2,pa:cx-p/2,pb:cx+p/2}}
@@ -1003,7 +1010,7 @@ let misSeen=-1;$('misBtn').onclick=()=>{const on=!$('mis').classList.contains('o
 $('helpBtn').onclick=()=>modal(`<h2>Cómo se juega</h2><div style="text-align:left;font-weight:700;line-height:1.5"><p>🛖 Abre la <b>Tienda</b> (abajo a la izquierda), elige un edificio y tócalo en la isla para colocarlo.</p><p>🪙 Toca las monedas que salen de tus atracciones para recogerlas.</p><p>🙂 Toca a un turista triste para darle un raspado (10 monedas).</p><p>🗑️ Recoge la basura tocándola: si hay mucha, los turistas se enfadan.</p><p>🏗️ Toca cualquier edificio para mejorarlo, moverlo, rotarlo o venderlo.</p><p>⛵ Pulsa el barco <b>VIAJAR</b> para ir a tus otras islas.</p><p>🏆 En <b>Amigos</b> puedes visitar las islas de tus amigos, recoger su basura y enviarles regalos.</p><p>🔍 Arrastra para moverte por la isla y usa la rueda o los botones + y − para el zoom.</p></div><div class="btns"><button class="b3 g" onclick="document.getElementById('modal').classList.remove('on')">¡Entendido!</button></div>`);
 
 for(const b of S.b)if((b.u||0)>=maxU(b)){b.u=maxU(b)-1;delete b.ut;delete b.nu}
-buildShop();showMis();hud();
+buildShop();showMis();hud();carveUI();
 if(S.welcome){delete S.welcome;save();setTimeout(showWelcome,500)}
 setInterval(save,5000);addEventListener('pagehide',save);
 toast('¡Bienvenido a tu isla! Construye y recoge monedas');
