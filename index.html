@@ -952,12 +952,12 @@ musUI();
 
 
 // ---------- Minijuego: Taller tiki ----------
-const CARVE_CD=10*60e3,CARVE_PAY=100;
+const CARVE_CD=10*60e3;const carvePay=()=>100*Math.max(1,S.lvl);
 const carveLeft=()=>Math.max(0,(S.carveT||0)+CARVE_CD-Date.now());
 const fmtT=ms=>{const m=Math.ceil(ms/60000);return m>=60?`${Math.floor(m/60)} h ${m%60} min`:`${m} min`};
 function showCarve(){
-  if(carveLeft()>0){modal(`<h2>Taller tiki</h2><img src="ui/mg_half.webp" alt="" style="height:130px"><p style="font-weight:800">Tus herramientas se están afilando.<br>Podrás tallar otro tiki en <b>${fmtT(carveLeft())}</b>.</p><p style="font-weight:700;margin-top:0">¿No quieres esperar? Paga a un carpintero para afilarlas ya.</p><div class="btns"><button class="b3 g" id="cvPay"${S.coins<CARVE_PAY?' disabled':''}>Tallar ya · ${CARVE_PAY} monedas</button><button class="b3 r" id="cvOk">Esperar</button></div>${S.coins<CARVE_PAY?'<p style="font-weight:700;color:#b8352b">No tienes monedas suficientes.</p>':''}`);$('cvOk').onclick=closeM;
-    $('cvPay').onclick=()=>{if(S.coins<CARVE_PAY){toast('No tienes monedas suficientes');return}S.coins-=CARVE_PAY;S.carveT=0;save();hud();carveUI();showCarve()};return}
+  if(carveLeft()>0){modal(`<h2>Taller tiki</h2><img src="ui/mg_half.webp" alt="" style="height:130px"><p style="font-weight:800">Tus herramientas se están afilando.<br>Podrás tallar otro tiki en <b>${fmtT(carveLeft())}</b>.</p><p style="font-weight:700;margin-top:0">¿No quieres esperar? Paga a un carpintero para afilarlas ya.<br><small style="font-weight:700;color:#8a5a2b">El precio sube con tu nivel: 100 monedas por nivel.</small></p><div class="btns"><button class="b3 g" id="cvPay"${S.coins<carvePay()?' disabled':''}>Tallar ya · ${carvePay()} monedas</button><button class="b3 r" id="cvOk">Esperar</button></div>${S.coins<carvePay()?'<p style="font-weight:700;color:#b8352b">No tienes monedas suficientes.</p>':''}`);$('cvOk').onclick=closeM;
+    $('cvPay').onclick=()=>{if(S.coins<carvePay()){toast('No tienes monedas suficientes');return}S.coins-=carvePay();S.carveT=0;save();hud();carveUI();showCarve()};return}
   modal(`<h2>Taller tiki</h2><p style="margin:0 0 8px;font-weight:800">Pulsa cuando la gubia esté en la zona <span style="color:#3f9a1c">verde</span> para tallar. ¡En la <span style="color:#c98a00">dorada</span> es un golpe perfecto! Tres fallos y el tiki se rompe.</p>
   <canvas id="cvc" width="560" height="440" style="width:100%;max-width:560px;border-radius:14px;background:radial-gradient(circle at 50% 35%,#fff8e4,#f1d9a6);touch-action:manipulation;cursor:pointer"></canvas>
   <div class="btns" style="margin-top:10px"><button class="b3 g" id="cvHit">¡Tallar!</button></div>`);
