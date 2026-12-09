@@ -343,6 +343,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 @media(max-width:600px){.stat.pf{height:45px;padding-top:7px}}
 
 .tool.carve img{width:46px;height:62px;object-fit:contain}
+.tool .tico{width:130px;height:88px;object-fit:contain}
 
 #carveBtn{position:absolute;right:8px;top:80px;width:70px;height:70px;background:url(ui/n_carve.webp) center/contain no-repeat}
 #carveBtn.ready{animation:bob 1.4s ease-in-out infinite}
@@ -957,7 +958,7 @@ const TABS=[['edif','Atracciones'],['aloj','Alojamiento'],['deco','Decoración']
 function buildShop(){$('tabs').innerHTML=TABS.map(([k,n])=>`<button class="tab${tab===k?' sel':''}" data-k="${k}">${n}</button>`).join('');
   $('tabs').querySelectorAll('.tab').forEach(el=>el.onclick=()=>{tab=el.dataset.k;buildShop()});
   const e=EXP[S.ring];
-  let h=`<button class="tool${tool==='expand'?' sel':''}" data-t="expand"><svg viewBox="0 0 34 34"><path d="M5 22l12-12 12 12-12 7z" fill="#7ccf5a" stroke="#2b1a0e" stroke-width="2"/><path d="M17 4v10M12 9h10" stroke="#ff5a5f" stroke-width="3"/></svg>Mis islas<small>${S.owned.length} de ${islTotal()}</small></button>`;
+  let h=`<button class="tool${tool==='expand'?' sel':''}" data-t="expand"><img class="tico" src="ui/n_islands.webp" alt="">Mis islas<small>${S.owned.length} de ${islTotal()}</small></button>`;
   if(tab==='amul')h+=CHARMS.map(ch=>`<button class="card" data-ch="${ch.id}"><div class="n">${ch.n}</div><canvas width="152" height="128"></canvas><div><div class="p"><span class="shell"></span>${costOf(ch)}</div><div class="d">${ch.txt}. Échalo al volcán.</div></div><span class="buy use">Usar</span></button>`).join('');
   else h+=Object.keys(IT).filter(id=>{const c=IT[id].c;return tab==='aloj'?c==='aloj':tab==='deco'?c==='deco':c!=='aloj'&&c!=='deco'}).map(id=>{const it=IT[id];return `<button class="card${tool===id?' sel':''}${S.coins<it.cost?' off':''}" data-id="${id}"><div class="n">${it.n}</div><canvas width="152" height="128"></canvas>${(n=>`<span class="own${n?'':' zero'}" title="Los que tienes en esta isla">Tienes ${n}</span>`)(count(id))}<span class="chip" style="background:${CAT[it.c][1]}">${CAT[it.c][0]}</span><div><div class="p"><span class="coin"></span>${it.cost}</div><div class="d">${DESC[id]}</div></div><span class="buy">${tool===id?'Elegido':'Comprar'}</span>${S.lvl<it.lvl?`<div class="lock">Nivel ${it.lvl}</div>`:''}</button>`}).join('');
   const row=$('shop');row.innerHTML=h;
