@@ -334,6 +334,12 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .card .own{position:absolute;top:-9px;right:-6px;z-index:1;background:linear-gradient(#d39552,#93592a);border:2px solid #3b200d;border-radius:11px;padding:1px 9px;font:400 13px "Lilita One";color:#fff4dc;text-shadow:0 1px 0 #3b200d,1px 0 0 #3b200d,-1px 0 0 #3b200d;box-shadow:inset 0 1px 0 rgba(255,226,170,.6),0 2px 0 rgba(0,0,0,.3)}
 .card .own.zero{background:linear-gradient(#e9d3a6,#c9ad78);color:#7a5a32;text-shadow:none;border-color:#9a7a4a}
 .shop .row{padding-top:12px}
+
+.ava{background-size:contain,66%,56% 59%;background-position:center,70% 52%,66% 44%;background-repeat:no-repeat}
+.stat.pf{height:54px;padding-top:9px;border-image-width:0 52px 0 66px}
+.hud .stat.pf{margin-top:0}
+@media(max-width:700px){.hud .stat.pf{margin-top:-8px}}
+@media(max-width:600px){.stat.pf{height:45px;padding-top:7px}}
 </style>
 <script>
 {
@@ -896,7 +902,7 @@ function zoom(k){cam.z=Math.max(.4,Math.min(2.4,cam.z*k));placeCtx()}
 $('zin').onclick=()=>zoom(1.2);$('zout').onclick=()=>zoom(1/1.2);
 addEventListener('keydown',e=>{if(e.key==='Escape'){closeM();closeCtx();shopOpen(false);tool=null;moving=null;buildShop()}});
 
-function hud(){$('islName').textContent=ISLAND.name;{const av=AVS.includes(S.av)?S.av:'tiki';if($('ava').dataset.av!==av){$('ava').dataset.av=av;$('ava').style.backgroundImage=`url(ui/av_${av}.webp),url(ui/n_avatar.webp)`}}$('coins').textContent=S.coins.toLocaleString('es-ES');$('shells').textContent=S.shells;$('lvl').textContent=S.lvl;$('xpbar').style.width=Math.min(100,S.xp/need(S.lvl)*100)+'%';$('xpt').textContent=S.xp+'/'+need(S.lvl);
+function hud(){$('islName').textContent=ISLAND.name;{const av=AVS.includes(S.av)?S.av:'tiki';if($('ava').dataset.av!==av){$('ava').dataset.av=av;$('ava').style.backgroundImage=`url(ui/n_avatar_f.webp),url(ui/av_${av}.webp),linear-gradient(#fbeccb,#f1d9a6)`}}$('coins').textContent=S.coins.toLocaleString('es-ES');$('shells').textContent=S.shells;$('lvl').textContent=S.lvl;$('xpbar').style.width=Math.min(100,S.xp/need(S.lvl)*100)+'%';$('xpt').textContent=S.xp+'/'+need(S.lvl);
   const h=happyAvg();$('guests').textContent=G.length+'/'+capacity();$('happy').textContent=Math.round(h)+'%';$('face').style.background=h>=70?'#4cd964':h>=40?'#ffcc00':'#ff3b30';$('appeal').textContent=appeal();$('trashN').textContent=S.trash.length;$('fruitN').textContent=S.fruit;$('fruitStat').classList.toggle('warn',S.fruit<=0&&count('fruit')>0);$('trashStat').style.background=S.trash.length>=5?'rgba(255,59,48,.55)':'';
   $('clock').textContent=(night()>.3?'Noche':'Día')+(pineT>0?` · Piña x2 ${Math.ceil(pineT)} s`:'');
   const wc={};G.forEach(g=>wc[g.want]=(wc[g.want]||0)+1);$('wants').innerHTML='Lo que buscan tus turistas'+WANTS.map(k=>`<div><i style="background:${CAT[k][1]}"></i>${CAT[k][0]}<em>${wc[k]||0}${has(k)?'':' · falta'}</em></div>`).join('');
