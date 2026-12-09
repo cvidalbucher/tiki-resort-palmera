@@ -48,11 +48,12 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 @media(max-width:600px){.hud h1{display:none}.xp{width:50px}}
 </style>
 <header class="hud">
-  <div class="who"><span class="ava"></span><div><b id="islName">Mi isla</b><span class="tour"><i></i>Turistas: <span id="guests">0</span></span></div></div>
+  <div class="who"><button class="ava" id="ava" title="Cambiar avatar" aria-label="Cambiar avatar"></button><div><b id="islName">Mi isla</b><span class="tour"><i></i>Turistas: <span id="guests">0</span></span></div></div>
   <div class="stat ps" title="Nivel"><span class="lv" id="lvl">1</span><span class="xp"><i id="xpbar"></i></span><span id="xpt"></span></div>
   <div class="stat pc" title="Monedas"><span class="coin"></span><span id="coins">0</span></div>
   <div class="stat pg" title="Conchas"><span class="shell"></span><span id="shells">0</span></div>
-  <div hidden><span id="face"></span><span id="happy"></span><span id="fruitStat"></span><span id="fruitN"></span><span id="trashStat"></span><span id="trashN"></span><span id="appeal"></span><span id="clock"></span></div>
+  <div class="stat pf" id="fruitStat" title="Fruta para los puestos de comida"><span id="fruitN">0</span></div>
+  <div hidden><span id="face"></span><span id="happy"></span><span id="trashStat"></span><span id="trashN"></span><span id="appeal"></span><span id="clock"></span></div>
   <button class="sq" id="misBtn" title="Misiones" aria-label="Misiones"><span class="nb" id="misDot" hidden>!</span></button>
 </header>
 
@@ -298,6 +299,19 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .card .buy:not(.use){width:118px;height:37px;padding:0;border:0;border-radius:0;box-shadow:none;background:url(ui/n_buy.webp) center/contain no-repeat;color:transparent;font-size:0;text-shadow:none;filter:drop-shadow(0 2px 1px rgba(0,0,0,.25))}
 .card:hover .buy:not(.use){filter:drop-shadow(0 2px 1px rgba(0,0,0,.25)) brightness(1.08)}
 .card.off .buy:not(.use){filter:grayscale(.7)}
+
+.stat.pf{height:46px;border-style:solid;border-radius:0;background:none;box-shadow:none;padding:0 6px 0 2px;font-size:20px;border-image:url(ui/n_barfruit.webp) 0 56 0 70 fill/0 52px 0 66px;border-width:0 40px 0 64px}
+.stat.pf.warn{animation:warn 1s ease-in-out infinite}
+@keyframes warn{50%{filter:drop-shadow(0 0 6px #ff3b30) drop-shadow(0 0 3px #ff3b30)}}
+@media(max-width:600px){.stat.pf{height:38px;font-size:16px;border-image-width:0 43px 0 54px;border-width:0 32px 0 52px}}
+
+.ava{cursor:pointer;padding:0;background-position:50% 58%,center;background-size:72%,contain;background-repeat:no-repeat}
+.ava:hover{filter:drop-shadow(0 3px 2px rgba(0,0,0,.3)) brightness(1.08)}
+.avg{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;max-height:62vh;overflow:auto;padding:4px}
+.avc{background:linear-gradient(#fffaf0,#fbecc8);border:3px solid #d9a24a;border-radius:14px;padding:6px 4px;display:grid;justify-items:center;gap:2px;font:700 12px Nunito;color:#7a3b1c;box-shadow:0 3px 0 #b07c2e}
+.avc img{width:84px;height:84px}.avc:hover{border-color:#5fae2e}.avc.cur{border-color:#5fae2e;box-shadow:0 0 0 3px #5fae2e,0 3px 0 #2c6410}
+.fav{display:flex;gap:8px;align-items:center}.fav img{width:42px;height:42px;flex:none;border-radius:10px;background:#fbecc8;border:2px solid #d9a24a}.fav>span{display:grid}
+.vav{position:absolute;left:-10px;top:-64px;width:64px;height:64px;filter:drop-shadow(0 3px 2px rgba(0,0,0,.35))}
 </style>
 <script>
 {
@@ -635,6 +649,7 @@ function guest(c,g){if(g.sp>=0&&GT[g.sp]&&GT[g.sp].ok){guestSpr(c,g);return}cons
   else{c.beginPath();c.arc(p.x,p.y-22.5,4.5,Math.PI*1.05,Math.PI*1.95);c.lineTo(p.x,p.y-23);c.fillStyle='#3b2414';c.fill()}
   moodB(c,g,p.x,p.y-38)}
 const WANTIMG={comida:'food',fiesta:'party',relax:'relax',compras:'shop'};for(const k in WANTIMG){const i=new Image();i.src=`ui/n_b_${WANTIMG[k]}.webp`;WANTIMG[k]=i}
+const AVS=['tiki','quemado','abuela','surfista','pirata','coco','tiburon','mono','cangrejo','socorrista','hula','loro'],AVN={tiki:'Tótem tiki',quemado:'Turista quemado',abuela:'Abuela buceadora',surfista:'Surfista',pirata:'Pirata',coco:'Chica del coco',tiburon:'Tiburón',mono:'Mono',cangrejo:'Cangrejo',socorrista:'Socorrista',hula:'Bailarina de hula',loro:'Loro'};
 const FACEIMG=[0,1,2].map(k=>{const i=new Image();i.src=`sprites/face_${k}.webp`;return i});
 function moodB(c,g,px,by){{const k=g.hp>=70?0:g.hp>=40?1:2,fi=FACEIMG[k];if(fi.complete&&fi.naturalWidth){const w=k?18:21,h=w*fi.height/fi.width;c.drawImage(fi,px-w/2+(k?0:-1.5),by+10-h,w,h);
   if(g.hp<55&&!has(g.want)){const wi=WANTIMG[g.want];if(wi&&wi.complete&&wi.naturalWidth){const bw=26,bh=bw*wi.height/wi.width;c.drawImage(wi,px+6,by-bh-2,bw,bh)}else{circ(c,px+10,by-4,1.6,'#fff',1);ball(c,px+16,by-9,5.5,'#fff','#ddd');circ(c,px+16,by-9,3,CAT[g.want][1])}}return}}
@@ -859,8 +874,8 @@ function zoom(k){cam.z=Math.max(.4,Math.min(2.4,cam.z*k));placeCtx()}
 $('zin').onclick=()=>zoom(1.2);$('zout').onclick=()=>zoom(1/1.2);
 addEventListener('keydown',e=>{if(e.key==='Escape'){closeM();closeCtx();shopOpen(false);tool=null;moving=null;buildShop()}});
 
-function hud(){$('islName').textContent=ISLAND.name;$('coins').textContent=S.coins.toLocaleString('es-ES');$('shells').textContent=S.shells;$('lvl').textContent=S.lvl;$('xpbar').style.width=Math.min(100,S.xp/need(S.lvl)*100)+'%';$('xpt').textContent=S.xp+'/'+need(S.lvl);
-  const h=happyAvg();$('guests').textContent=G.length+'/'+capacity();$('happy').textContent=Math.round(h)+'%';$('face').style.background=h>=70?'#4cd964':h>=40?'#ffcc00':'#ff3b30';$('appeal').textContent=appeal();$('trashN').textContent=S.trash.length;$('fruitN').textContent=S.fruit;$('fruitStat').style.background=S.fruit<=0&&count('fruit')?'rgba(255,59,48,.55)':'';$('trashStat').style.background=S.trash.length>=5?'rgba(255,59,48,.55)':'';
+function hud(){$('islName').textContent=ISLAND.name;{const av=AVS.includes(S.av)?S.av:'tiki';if($('ava').dataset.av!==av){$('ava').dataset.av=av;$('ava').style.backgroundImage=`url(ui/av_${av}.webp),url(ui/n_avatar.webp)`}}$('coins').textContent=S.coins.toLocaleString('es-ES');$('shells').textContent=S.shells;$('lvl').textContent=S.lvl;$('xpbar').style.width=Math.min(100,S.xp/need(S.lvl)*100)+'%';$('xpt').textContent=S.xp+'/'+need(S.lvl);
+  const h=happyAvg();$('guests').textContent=G.length+'/'+capacity();$('happy').textContent=Math.round(h)+'%';$('face').style.background=h>=70?'#4cd964':h>=40?'#ffcc00':'#ff3b30';$('appeal').textContent=appeal();$('trashN').textContent=S.trash.length;$('fruitN').textContent=S.fruit;$('fruitStat').classList.toggle('warn',S.fruit<=0&&count('fruit')>0);$('trashStat').style.background=S.trash.length>=5?'rgba(255,59,48,.55)':'';
   $('clock').textContent=(night()>.3?'Noche':'Día')+(pineT>0?` · Piña x2 ${Math.ceil(pineT)} s`:'');
   const wc={};G.forEach(g=>wc[g.want]=(wc[g.want]||0)+1);$('wants').innerHTML='Lo que buscan tus turistas'+WANTS.map(k=>`<div><i style="background:${CAT[k][1]}"></i>${CAT[k][0]}<em>${wc[k]||0}${has(k)?'':' · falta'}</em></div>`).join('');
   document.querySelectorAll('.card[data-id]').forEach(el=>el.classList.toggle('off',S.coins<IT[el.dataset.id].cost))}
@@ -879,6 +894,9 @@ function buildShop(){$('tabs').innerHTML=TABS.map(([k,n])=>`<button class="tab${
     else{c.beginPath();c.ellipse(0,4,12,15,0,0,7);c.fillStyle='#ffc83d';c.fill();c.strokeStyle='#b37a00';c.stroke();for(let k=0;k<5;k++)poly(c,[-2+k*1,-10,-10+k*5,-26,2+k*1,-11],'#3fbf5f')}
     el.onclick=()=>charm(ch)});
   row.querySelectorAll('.tool').forEach(el=>el.onclick=()=>{const t=el.dataset.t;if(t==='expand'){showExpand();return}tool=t==='none'?null:(tool===t?null:t);moving=null;buildShop();if(tool)shopOpen(false)})}
+function showAvatars(){modal(`<h2>Elige tu avatar</h2><div class="avg">${AVS.map(k=>`<button class="avc${(S.av||'tiki')===k?' cur':''}" data-av="${k}"><img src="ui/av_${k}.webp" alt=""><span>${AVN[k]}</span></button>`).join('')}</div>`);$('parch').style.width='min(720px,100%)';
+  $('parch').querySelectorAll('[data-av]').forEach(b=>b.onclick=()=>{S.av=b.dataset.av;save();hud();closeM();toast('¡Avatar cambiado!')})}
+$('ava').onclick=showAvatars;
 function shopOpen(o){$('shopP').classList.toggle('open',o);$('shopBg').classList.toggle('on',o);$('shopBtn').classList.toggle('on',o)}
 $('shopBtn').onclick=()=>shopOpen(!$('shopP').classList.contains('open'));$('shopX').onclick=()=>shopOpen(false);$('shopBg').onclick=()=>shopOpen(false);
 let misSeen=-1;$('misBtn').onclick=()=>{const on=!$('mis').classList.contains('on');$('mis').classList.toggle('on',on);if(on){misSeen=S.mi;$('misDot').hidden=true;$('misBtn').classList.remove('new')}};
@@ -894,9 +912,9 @@ toast('¡Bienvenido a tu isla! Construye y recoge monedas');
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const SB=(window.SUPA_URL&&window.SUPA_KEY&&!/PEGA_AQUI/.test(window.SUPA_URL)&&window.supabase)?window.supabase.createClient(window.SUPA_URL,window.SUPA_KEY):null;
 let ME=null,MYNAME='',lastJson='',writing=false,syncT=null,liveT=null,lastSig='',visT=null;
-const liveSig=()=>JSON.stringify([S.lvl,S.isl,S.owned.length,S.b.map(b=>[b.id,b.x,b.y,b.u||0,b.r?1:0]),S.trash.map(r=>[r.x,r.y,r.t])]);
+const liveSig=()=>JSON.stringify([S.av,S.lvl,S.isl,S.owned.length,S.b.map(b=>[b.id,b.x,b.y,b.u||0,b.r?1:0]),S.trash.map(r=>[r.x,r.y,r.t])]);
 async function liveSync(){if(!SB||!ME||writing)return;const sig=liveSig();if(sig===lastSig&&Date.now()-(liveSync.at||0)<45000)return;
-  try{const {error}=await SB.from('profiles').update({lvl:S.lvl,app:appeal(),isl:S.isl,n:S.owned.length,b:S.b.map(b=>[b.id,b.x,b.y,b.u||0,b.r?1:0]),t:S.trash.map(r=>[r.x,r.y,r.t]),updated_at:new Date().toISOString()}).eq('id',ME);if(!error){lastSig=sig;liveSync.at=Date.now()}}catch(e){}}
+  try{const {error}=await SB.from('profiles').update({av:S.av||'tiki',lvl:S.lvl,app:appeal(),isl:S.isl,n:S.owned.length,b:S.b.map(b=>[b.id,b.x,b.y,b.u||0,b.r?1:0]),t:S.trash.map(r=>[r.x,r.y,r.t]),updated_at:new Date().toISOString()}).eq('id',ME);if(!error){lastSig=sig;liveSync.at=Date.now()}}catch(e){}}
 async function checkCleanups(){if(!SB||!ME)return;try{const {data,error}=await SB.from('cleanups').select('id,from_id,x,y').eq('to_id',ME);if(error||!data||!data.length)return;
   let n=0;for(const c of data){const i=S.trash.findIndex(r=>r.x===c.x&&r.y===c.y);if(i>=0){const r=S.trash[i];S.trash.splice(i,1);n++;const q=iso(r.x+.5,r.y+.5);FX.push({x:q.x,y:q.y-30,t:0,txt:'¡Limpio!',col:'#8ef27a'})}}
   await SB.from('cleanups').delete().in('id',data.map(c=>c.id));if(!n)return;save();hud();
@@ -908,7 +926,7 @@ function applyState(o){S=o;S.b=(S.b||[]).filter(b=>IT[b.id]);S.trash=Array.isArr
 async function cloudSave(){if(!SB||!ME||writing)return;const json=JSON.stringify(S);if(json===lastJson)return;writing=true;
   try{const now=new Date().toISOString();
     const r1=await SB.from('saves').upsert({id:ME,data:S,pt:S.pt||0,updated_at:now});if(r1.error)throw r1.error;
-    const r2=await SB.from('profiles').upsert({id:ME,name:MYNAME,lvl:S.lvl,app:appeal(),isl:S.isl,n:S.owned.length,b:S.b.map(b=>[b.id,b.x,b.y,b.u||0,b.r?1:0]),t:S.trash.map(r=>[r.x,r.y,r.t]),updated_at:now});if(r2.error)throw r2.error;lastJson=json;lastSig=liveSig()}
+    const r2=await SB.from('profiles').upsert({id:ME,name:MYNAME,av:S.av||'tiki',lvl:S.lvl,app:appeal(),isl:S.isl,n:S.owned.length,b:S.b.map(b=>[b.id,b.x,b.y,b.u||0,b.r?1:0]),t:S.trash.map(r=>[r.x,r.y,r.t]),updated_at:now});if(r2.error)throw r2.error;lastJson=json;lastSig=liveSig()}
   catch(e){console.warn('nube',e)}writing=false}
 async function checkGifts(){if(!SB||!ME)return;try{const {data,error}=await SB.from('gifts').select('id,from_id,k,n').eq('to_id',ME);if(error||!data||!data.length)return;
   const ids=[...new Set(data.map(g=>g.from_id))];const {data:ps}=await SB.from('profiles').select('id,name').in('id',ids);const nm=id=>(ps||[]).find(p=>p.id===id)?.name||'Un amigo';
@@ -923,14 +941,14 @@ function drawSnap(cv,isl,blist){const d=ISLANDS[isl],im=THUMB[isl],c=cv.getConte
 const isOn=p=>p&&p.updated_at&&Date.now()-new Date(p.updated_at).getTime()<70000;
 function visTx(cv,isl){const d=ISLANDS[isl],k=d.k,x0=ICTR.x-d.cx*k,y0=ICTR.y-d.cy*k,f=Math.min(cv.width/(d.w*k),cv.height/(d.h*k));return q=>({x:(q.x-(x0+d.w*k/2))*f+cv.width/2,y:(q.y-(y0+d.h*k/2))*f+cv.height/2,f})}
 function showVisit(p){const me=p.id===ME;const day=new Date().toDateString();S.cl=S.cl&&S.cl.d===day?S.cl:{d:day};
-  modal(`<h2>Isla de ${esc(me?'ti':p.name)}</h2><p style="margin:0 0 8px;font-weight:700">${esc(ISLANDS[p.isl]?.name||'')} · nivel <span id="vL">${+p.lvl||1}</span> · atractivo <span id="vA">${+p.app||0}</span> · <span id="vOn"></span></p><canvas id="vis" width="900" height="600" style="width:100%;border-radius:12px;background:#2a8fc2;cursor:pointer"></canvas><p id="vT" style="margin:6px 0 0;font-weight:700"></p>${!me?`<div class="btns" style="margin-top:10px"><button class="b3 g" id="vS">Regalar 2 conchas</button><button class="b3 r" id="vF">Regalar 5 frutas</button></div>`:''}`);
+  modal(`<h2>Isla de ${esc(me?'ti':p.name)}</h2><img class="vav" src="ui/av_${AVS.includes(p.av)?p.av:'tiki'}.webp" alt=""><p style="margin:0 0 8px;font-weight:700">${esc(ISLANDS[p.isl]?.name||'')} · nivel <span id="vL">${+p.lvl||1}</span> · atractivo <span id="vA">${+p.app||0}</span> · <span id="vOn"></span></p><canvas id="vis" width="900" height="600" style="width:100%;border-radius:12px;background:#2a8fc2;cursor:pointer"></canvas><p id="vT" style="margin:6px 0 0;font-weight:700"></p>${!me?`<div class="btns" style="margin-top:10px"><button class="b3 g" id="vS">Regalar 2 conchas</button><button class="b3 r" id="vF">Regalar 5 frutas</button></div>`:''}`);
   $('parch').style.width='min(860px,100%)';const cv=$('vis');let cur=p;
   const info=()=>{const on=isOn(cur),nt=(cur.t||[]).length,left=5-(S.cl[cur.id]||0);$('vOn').innerHTML=on?'<i class="ondot"></i>Jugando ahora · en directo':'Desconectado · última vez '+(cur.updated_at?new Date(cur.updated_at).toLocaleString('es-ES',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'—');
     $('vL').textContent=+cur.lvl||1;$('vA').textContent=+cur.app||0;
     $('vT').textContent=me?(nt?`Tu isla tiene ${nt} ${nt>1?'basuras':'basura'}.`:'Tu isla está limpia.'):nt?(left>0?`Toca la basura para recogerla (+2 monedas cada una). Hoy puedes recoger ${left} más en esta isla.`:'Ya has recogido 5 basuras hoy en esta isla. ¡Vuelve mañana!'):'¡Su isla está limpia!'};
   const draw=()=>{cv._t=cur.t||[];drawSnap(cv,cur.isl||0,cur.b);info()};draw();
   clearInterval(visT);visT=setInterval(async()=>{if(!$('modal').classList.contains('on')||$('vis')!==cv){clearInterval(visT);return}
-    const {data}=await SB.from('profiles').select('id,name,lvl,app,isl,n,b,t,updated_at').eq('id',p.id).maybeSingle();if(data&&$('vis')===cv){const ch=JSON.stringify([data.b,data.t,data.isl])!==JSON.stringify([cur.b,cur.t,cur.isl]);cur=data;if(ch)draw();else info()}},4000);
+    const {data}=await SB.from('profiles').select('id,name,av,lvl,app,isl,n,b,t,updated_at').eq('id',p.id).maybeSingle();if(data&&$('vis')===cv){const ch=JSON.stringify([data.b,data.t,data.isl])!==JSON.stringify([cur.b,cur.t,cur.isl]);cur=data;if(ch)draw();else info()}},4000);
   if(!me)cv.onclick=async e=>{const r=cv.getBoundingClientRect(),mx=(e.clientX-r.left)*cv.width/r.width,my=(e.clientY-r.top)*cv.height/r.height,T=visTx(cv,cur.isl||0);
     let best=-1,bd=1e9;(cur.t||[]).forEach((t,i)=>{const q=T(iso(t[0]+.5,t[1]+.5)),dx=mx-q.x,dy=my-(q.y-16*q.f),d=dx*dx+dy*dy;if(d<bd){bd=d;best=i}});
     if(best<0)return;const q=T({x:0,y:0});if(Math.sqrt(bd)>Math.max(26,34*q.f))return;
@@ -961,10 +979,10 @@ function updAcc(){$('friendsBtn').querySelector('span').textContent=ME?'Amigos':
 async function showFriends(){if(!SB){modal(`<h2>Amigos</h2><p style="font-weight:700">El juego todavía no está conectado a Supabase. Sigue la guía para pegar tus claves en config.js.</p>`);return}
   if(!ME){showLogin('in');return}
   modal(`<h2>Amigos</h2><p>Cargando jugadores…</p>`);await cloudSave();
-  const {data:ps,error}=await SB.from('profiles').select('id,name,lvl,app,isl,n,b,t,updated_at').order('lvl',{ascending:false}).order('app',{ascending:false}).limit(50);
+  const {data:ps,error}=await SB.from('profiles').select('id,name,av,lvl,app,isl,n,b,t,updated_at').order('lvl',{ascending:false}).order('app',{ascending:false}).limit(50);
   if(error){modal(`<h2>Amigos</h2><p>No se han podido cargar los jugadores. Inténtalo de nuevo.</p>`);return}
   const day=new Date().toDateString();S.gl=S.gl||{};
-  modal(`<h2>Amigos</h2><p style="margin:0 0 8px;font-weight:700">Clasificación de resorts · has entrado como ${esc(MYNAME)}</p><div class="flist">${ps.map((p,i)=>`<div class="frow${p.id===ME?' me':''}"><span class="pos">${i+1}</span><div><span class="nm">${p.id!==ME&&isOn(p)?'<i class="ondot" title="Jugando ahora"></i>':''}${esc(p.id===ME?'Tú':p.name)}</span><small>Nivel ${+p.lvl||1} · atractivo ${+p.app||0} · ${+p.n||1} ${(+p.n||1)>1?'islas':'isla'}</small></div><div class="acts"><button class="b3 g" data-v="${i}">Visitar</button>${p.id!==ME?`<button class="b3 r" data-g="${i}" ${S.gl[p.id]===day?'disabled':''}>Regalar</button>`:''}</div></div>`).join('')}</div>
+  modal(`<h2>Amigos</h2><p style="margin:0 0 8px;font-weight:700">Clasificación de resorts · has entrado como ${esc(MYNAME)}</p><div class="flist">${ps.map((p,i)=>`<div class="frow${p.id===ME?' me':''}"><span class="pos">${i+1}</span><div class="fav"><img src="ui/av_${AVS.includes(p.av)?p.av:'tiki'}.webp" alt=""><span><span class="nm">${p.id!==ME&&isOn(p)?'<i class="ondot" title="Jugando ahora"></i>':''}${esc(p.id===ME?'Tú':p.name)}</span><small>Nivel ${+p.lvl||1} · atractivo ${+p.app||0} · ${+p.n||1} ${(+p.n||1)>1?'islas':'isla'}</small></span></div><div class="acts"><button class="b3 g" data-v="${i}">Visitar</button>${p.id!==ME?`<button class="b3 r" data-g="${i}" ${S.gl[p.id]===day?'disabled':''}>Regalar</button>`:''}</div></div>`).join('')}</div>
   ${ps.length<2?'<p style="margin-top:10px">Aún no hay más jugadores. ¡Invita a tus amigos con el enlace de abajo!</p>':''}<div class="invbox"><b>Invita a tus amigos</b><span>Mándales este enlace para que se creen una cuenta y aparezcan aquí:</span><div class="invrow"><input id="invurl" readonly value="${location.origin}/"><button class="b3 g" id="invcp">Copiar</button></div>${navigator.share?'<button class="b3 g" id="invsh" style="margin-top:6px">Compartir por WhatsApp, etc.</button>':''}</div><div class="btns" style="margin-top:12px"><button class="b3 r" id="lout" style="font-size:14px;padding:4px 14px;min-height:34px">Cerrar sesión</button></div>`);
   $('parch').querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>showVisit(ps[+b.dataset.v]));
   $('parch').querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>sendGift(ps[+b.dataset.g].id,rnd()<.5?'shells':'fruit',b));

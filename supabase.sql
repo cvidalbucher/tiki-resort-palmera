@@ -66,3 +66,6 @@ create policy "Limpio islas de otros" on public.cleanups for insert with check (
 create policy "Borro las limpiezas de mi isla" on public.cleanups for delete using (auth.uid() = to_id);
 grant select, insert, delete on public.cleanups to authenticated;
 grant usage on all sequences in schema public to authenticated;
+
+-- 6) Avatar del jugador
+alter table public.profiles add column if not exists av text not null default 'tiki';
