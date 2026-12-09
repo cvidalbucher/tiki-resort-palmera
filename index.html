@@ -952,7 +952,7 @@ musUI();
 
 
 // ---------- Minijuego: Taller tiki ----------
-const CARVE_CD=2*3600e3;
+const CARVE_CD=10*60e3;
 const carveLeft=()=>Math.max(0,(S.carveT||0)+CARVE_CD-Date.now());
 const fmtT=ms=>{const m=Math.ceil(ms/60000);return m>=60?`${Math.floor(m/60)} h ${m%60} min`:`${m} min`};
 function showCarve(){
@@ -1008,7 +1008,7 @@ function showCarve(){
     const sh=broke?0:pts>=14?3:pts>=10?2:1,co=broke?10:pts*5;S.shells+=sh;S.coins+=co;gain(broke?2:8);save();hud();
     setTimeout(()=>{if($('cvc')!==cv)return;cancelAnimationFrame(raf);
       const stars=[1,2,3].map(k=>`<img src="ui/mg_star.webp" alt="" style="width:${k===2?58:46}px;${k>sh?'filter:grayscale(1) brightness(1.4);opacity:.45':''}">`).join('');
-      modal(`<h2>${broke?'¡El tiki se ha roto!':pts>=14?'¡Obra maestra!':'¡Tiki terminado!'}</h2><img src="ui/${broke?'mg_broken':'mg_done'}.webp" alt="" style="height:150px">${broke?'':`<div style="display:flex;gap:6px;justify-content:center;align-items:flex-end;margin:4px 0">${stars}</div>`}<div class="ul" style="padding-right:18px;text-align:center"><p>Puntos de tallado: ${pts} de ${N*2}</p><p>${sh?`Ganas <b>${sh} ${sh>1?'conchas':'concha'}</b> y ${co} monedas`:`Ganas ${co} monedas por el esfuerzo`}</p></div><p style="font-weight:700">Podrás volver a tallar dentro de 2 horas.</p><div class="btns"><button class="b3 g" id="cvOk">¡Genial!</button></div>`);$('cvOk').onclick=closeM},1100)}
+      modal(`<h2>${broke?'¡El tiki se ha roto!':pts>=14?'¡Obra maestra!':'¡Tiki terminado!'}</h2><img src="ui/${broke?'mg_broken':'mg_done'}.webp" alt="" style="height:150px">${broke?'':`<div style="display:flex;gap:6px;justify-content:center;align-items:flex-end;margin:4px 0">${stars}</div>`}<div class="ul" style="padding-right:18px;text-align:center"><p>Puntos de tallado: ${pts} de ${N*2}</p><p>${sh?`Ganas <b>${sh} ${sh>1?'conchas':'concha'}</b> y ${co} monedas`:`Ganas ${co} monedas por el esfuerzo`}</p></div><p style="font-weight:700">Podrás volver a tallar dentro de 10 minutos.</p><div class="btns"><button class="b3 g" id="cvOk">¡Genial!</button></div>`);$('cvOk').onclick=closeM},1100)}
   $('cvHit').onclick=strike;cv.onpointerdown=e=>{e.preventDefault();strike()};
   const kd=e=>{if($('cvc')!==cv){removeEventListener('keydown',kd);return}if(e.code==='Space'){e.preventDefault();strike()}};addEventListener('keydown',kd)}
 function shopOpen(o){$('shopP').classList.toggle('open',o);$('shopBg').classList.toggle('on',o);$('shopBtn').classList.toggle('on',o)}
