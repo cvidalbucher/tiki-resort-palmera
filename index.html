@@ -1037,51 +1037,52 @@ function showCarve(){
   if(carveLeft()>0){modal(`<h2>Taller tiki</h2><img src="ui/mg_half.webp" alt="" style="height:130px"><p style="font-weight:800">Tus herramientas se están afilando.<br>Podrás tallar otro tiki en <b>${fmtT(carveLeft())}</b>.</p><p style="font-weight:700;margin-top:0">¿No quieres esperar? Paga a un carpintero para afilarlas ya.<br><small style="font-weight:700;color:#8a5a2b">El precio sube con tu nivel: 100 monedas por nivel.</small></p><div class="btns"><button class="b3 g" id="cvPay"${S.coins<carvePay()?' disabled':''}>Tallar ya · ${carvePay()} monedas</button><button class="b3 r" id="cvOk">Esperar</button></div>${S.coins<carvePay()?'<p style="font-weight:700;color:#b8352b">No tienes monedas suficientes.</p>':''}`);$('cvOk').onclick=closeM;
     $('cvPay').onclick=()=>{if(S.coins<carvePay()){toast('No tienes monedas suficientes');return}S.coins-=carvePay();S.carveT=0;save();hud();carveUI();showCarve()};return}
   modal(`<h2>Taller tiki</h2><p style="margin:0 0 8px;font-weight:800">Pulsa cuando la gubia esté en la zona <span style="color:#3f9a1c">verde</span> para tallar. ¡En la <span style="color:#c98a00">dorada</span> es un golpe perfecto! Tres fallos y el tiki se rompe.</p>
-  <canvas id="cvc" width="560" height="440" style="width:100%;max-width:560px;border-radius:14px;background:radial-gradient(circle at 50% 35%,#fff8e4,#f1d9a6);touch-action:manipulation;cursor:pointer"></canvas>
+  <canvas id="cvc" width="560" height="470" style="width:100%;max-width:560px;border-radius:14px;background:radial-gradient(circle at 50% 35%,#fff8e4,#f1d9a6);touch-action:manipulation;cursor:pointer"></canvas>
   <div class="btns" style="margin-top:10px"><button class="b3 g" id="cvHit">¡Tallar!</button></div>`);
   $('parch').style.width='min(640px,100%)';S.carveT=Date.now();save();carveUI();
   const ld=n=>{const i=new Image();i.src=`ui/${n}.webp`;return i};
-  const I={log:ld('mg_log'),half:ld('mg_half'),done:ld('mg_done'),broken:ld('mg_broken'),chisel:ld('mg_chisel'),mallet:ld('mg_mallet'),bench:ld('mg_bench'),bar:ld('mg_bar'),chips:[1,2,3,4,5].map(k=>ld('mg_chip'+k))};
+  const I={log:ld('mg_log'),half:ld('mg_half'),done:ld('mg_done'),broken:ld('mg_broken'),chisel:ld('mg_chisel'),mallet:ld('mg_mallet'),bar:ld('mg_bar'),chips:[1,2,3,4,5].map(k=>ld('mg_chip'+k))};
   const ok=i=>i.complete&&i.naturalWidth;
-  const cv=$('cvc'),c=cv.getContext('2d'),W=cv.width,H=cv.height;
-  const N=8;let hit=0,pts=0,miss=0,pos=0,dir=1,speed=.75,done=false,broke=false,fx=[],cracks=[],flash=null,swing=0,last=performance.now(),zone=newZone(),raf;
-  function newZone(){const g=Math.max(.13,.24-hit*.014),p=g*.32,cx=.2+Math.random()*.6;return {a:cx-g/2,b:cx+g/2,pa:cx-p/2,pb:cx+p/2}}
-  // layout
-  const benchW=250,benchH=benchW*256/277,benchX=W/2-benchW/2,benchY=H-66-benchH;
-  const logH=200,logW=logH*147/274,logX=W/2-logW/2-10,logY=benchY+benchH*.42-logH;
-  function img(i,x,y,w,h){if(ok(i))c.drawImage(i,x,y,w,h)}
-  function reveal(i,frac){if(!ok(i)||frac<=0)return;const w=logH*i.width/i.height;c.save();c.beginPath();c.rect(W/2-w/2-10-4,logY-6,w+8,(logH+12)*frac);c.clip();c.drawImage(i,W/2-w/2-10,logY,w,logH);c.restore()}
+  const cv=$('cvc'),c=cv.getContext('2d');cv.height=470;const W=cv.width,H=cv.height;
+  const N=8;let hit=0,pts=0,miss=0,pos=0,dir=1,speed=.5,done=false,broke=false,fx=[],cracks=[],flash=null,swing=0,last=performance.now(),zone=newZone(),raf,stage=0,prevStage=0,fade=1;
+  function newZone(){const g=Math.max(.22,.36-hit*.016),p=g*.38,cx=.22+Math.random()*.56;return {a:cx-g/2,b:cx+g/2,pa:cx-p/2,pb:cx+p/2}}
+  const LH=250,GX=W/2,GY=345,stg=()=>broke?3:hit>=6?2:hit>=3?1:0,SIMG=()=>[I.log,I.half,I.done,I.broken];
+  function drawStage(k,a){const im=SIMG()[k];if(!ok(im))return;const h=k===3?LH*1.02:LH,w=h*im.width/im.height;c.globalAlpha=a;c.drawImage(im,GX-w/2,GY-h,w,h);c.globalAlpha=1}
   function draw(t){const dt=Math.min(.05,(t-last)/1000);last=t;
     if(!done){pos+=dir*speed*dt;if(pos>1){pos=1;dir=-1}if(pos<0){pos=0;dir=1}}
     c.clearRect(0,0,W,H);
-    img(I.bench,benchX,benchY,benchW,benchH);
-    if(broke){const bw=logH*1.05*182/272;img(I.broken,W/2-bw/2-10,logY-6,bw,logH*1.05)}
-    else{
-      if(hit<4){img(I.log,logX,logY,logW,logH);reveal(I.half,hit/4)}
-      else{const w=logH*140/268;img(I.half,W/2-w/2-10,logY,w,logH);reveal(I.done,(hit-4)/4)}
-      c.save();c.beginPath();c.rect(logX,logY,logW,logH);c.clip();c.strokeStyle='#3b200d';c.lineWidth=3;for(const k of cracks){c.beginPath();c.moveTo(k[0],k[1]);for(let j=2;j<k.length;j+=2)c.lineTo(k[j],k[j+1]);c.stroke()}c.restore()}
-    // tools: chisel against the log at the carving line, mallet swings onto it
-    const ly=logY+Math.min(.92,.12+hit/N*.8)*logH,sw=swing>0?Math.sin(Math.min(1,swing/0.22)*Math.PI):0;if(swing>0)swing=Math.max(0,swing-dt);
-    if(!broke&&!done||swing>0){c.save();c.translate(logX+logW-6+sw*6,ly);c.rotate(-.35);img(I.chisel,-8,-60,62,67);c.restore();
-      c.save();c.translate(logX+logW+70,ly-70);c.rotate(-.9+sw*1.1);img(I.mallet,-22,-70,60,68);c.restore()}
-    // chips
-    fx=fx.filter(f=>(f.t+=dt)<.9);for(const f of fx){f.x+=f.vx*dt;f.y+=f.vy*dt;f.vy+=650*dt;f.r+=f.vr*dt;c.save();c.globalAlpha=Math.min(1,2*(1-f.t/.9));c.translate(f.x,f.y);c.rotate(f.r);img(f.i,-f.s/2,-f.s/2,f.s,f.s*f.i.height/(f.i.width||1));c.restore()}
-    // bamboo meter
-    const BX=W/2-200,BW=400,BY=H-30,BH=48;img(I.bar,BX,BY-BH/2,BW,BH);
-    const X0=BX+BW*.045,X1=BX+BW*.97,ty=BY-8,th=16;
-    c.globalAlpha=.9;c.fillStyle='#e2574c';c.beginPath();c.roundRect(X0,ty,X1-X0,th,8);c.fill();
-    c.fillStyle='#6cc644';c.fillRect(X0+(X1-X0)*zone.a,ty,(X1-X0)*(zone.b-zone.a),th);c.fillStyle='#ffd23f';c.fillRect(X0+(X1-X0)*zone.pa,ty,(X1-X0)*(zone.pb-zone.pa),th);c.globalAlpha=1;
-    const nx=X0+(X1-X0)*pos;c.fillStyle='#fff';c.strokeStyle='#3b200d';c.lineWidth=3;c.beginPath();c.moveTo(nx,ty-4);c.lineTo(nx-10,ty-22);c.lineTo(nx+10,ty-22);c.closePath();c.fill();c.stroke();c.fillRect(nx-2,ty-2,4,th+4);c.strokeRect(nx-2,ty-2,4,th+4);
-    c.font='22px "Lilita One",sans-serif';c.textAlign='left';c.lineWidth=5;c.strokeStyle='#fff4dc';c.fillStyle='#7a3b1c';c.strokeText(`Golpes ${hit}/${N}`,16,32);c.fillText(`Golpes ${hit}/${N}`,16,32);c.textAlign='right';const ft='Fallos '+'✖'.repeat(miss)+'○'.repeat(3-miss);c.strokeText(ft,W-16,32);c.fillText(ft,W-16,32);
-    if(flash){flash.t+=dt;c.textAlign='center';c.font='36px "Lilita One",sans-serif';c.lineWidth=6;c.strokeStyle='#3b200d';c.fillStyle=flash.col;c.globalAlpha=Math.max(0,1-flash.t/0.9);const yy=logY+40-flash.t*40;c.strokeText(flash.txt,W/2-10,yy);c.fillText(flash.txt,W/2-10,yy);c.globalAlpha=1;if(flash.t>.9)flash=null}
+    // suelo
+    const gg=c.createRadialGradient(GX,GY,10,GX,GY,190);gg.addColorStop(0,'rgba(120,80,40,.28)');gg.addColorStop(1,'rgba(120,80,40,0)');c.fillStyle=gg;c.beginPath();c.ellipse(GX,GY,190,42,0,0,7);c.fill();
+    c.fillStyle='rgba(0,0,0,.18)';c.beginPath();c.ellipse(GX,GY-4,78,16,0,0,7);c.fill();
+    // tiki (fundido entre fases)
+    const st=stg();if(st!==stage){prevStage=stage;stage=st;fade=0}fade=Math.min(1,fade+dt*3.5);
+    if(fade<1)drawStage(prevStage,1-fade);drawStage(stage,fade);
+    if(!broke){c.save();c.beginPath();c.rect(GX-70,GY-LH,140,LH);c.clip();c.strokeStyle='#3b200d';c.lineWidth=3;for(const k of cracks){c.beginPath();c.moveTo(k[0],k[1]);for(let j=2;j<k.length;j+=2)c.lineTo(k[j],k[j+1]);c.stroke()}c.restore()}
+    // herramientas: la gubia apoyada en el tronco y el mazo golpeando
+    const ly=GY-LH*(.82-Math.min(hit,N-1)/N*.62),sw=swing>0?Math.sin(Math.min(1,1-swing/0.22)*Math.PI):0;if(swing>0)swing=Math.max(0,swing-dt);
+    if(!done||swing>0){c.save();c.translate(GX+52+sw*5,ly);c.rotate(-.55);if(ok(I.chisel))c.drawImage(I.chisel,-4,-62,64,69);c.restore();
+      c.save();c.translate(GX+122,ly-58);c.rotate(-.35+sw*.9);if(ok(I.mallet))c.drawImage(I.mallet,-40,-84,82,93);c.restore()}
+    // astillas
+    fx=fx.filter(f=>(f.t+=dt)<.9);for(const f of fx){f.x+=f.vx*dt;f.y+=f.vy*dt;f.vy+=650*dt;f.r+=f.vr*dt;c.save();c.globalAlpha=Math.min(1,2*(1-f.t/.9));c.translate(f.x,f.y);c.rotate(f.r);if(ok(f.i))c.drawImage(f.i,-f.s/2,-f.s/2,f.s,f.s*f.i.height/f.i.width);c.restore()}
+    // medidor de bambú
+    const BW=430,BX=W/2-BW/2,BH=50,BY=H-44;if(ok(I.bar))c.drawImage(I.bar,BX,BY-BH/2,BW,BH);
+    const X0=BX+BW*.05,X1=BX+BW*.965,ty=BY-9,th=18;
+    c.fillStyle='#e2574c';c.beginPath();c.roundRect(X0,ty,X1-X0,th,9);c.fill();
+    c.fillStyle='#6cc644';c.beginPath();c.roundRect(X0+(X1-X0)*zone.a,ty,(X1-X0)*(zone.b-zone.a),th,6);c.fill();
+    c.fillStyle='#ffd23f';c.fillRect(X0+(X1-X0)*zone.pa,ty,(X1-X0)*(zone.pb-zone.pa),th);
+    const nx=X0+(X1-X0)*pos;c.fillStyle='#fff';c.strokeStyle='#3b200d';c.lineWidth=3;c.beginPath();c.moveTo(nx,ty-3);c.lineTo(nx-11,ty-22);c.lineTo(nx+11,ty-22);c.closePath();c.fill();c.stroke();c.fillRect(nx-2,ty-2,4,th+4);c.strokeRect(nx-2,ty-2,4,th+4);
+    // marcador
+    const pill=(x,txt,al)=>{c.font='20px "Lilita One",sans-serif';const w=c.measureText(txt).width+24,x0=al==='left'?x:x-w;c.fillStyle='rgba(255,246,220,.92)';c.strokeStyle='#b5762f';c.lineWidth=3;c.beginPath();c.roundRect(x0,12,w,34,17);c.fill();c.stroke();c.fillStyle='#7a3b1c';c.textAlign='left';c.fillText(txt,x0+12,36)};
+    pill(12,`Golpes ${hit}/${N}`,'left');pill(W-12,'Fallos '+'✖'.repeat(miss)+'○'.repeat(3-miss),'right');
+    if(flash){flash.t+=dt;c.textAlign='center';c.font='32px "Lilita One",sans-serif';c.lineWidth=7;c.strokeStyle='#3b200d';c.fillStyle=flash.col;c.globalAlpha=Math.max(0,1-flash.t/0.9);const yy=GY-LH*.55-flash.t*30;c.strokeText(flash.txt,GX-170,yy);c.fillText(flash.txt,GX-170,yy);c.globalAlpha=1;if(flash.t>.9)flash=null}
     if($('cvc')===cv&&$('modal').classList.contains('on'))raf=requestAnimationFrame(draw)}
   raf=requestAnimationFrame(draw);
-  function chips(n){const y=logY+Math.min(.92,.12+hit/N*.8)*logH;for(let k=0;k<n;k++)fx.push({x:logX+logW*.5+(Math.random()-.3)*logW,y,vx:(Math.random()-.4)*380,vy:-180-Math.random()*260,r:Math.random()*6,vr:(Math.random()-.5)*14,s:14+Math.random()*12,i:pick(I.chips),t:0})}
+  function chips(n){const y=GY-LH*(.82-Math.min(hit,N-1)/N*.62);for(let k=0;k<n;k++)fx.push({x:GX+40,y,vx:(Math.random()-.2)*340,vy:-160-Math.random()*240,r:Math.random()*6,vr:(Math.random()-.5)*14,s:14+Math.random()*12,i:pick(I.chips),t:0})}
   function strike(){if(done)return;swing=.22;
     if(pos>=zone.pa&&pos<=zone.pb){pts+=2;chips(12);hit++;flash={txt:'¡Perfecto!',col:'#ffd23f',t:0}}
     else if(pos>=zone.a&&pos<=zone.b){pts+=1;chips(7);hit++;flash={txt:'¡Bien!',col:'#8ef27a',t:0}}
-    else{miss++;const x=logX+15+Math.random()*(logW-30),y=logY+30+Math.random()*(logH-80);cracks.push([x,y,x+10,y+18,x-6,y+34,x+9,y+56]);flash={txt:'¡Ups!',col:'#ff6b5e',t:0}}
-    speed+=.09;zone=newZone();
+    else{miss++;const x=GX-40+Math.random()*60,y=GY-LH+50+Math.random()*(LH-110);cracks.push([x,y,x+10,y+18,x-6,y+34,x+9,y+56]);flash={txt:'¡Ups!',col:'#ff6b5e',t:0}}
+    speed+=.05;zone=newZone();
     if(hit>=N||miss>=3)end()}
   function end(){done=true;broke=miss>=3;if(broke){chips(16);flash={txt:'¡Crac!',col:'#ff6b5e',t:0}}
     const sh=broke?0:pts>=14?3:pts>=10?2:1,co=broke?10:pts*5;if(!broke)S.carved=(S.carved||0)+1;S.shells+=sh;S.coins+=co;gain(broke?2:8);save();hud();
