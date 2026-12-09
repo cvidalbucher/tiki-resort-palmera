@@ -395,6 +395,10 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .jzgo{display:inline-flex;align-items:center;gap:4px}.jzgo img{width:22px;height:26px;object-fit:contain;margin-left:-4px}
 .jzhd{display:grid;grid-template-columns:56px 1fr auto;gap:10px;align-items:center;text-align:left;margin:0 0 10px}.jzhd img{width:56px}.jzhd p{margin:0;font-weight:800;font-size:14px}
 .jzfr{display:flex;align-items:center;gap:4px;font:400 20px "Lilita One";color:#7a3b1c}.jzfr img{width:44px!important}
+
+.card .misx{position:absolute;left:-8px;top:-12px;width:30px;height:30px;z-index:2;filter:drop-shadow(0 2px 1px rgba(0,0,0,.35));animation:bob 1.1s ease-in-out infinite}
+.tab{position:relative}.shop .tabs{padding-top:12px;margin-top:-64px}.tab .misx.t{position:absolute;right:-8px;top:-12px;width:22px;height:22px;animation:bob 1.1s ease-in-out infinite;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
+#shopBtn.hasmis::after{content:"";position:absolute;right:-4px;top:-10px;width:26px;height:26px;background:url(ui/i_excl.webp) center/contain no-repeat;animation:bob 1.1s ease-in-out infinite;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
 </style>
 <script>
 {
@@ -519,41 +523,42 @@ const ripe=b=>{const tr=TREES[b.id];return tr&&b.gr>=tr.t};
  if(got>=1)setTimeout(()=>toast(`Mientras no estabas, tus atracciones han generado ${Math.floor(got)} monedas`),600);}
 
 const MIS=[
- {t:'Construye 2 cabañas tiki',ok:()=>count('hut')>=2,r:100},
+ {t:'Construye 2 cabañas tiki',ids:['hut'],ok:()=>count('hut')>=2,r:100},
  {t:'Recoge 100 monedas de tus atracciones',ok:()=>S.col>=100,r:80},
- {t:'Planta 3 árboles frutales',ok:()=>count('ftree')+count('banana')+count('mango')>=3,r:60},
+ {t:'Planta 3 árboles frutales',ids:['ftree','banana','mango'],ok:()=>count('ftree')+count('banana')+count('mango')>=3,r:60},
  {t:'Recoge 5 conchas en la playa',ok:()=>(S.shc||0)>=5,r:100},
  {t:'Ten 5 huéspedes con felicidad media del 70 %',ok:()=>G.length>=5&&happyAvg()>=70,r:150},
  {t:'Mejora una cabaña hasta la Cabaña del capitán',ok:()=>S.b.some(b=>b.id==='hut'&&(b.u||0)>=2),r:200},
- {t:'Abre una tienda de souvenirs',ok:()=>count('souv')>=1,r:150},
- {t:'Construye un helipuerto',ok:()=>count('heli')>=1,r:300},
+ {t:'Abre una tienda de souvenirs',ids:['souv'],ok:()=>count('souv')>=1,r:150},
+ {t:'Construye un helipuerto',ids:['heli'],ok:()=>count('heli')>=1,r:300},
  {t:'Ten 15 huéspedes a la vez',ok:()=>G.length>=15,r:400},
- {t:'Levanta el templo tiki',ok:()=>count('temple')>=1,r:600},
+ {t:'Levanta el templo tiki',ids:['temple'],ok:()=>count('temple')>=1,r:600},
  {t:'Llega al nivel 7',ok:()=>S.lvl>=7,r:1000},
  {t:'Recoge fruta de los árboles 10 veces',ok:()=>(S.harv||0)>=10,r:300},
  {t:'Limpia 15 basuras de la isla',ok:()=>(S.cleaned||0)>=15,r:300},
  {t:'Talla tu primer tiki en el Taller',ok:()=>(S.carved||0)>=1,r:200,sh:2},
- {t:'Abre una heladería',ok:()=>count('ice')>=1,r:350},
- {t:'Coloca 3 tótems tiki',ok:()=>count('totem')+count('totem2')+count('totem3')>=3,r:400},
+ {t:'Abre una heladería',ids:['ice'],ok:()=>count('ice')>=1,r:350},
+ {t:'Coloca 3 tótems tiki',ids:['totem','totem2','totem3'],ok:()=>count('totem')+count('totem2')+count('totem3')>=3,r:400},
  {t:'Lanza un amuleto al volcán',ok:()=>(S.charms||0)>=1,r:300},
- {t:'Monta 2 barbacoas',ok:()=>count('food')>=2,r:400},
- {t:'Construye una piscina',ok:()=>count('pool')>=1,r:600},
+ {t:'Monta 2 barbacoas',ids:['food'],ok:()=>count('food')>=2,r:400},
+ {t:'Construye una piscina',ids:['pool'],ok:()=>count('pool')>=1,r:600},
  {t:'Recoge 2.000 monedas de tus atracciones',ok:()=>S.col>=2000,r:500},
  {t:'Mejora el chiringuito hasta el Bar tiki',ok:()=>S.b.some(b=>b.id==='bar'&&(b.u||0)>=1),r:500},
  {t:'Recoge 30 conchas en la playa',ok:()=>(S.shc||0)>=30,r:600,sh:5},
  {t:'Llega al nivel 8',ok:()=>S.lvl>=8,r:1500},
  {t:'Desbloquea una isla nueva',ok:()=>S.owned.length>=2,r:2000,sh:5},
  {t:'Ten 25 huéspedes a la vez',ok:()=>G.length>=25,r:700},
- {t:'Monta el escenario luau',ok:()=>count('stage')>=1,r:800},
+ {t:'Monta el escenario luau',ids:['stage'],ok:()=>count('stage')>=1,r:800},
  {t:'Talla 5 tikis en el Taller',ok:()=>(S.carved||0)>=5,r:600,sh:3},
  {t:'Mejora un bungalow dos veces',ok:()=>S.b.some(b=>b.id==='bunga'&&(b.u||0)>=2),r:1200},
- {t:'Ten 10 árboles frutales en la isla',ok:()=>count('ftree')+count('banana')+count('mango')>=10,r:1000},
+ {t:'Ten 10 árboles frutales en la isla',ids:['ftree','banana','mango'],ok:()=>count('ftree')+count('banana')+count('mango')>=10,r:1000},
  {t:'Ten 20 huéspedes con felicidad media del 85 %',ok:()=>G.length>=20&&happyAvg()>=85,r:1500},
  {t:'Llega al nivel 12',ok:()=>S.lvl>=12,r:3000},
  {t:'Consigue 3 islas',ok:()=>S.owned.length>=3,r:4000,sh:10},
  {t:'Ten 50 edificios en una isla',ok:()=>S.b.length>=50,r:3000},
  {t:'Llega al nivel 15',ok:()=>S.lvl>=15,r:5000,sh:10}
 ];
+const misIds=()=>{const m=MIS[S.mi];return m&&m.ids?m.ids:[]};
 const showMis=()=>{const m=MIS[S.mi];if(typeof misSeen!=='undefined'&&misSeen!==S.mi&&$('misBtn'))$('misBtn').classList.toggle('new',!$('mis').classList.contains('on'));$('mis').innerHTML=m?`<b>Misión ${S.mi+1} de ${MIS.length}</b><span></span><em>Recompensa: ${m.r} monedas${m.sh?` y ${m.sh} conchas`:''}</em>`:`<b>¡Resort completo!</b><span>Has superado todas las misiones.</span>`;if(m)$('mis').querySelector('span').textContent=m.t};
 function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;$('toasts').appendChild(d);while($('toasts').children.length>3)$('toasts').firstChild.remove();setTimeout(()=>d.remove(),2800)}
 function gain(x){S.xp+=Math.round(x*(PERK.sacred?1.25:1));let up=false;while(S.xp>=need(S.lvl)){S.xp-=need(S.lvl);S.lvl++;const bonus=50*S.lvl;S.coins+=bonus;S.shells++;up=true}if(up){buildShop();showLevel(S.lvl)}}
@@ -933,7 +938,7 @@ function update(dt){time+=dt;S.pt=(S.pt||0)+dt;const cap=capacity(),ap=appeal(),
     else g.hp=Math.min(100,g.hp+2+ap*.03);
     g.v++;pickTarget(g)}
   for(let i=FX.length-1;i>=0;i--){FX[i].t+=dt;if(FX[i].t>1.2)FX.splice(i,1)}
-  tick+=dt;if(tick>.5){tick=0;for(const b of S.b)if(b.ut&&b.ut<=Date.now()){b.u=b.nu;delete b.ut;delete b.nu;toast(`¡Obra terminada: ${bname(b)}!`);const p=center(b);FX.push({x:p.x,y:p.y-60,t:0,txt:'★',col:'#ffd166'});gain(20);save()}const m=MIS[S.mi];if(m&&m.ok()){S.coins+=m.r;S.shells+=m.sh||0;gain(Math.ceil(m.r/5));toast(`Misión completada: +${m.r} monedas${m.sh?` y ${m.sh} conchas`:''}`);S.mi++;showMis();save()}hud()}
+  tick+=dt;if(tick>.5){tick=0;for(const b of S.b)if(b.ut&&b.ut<=Date.now()){b.u=b.nu;delete b.ut;delete b.nu;toast(`¡Obra terminada: ${bname(b)}!`);const p=center(b);FX.push({x:p.x,y:p.y-60,t:0,txt:'★',col:'#ffd166'});gain(20);save()}const m=MIS[S.mi];if(m&&m.ok()){S.coins+=m.r;S.shells+=m.sh||0;gain(Math.ceil(m.r/5));toast(`Misión completada: +${m.r} monedas${m.sh?` y ${m.sh} conchas`:''}`);S.mi++;showMis();buildShop();save()}hud()}
   wantT-=dt;if(wantT<=0){wantT=25;const miss=WANTS.filter(w=>!has(w)&&G.some(g=>g.want===w));if(miss.length&&G.length>2)toast(`Tus turistas piden: ${CAT[miss[0]][0].toLowerCase()}`)}
 }
 
@@ -1019,12 +1024,12 @@ function hud(){if($('islCnt'))$('islCnt').textContent=`${S.owned.length}/${islTo
   const wc={};G.forEach(g=>wc[g.want]=(wc[g.want]||0)+1);$('wants').innerHTML='Lo que buscan tus turistas'+WANTS.map(k=>`<div><i style="background:${CAT[k][1]}"></i>${CAT[k][0]}<em>${wc[k]||0}${has(k)?'':' · falta'}</em></div>`).join('');
   document.querySelectorAll('.card[data-id]').forEach(el=>el.classList.toggle('off',S.coins<IT[el.dataset.id].cost))}
 const TABS=[['edif','Atracciones'],['aloj','Alojamiento'],['deco','Decoración'],['playa','Playa'],['amul','Volcán']];
-function buildShop(){if(tab==='playa'&&!ISLAND.sandBuild)tab='edif';$('tabs').innerHTML=TABS.filter(([k])=>k!=='playa'||ISLAND.sandBuild).map(([k,n])=>`<button class="tab${tab===k?' sel':''}" data-k="${k}">${n}</button>`).join('');
+function buildShop(){if(tab==='playa'&&!ISLAND.sandBuild)tab='edif';const mt=new Set(misIds().map(id=>{const it=IT[id];return it.zone?'playa':it.c==='aloj'?'aloj':it.c==='deco'?'deco':'edif'}));$('tabs').innerHTML=TABS.filter(([k])=>k!=='playa'||ISLAND.sandBuild).map(([k,n])=>`<button class="tab${tab===k?' sel':''}" data-k="${k}">${n}${mt.has(k)?'<img class="misx t" src="ui/i_excl.webp" alt="">':''}</button>`).join('');$('shopBtn').classList.toggle('hasmis',misIds().length>0);
   $('tabs').querySelectorAll('.tab').forEach(el=>el.onclick=()=>{tab=el.dataset.k;buildShop()});
   const e=EXP[S.ring];
   let h='';
   if(tab==='amul')h+=CHARMS.map(ch=>`<button class="card" data-ch="${ch.id}"><div class="n">${ch.n}</div><canvas width="152" height="128"></canvas><div><div class="p"><span class="shell"></span>${costOf(ch)}</div><div class="d">${ch.txt}. Échalo al volcán.</div></div><span class="buy use">Usar</span></button>`).join('');
-  else h+=Object.keys(IT).filter(id=>{const c=IT[id].c;if(tab==='playa')return !!IT[id].zone;if(IT[id].zone)return false;return tab==='aloj'?c==='aloj':tab==='deco'?c==='deco':c!=='aloj'&&c!=='deco'}).map(id=>{const it=IT[id];return `<button class="card${tool===id?' sel':''}${S.coins<it.cost?' off':''}" data-id="${id}"><div class="n">${it.n}</div><canvas width="152" height="128"></canvas>${(n=>`<span class="own${n?'':' zero'}" title="Los que tienes en esta isla">Tienes ${n}</span>`)(count(id))}<span class="chip" style="background:${CAT[it.c][1]}">${CAT[it.c][0]}</span><div><div class="p"><span class="coin"></span>${it.cost}</div><div class="d">${DESC[id]}</div></div><span class="buy">${tool===id?'Elegido':'Comprar'}</span>${S.lvl<it.lvl?`<div class="lock">Nivel ${it.lvl}</div>`:''}</button>`}).join('');
+  else h+=Object.keys(IT).sort((x,y)=>misIds().includes(y)-misIds().includes(x)).filter(id=>{const c=IT[id].c;if(tab==='playa')return !!IT[id].zone;if(IT[id].zone)return false;return tab==='aloj'?c==='aloj':tab==='deco'?c==='deco':c!=='aloj'&&c!=='deco'}).map(id=>{const it=IT[id];return `<button class="card${tool===id?' sel':''}${S.coins<it.cost?' off':''}" data-id="${id}">${misIds().includes(id)?'<img class="misx" src="ui/i_excl.webp" alt="Misión" title="¡Lo pide tu misión!">':''}<div class="n">${it.n}</div><canvas width="152" height="128"></canvas>${(n=>`<span class="own${n?'':' zero'}" title="Los que tienes en esta isla">Tienes ${n}</span>`)(count(id))}<span class="chip" style="background:${CAT[it.c][1]}">${CAT[it.c][0]}</span><div><div class="p"><span class="coin"></span>${it.cost}</div><div class="d">${DESC[id]}</div></div><span class="buy">${tool===id?'Elegido':'Comprar'}</span>${S.lvl<it.lvl?`<div class="lock">Nivel ${it.lvl}</div>`:''}</button>`}).join('');
   const row=$('shop');row.innerHTML=h;
   row.querySelectorAll('.card[data-id]').forEach(el=>{const id=el.dataset.id,c=el.querySelector('canvas').getContext('2d'),big=IT[id].sz>1||IT[id].h>70;c.scale(2,2);c.translate(38,big?46:56);if(big)c.scale(.55,.55);if(sprOf(id,0)){const im=sprOf(id,0),w=SPRDEF[id][0],h=w*im.height/im.width,f=Math.min(70/w,60/h);c.setTransform(2,0,0,2,0,0);c.translate(38,62);c.scale(f,f);drawSpr(c,id,0,0,-TH/2*IT[id].sz-4,0)}else if(D[id])D[id](c,0,0,0,0);
     el.onclick=()=>{if(S.lvl<IT[id].lvl){toast(`Se desbloquea en el nivel ${IT[id].lvl}`);return}tool=tool===id?null:id;moving=null;buildShop();if(tool)shopOpen(false)}});
