@@ -79,7 +79,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
   <canvas id="cv"></canvas>
   <div class="mis" id="mis"></div>
   <div class="wants" id="wants"></div>
-  <div class="mapbtns"><button class="hb" id="zin" aria-label="Acercar" title="Acercar">+</button><button class="hb" id="zout" aria-label="Alejar" title="Alejar">−</button><button class="hb" id="musBtn" aria-label="Música" title="Música" aria-expanded="false"></button><div class="volpop" id="volPop"><b>Música</b><input type="range" id="volR" min="0" max="100" step="1" aria-label="Volumen de la música"><span id="volT">35%</span></div></div>
+  <div class="mapbtns"><button class="hb" id="zin" aria-label="Acercar" title="Acercar">+</button><button class="hb" id="zout" aria-label="Alejar" title="Alejar">−</button><button class="hb wkb" id="gardBtn" title="Jardinero: recoge la fruta por ti" aria-label="Jardinero"><i></i><span>Jardinero</span></button><button class="hb wkb" id="trashBtn" title="Barrendero: recoge la basura por ti" aria-label="Barrendero"><i></i><span>Barrendero</span></button><button class="hb" id="musBtn" aria-label="Música" title="Música" aria-expanded="false"></button><div class="volpop" id="volPop"><b>Música</b><input type="range" id="volR" min="0" max="100" step="1" aria-label="Volumen de la música"><span id="volT">35%</span></div></div>
   <div class="corner bl"><button class="sq lbl big" id="shopBtn" aria-label="Tienda"><span>Tienda</span></button><button class="sq lbl" id="giftBtn" aria-label="Regalos"><span>Regalos</span></button></div>
   <div class="corner br"><button class="sq lbl" id="helpBtn" title="Ayuda" aria-label="Ayuda"><span>Ayuda</span></button><button class="sq lbl big" id="friendsBtn"><span>Entrar</span></button></div>
   <div class="toasts" id="toasts"></div>
@@ -361,6 +361,13 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 #islNameT{max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pen{flex:none;width:24px;height:24px;border-radius:50%;background:#fff4dc url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 17.5V20h2.5L17 9.5 14.5 7z' fill='%23ffd23f' stroke='%233b200d' stroke-width='1.6' stroke-linejoin='round'/%3E%3Cpath d='M14.5 7 17 4.5 19.5 7 17 9.5z' fill='%23ff8a7a' stroke='%233b200d' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat;border:2px solid #3b200d;box-shadow:0 2px 0 rgba(0,0,0,.3)}
 @media(max-width:700px){#islNameT{max-width:140px}.pen{width:20px;height:20px;background-size:13px}}
+
+#gardBtn,#trashBtn{position:relative;width:58px;height:58px;border:3px solid #b5762f;border-radius:50%;padding:0;background:#fbeccb url(ui/gd_portrait.webp) center 18%/118% no-repeat;box-shadow:0 0 0 2px #3b200d,0 3px 0 rgba(0,0,0,.3);font-size:0;border-image:none}
+#gardBtn span,#trashBtn span{position:absolute;left:50%;bottom:-16px;transform:translateX(-50%);font:400 13px "Lilita One";color:#fff4dc;text-shadow:var(--txt-ol);white-space:nowrap}
+#gardBtn i,#trashBtn i{display:none;position:absolute;right:-12px;top:-10px;width:30px;height:33px;background:url(ui/gd_hour.webp) center/contain no-repeat}
+#gardBtn.on i,#trashBtn.on i{display:block}#gardBtn.on,#trashBtn.on{border-color:#5fae2e;box-shadow:0 0 0 2px #2c6410,0 0 10px #8ef27a}
+.mapbtns{gap:14px}
+#trashBtn{background-image:url(ui/bs_portrait.webp);background-position:center 20%}
 </style>
 <script>
 {
@@ -877,6 +884,7 @@ function update(dt){time+=dt;S.pt=(S.pt||0)+dt;const cap=capacity(),ap=appeal(),
   if(PERK.fire){fireT-=dt;if(fireT<=0){fireT=180;erupt=5;for(let k=0;k<5;k++)addShell();toast('¡El Volcán de Fuego ha entrado en erupción! Hay conchas nuevas en la playa')}}
   for(let i=0;i<G.length;i++)for(let j=i+1;j<G.length;j++){const a=G[i],b=G[j],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy);if(d<.5&&d>1e-4){const f=(.5-d)*dt*2.2,ux=dx/d,uy=dy/d,wa=a.w?.3:1,wb=b.w?.3:1;
     const mv=(o,sx,sy)=>{const nx=o.x+sx,ny=o.y+sy;if(walkT(Math.floor(nx),Math.floor(ny))||!walkT(Math.floor(o.x),Math.floor(o.y))){o.x=nx;o.y=ny}};mv(a,-ux*f*wa,-uy*f*wa);mv(b,ux*f*wb,uy*f*wb)}}
+  updW(dt);
   for(let i=G.length-1;i>=0;i--){const g=G[i];g.hp=Math.max(0,g.hp-dt*.9*(PERK.decay||1)*(1+S.trash.length*.15));for(const r of S.trash)if(Math.hypot(r.x+.5-g.x,r.y+.5-g.y)<1.4)g.hp=Math.max(0,g.hp-dt*2.5);const wp=g.path&&g.path.length?g.path[0]:{x:g.tx,y:g.ty},dx=wp.x-g.x,dy=wp.y-g.y,d=Math.hypot(dx,dy),fin=Math.hypot(g.tx-g.x,g.ty-g.y);
     if(g.path&&g.path.length&&d<.15){g.path.shift();continue}
     if(fin>.06){const s=Math.min(d,1.3/BS*dt*(g.spd||1));g.vx=dx/(d||1);g.vy=dy/(d||1);g.x+=g.vx*s;g.y+=g.vy*s;g.ph+=dt*9*(g.spd||1);continue}
@@ -906,7 +914,7 @@ function render(){const c=cx,nt=night();L=[];c.setTransform(dpr,0,0,dpr,0,0);c.c
   if(hover&&(tool==='sell'||(tool==='move'&&!moving))){const bb=OCC.get(hover.x+','+hover.y);if(bb){const z=IT[bb.id].sz;for(let i=0;i<z;i++)for(let j=0;j<z;j++){const p=iso(bb.x+i+.5,bb.y+j+.5);dia(c,p.x,p.y,TW/2,TH/2);c.fillStyle=tool==='sell'?'rgba(255,60,60,.45)':'rgba(255,220,80,.5)';c.fill()}}}
   const ob=[];
   for(const bb of S.b){if(bb===moving)continue;const z=IT[bb.id].sz;ob.push({d:bb.x+bb.y+z,f:()=>{const p=center(bb);drawB(c,bb,p,nt)}})}
-  for(const g of G)ob.push({d:g.x+g.y,f:()=>guest(c,g)});for(const r of S.trash)ob.push({d:r.x+r.y+1,f:()=>trashDraw(c,r)});
+  for(const g of G)ob.push({d:g.x+g.y,f:()=>guest(c,g)});for(const k in WK){const g=WK[k].g;if(g)ob.push({d:g.x+g.y,f:()=>drawW(c,k)})}for(const r of S.trash)ob.push({d:r.x+r.y+1,f:()=>trashDraw(c,r)});
   if(hover&&gid){const z=IT[gid].sz;ob.push({d:hover.x+hover.y+z,f:()=>{c.globalAlpha=.65;const p=iso(hover.x+z/2,hover.y+z/2);if(!drawSpr(c,gid,moving?bu(moving):0,p.x,p.y,moving&&moving.r)){c.save();c.translate(p.x,p.y);c.scale(PS,PS);D[gid](c,0,0,time,nt);c.restore()}c.globalAlpha=1}})}
   ob.sort((p,q)=>p.d-q.d).forEach(o=>o.f());
   for(const g of G){const gp=iso(g.x,g.y),gd=g.x+g.y;let hid=false;
@@ -989,7 +997,7 @@ function buildShop(){if(tab==='playa'&&!ISLAND.sandBuild)tab='edif';$('tabs').in
   row.querySelectorAll('.tool').forEach(el=>el.onclick=()=>{const t=el.dataset.t;if(t==='expand'){showExpand();return}if(t==='carve'){shopOpen(false);showCarve();return}tool=t==='none'?null:(tool===t?null:t);moving=null;buildShop();if(tool)shopOpen(false)})}
 function showAvatars(){modal(`<h2>Elige tu avatar</h2><div class="avg">${AVS.map(k=>`<button class="avc${(S.av||'tiki')===k?' cur':''}" data-av="${k}"><img src="ui/av_${k}.webp" alt=""><span>${AVN[k]}</span></button>`).join('')}</div>`);$('parch').style.width='min(720px,100%)';
   $('parch').querySelectorAll('[data-av]').forEach(b=>b.onclick=()=>{S.av=b.dataset.av;save();hud();closeM();toast('¡Avatar cambiado!')})}
-$('ava').onclick=showAvatars;
+$('ava').onclick=showAvatars;$('gardBtn').onclick=e=>{e.stopPropagation();showWork('gard')};$('trashBtn').onclick=e=>{e.stopPropagation();showWork('trash')};setInterval(workUI,15000);
 function showRename(){modal(`<h2>Nombre de tu isla</h2><form id="rnF" class="lform"><label>Ponle un nombre a ${esc(islNm())}<input id="rnI" maxlength="24" value="${esc(islNm())}" required></label><p class="lerr" id="rnE"></p><div class="btns"><button class="b3 g" type="submit">Guardar</button>${S.inames&&S.inames[S.isl]?'<button class="b3 r" type="button" id="rnR">Nombre original</button>':''}</div></form>`);
   const inp=$('rnI');inp.focus();inp.select();
   $('rnF').onsubmit=e=>{e.preventDefault();const v=inp.value.replace(/\s+/g,' ').trim();if(v.length<2){$('rnE').textContent='Escribe al menos 2 letras.';return}S.inames=S.inames||{};S.inames[S.isl]=v;save();hud();closeM();toast('¡Isla renombrada!')};
@@ -1073,13 +1081,57 @@ function showCarve(){
       modal(`<h2>${broke?'¡El tiki se ha roto!':pts>=14?'¡Obra maestra!':'¡Tiki terminado!'}</h2><img src="ui/${broke?'mg_broken':'mg_done'}.webp" alt="" style="height:150px">${broke?'':`<div style="display:flex;gap:6px;justify-content:center;align-items:flex-end;margin:4px 0">${stars}</div>`}<div class="ul" style="padding-right:18px;text-align:center"><p>Puntos de tallado: ${pts} de ${N*2}</p><p>${sh?`Ganas <b>${sh} ${sh>1?'conchas':'concha'}</b> y ${co} monedas`:`Ganas ${co} monedas por el esfuerzo`}</p></div><p style="font-weight:700">Podrás volver a tallar dentro de 10 minutos.</p><div class="btns"><button class="b3 g" id="cvOk">¡Genial!</button></div>`);$('cvOk').onclick=closeM},1100)}
   $('cvHit').onclick=strike;cv.onpointerdown=e=>{e.preventDefault();strike()};
   const kd=e=>{if($('cvc')!==cv){removeEventListener('keydown',kd);return}if(e.code==='Space'){e.preventDefault();strike()}};addEventListener('keydown',kd)}
+// ---------- Trabajadores de pago (jardinero y barrendero) ----------
+const WORK_H=3600e3,WORK_PAY=10;
+const WK={
+ gard:{name:'Jardinero',pre:'gd',H:{carry:56,pick:52,rest:52,walk:50},imgs:['front','back','left','right','pick','carry','sit'],rest:'sit',done:'El jardinero ha terminado su turno',
+  txt:'Contrata al jardinero y recogerá él solo la fruta de todos tus árboles mientras dure su turno.',stat:'Fruta recogida por él',
+  find(){return S.b.filter(b=>ripe(b)).map(b=>({ref:b,slots:wSlots(b.x,b.y,IT[b.id].sz),pos:center(b)}))},
+  alive(o){return S.b.includes(o)&&ripe(o)},act(o){harvest(o)}},
+ trash:{name:'Barrendero',pre:'bs',H:{carry:52,pick:42,rest:52,walk:50},imgs:['front','backl','backr','left','right','pick','carry','rest'],rest:'rest',done:'El barrendero ha terminado su turno',
+  txt:'Contrata al barrendero y recogerá él solo toda la basura de la isla mientras dure su turno.',stat:'Basura recogida por él',
+  find(){return S.trash.map(r=>({ref:r,slots:walkable(r.x,r.y)?[{x:r.x,y:r.y}]:wSlots(r.x,r.y,1),pos:iso(r.x+.5,r.y+.5)}))},
+  alive(o){return S.trash.includes(o)},act(o){const i=S.trash.indexOf(o);if(i>=0)cleanTrash(i)}}};
+for(const k in WK){const w=WK[k];w.im={};for(const n of w.imgs){const i=new Image();i.src=`ui/${w.pre}_${n}.webp`;w.im[n]=i}w.g=null}
+const BIN=(()=>{const i=new Image();i.src='ui/bs_bin.webp';return i})();
+const wKey=k=>k==='gard'?'gard':'bsT',wOn=k=>(S[wKey(k)]||0)>Date.now(),wLeft=k=>Math.max(0,(S[wKey(k)]||0)-Date.now());
+function wSlots(x0,y0,z){const r=[];for(let i=-1;i<=z;i++)for(let j=-1;j<=z;j++){if(i>=0&&i<z&&j>=0&&j<z)continue;if(walkable(x0+i,y0+j))r.push({x:x0+i,y:y0+j})}return r}
+function updW(dt){for(const k in WK)updOne(k,dt)}
+function updOne(k,dt){const w=WK[k];
+  if(!wOn(k)){if(w.g){w.g=null;toast(w.done);workUI()}return}
+  if(!w.g)w.g={x:SPAWN.x+.5,y:SPAWN.y+.5,tx:0,ty:0,path:[],st:'idle',t:0,ph:Math.random()*6,vx:0,vy:1,tb:null,face:1};
+  const g=w.g;
+  if(g.st==='pick'){g.t-=dt;if(g.t<=0){if(g.tb&&w.alive(g.tb)){w.act(g.tb);S[k+'N']=(S[k+'N']||0)+1}g.st='carry';g.t=1.2}return}
+  if(g.st==='carry'){g.t-=dt;if(g.t<=0)g.st='idle';return}
+  if(g.st==='rest'){g.t-=dt;if(g.t>0)return;g.st='idle'}
+  if(g.st==='idle'){let best=null;
+    for(const o of w.find()){for(const sl of o.slots.sort((a,b)=>Math.hypot(a.x+.5-g.x,a.y+.5-g.y)-Math.hypot(b.x+.5-g.x,b.y+.5-g.y)).slice(0,2)){const p=route({x:g.x,y:g.y,tx:sl.x+.5,ty:sl.y+.5});if(!p)continue;if(!best||p.length<best.p.length)best={o,sl,p};break}}
+    if(best){g.tb=best.o.ref;g.pos=best.o.pos;g.path=best.p;g.tx=best.sl.x+.5;g.ty=best.sl.y+.5;g.st='walk'}else{g.st='rest';g.t=5}return}
+  if(g.st==='walk'){if(!g.tb||!w.alive(g.tb)){g.st='idle';return}
+    const wp=g.path.length?g.path[0]:{x:g.tx,y:g.ty},dx=wp.x-g.x,dy=wp.y-g.y,d=Math.hypot(dx,dy);
+    if(d<.08){if(g.path.length){g.path.shift();return}const q=iso(g.x,g.y);g.face=g.pos.x>=q.x?1:-1;g.st='pick';g.t=1.4;return}
+    const st=Math.min(d,1.5*dt);g.vx=dx/d;g.vy=dy/d;g.x+=g.vx*st;g.y+=g.vy*st;g.ph+=dt*9}}
+function drawW(c,k){const w=WK[k],g=w.g,p=iso(g.x,g.y);let n,bob=0,flip=false;
+  if(g.st==='walk'){const sx=g.vx-g.vy,sy=(g.vx+g.vy)/2,side=Math.abs(sx)>Math.abs(sy)*1.1;
+    if(k==='gard')n=side?(sx>0?'right':'left'):(sy>0?'front':'back');else n=side?(sx>0?'right':'left'):(sy>0?'front':(sx<0?'backl':'backr'));bob=-Math.abs(Math.sin(g.ph))*2.5}
+  else{n=g.st==='pick'?'pick':g.st==='carry'?'carry':g.st==='rest'?w.rest:'front';flip=(g.st==='pick'||g.st==='carry')&&g.face<0}
+  const im=w.im[n];if(!im||!im.complete||!im.naturalWidth)return;const H=w.H[g.st==='walk'||g.st==='idle'?'walk':g.st]||50,wd=H*im.width/im.height;
+  if(k==='trash'&&g.st==='rest'&&BIN.complete&&BIN.naturalWidth){shadow(c,p.x+20,p.y+3,10);c.drawImage(BIN,p.x+8,p.y-30,26,32)}
+  shadow(c,p.x,p.y-1,11);c.save();c.translate(p.x,p.y+bob);if(g.st==='walk')c.rotate(Math.sin(g.ph)*.05);if(flip)c.scale(-1,1);c.drawImage(im,-wd/2,-H+2,wd,H);c.restore();
+  if(g.st==='pick'){const t=performance.now()/180;for(let i=0;i<3;i++){const a=t+i*2.1;c.fillStyle=k==='gard'?'rgba(255,210,80,.9)':'rgba(140,255,140,.9)';c.beginPath();c.arc(p.x+g.face*14+Math.cos(a)*6,p.y-(k==='gard'?50:20)+Math.sin(a)*4,1.8,0,7);c.fill()}}}
+function workUI(){for(const k in WK){const b=$(k+'Btn');if(!b)continue;const on=wOn(k);b.classList.toggle('on',on);b.querySelector('span').textContent=on?fmtT(wLeft(k)):WK[k].name}}
+function showWork(k){const w=WK[k],on=wOn(k),port=`ui/${w.pre}_portrait.webp`;
+  modal(`<h2>${w.name}</h2><div class="exgrid"><img src="${port}" alt="" style="width:100%;max-width:220px;margin:auto"><div><p style="font-weight:800;margin-top:0">${on?`Está trabajando en tu isla. Le queda <b>${fmtT(wLeft(k))}</b> de turno.`:w.txt}</p><div class="ul" style="padding-right:18px;margin:8px 0"><p>Turno de 1 hora · <b>${WORK_PAY} conchas</b></p><p style="font-size:14px">${w.stat}: ${S[k+'N']||0} veces</p></div><p style="font-size:13px;font-weight:700;color:#8a5a2b">Solo trabaja mientras el juego está abierto.</p></div></div><div class="btns"><button class="b3 g" id="wkHire"${S.shells<WORK_PAY?' disabled':''}>${on?'Ampliar 1 hora':'Contratar'} · ${WORK_PAY} conchas</button><button class="b3 r" id="wkNo">Cerrar</button></div>${S.shells<WORK_PAY?'<p style="font-weight:700;color:#b8352b">No tienes conchas suficientes.</p>':''}`);
+  $('parch').style.width='min(620px,100%)';$('wkNo').onclick=closeM;
+  $('wkHire').onclick=()=>{if(S.shells<WORK_PAY){toast('No tienes conchas suficientes');return}S.shells-=WORK_PAY;S[wKey(k)]=Math.max(Date.now(),S[wKey(k)]||0)+WORK_H;save();hud();workUI();closeM();toast(on?'¡Turno ampliado una hora!':`¡El ${w.name.toLowerCase()} ya está en camino!`)}}
+
 function shopOpen(o){$('shopP').classList.toggle('open',o);$('shopBg').classList.toggle('on',o);$('shopBtn').classList.toggle('on',o)}
 $('shopBtn').onclick=()=>shopOpen(!$('shopP').classList.contains('open'));$('shopX').onclick=()=>shopOpen(false);$('shopBg').onclick=()=>shopOpen(false);
 let misSeen=-1;$('misBtn').onclick=()=>{const on=!$('mis').classList.contains('on');$('mis').classList.toggle('on',on);if(on){misSeen=S.mi;$('misDot').hidden=true;$('misBtn').classList.remove('new')}};
 $('helpBtn').onclick=()=>modal(`<h2>Cómo se juega</h2><div style="text-align:left;font-weight:700;line-height:1.5"><p>🛖 Abre la <b>Tienda</b> (abajo a la izquierda), elige un edificio y tócalo en la isla para colocarlo.</p><p>🪙 Toca las monedas que salen de tus atracciones para recogerlas.</p><p>🙂 Toca a un turista triste para darle un raspado (10 monedas).</p><p>🗑️ Recoge la basura tocándola: si hay mucha, los turistas se enfadan.</p><p>🏗️ Toca cualquier edificio para mejorarlo, moverlo, rotarlo o venderlo.</p><p>⛵ Pulsa el barco <b>VIAJAR</b> para ir a tus otras islas.</p><p>🏆 En <b>Amigos</b> puedes visitar las islas de tus amigos, recoger su basura y enviarles regalos.</p><p>🔍 Arrastra para moverte por la isla y usa la rueda o los botones + y − para el zoom.</p></div><div class="btns"><button class="b3 g" onclick="document.getElementById('modal').classList.remove('on')">¡Entendido!</button></div>`);
 
 for(const b of S.b)if((b.u||0)>=maxU(b)){b.u=maxU(b)-1;delete b.ut;delete b.nu}
-buildShop();showMis();hud();carveUI();
+buildShop();showMis();hud();carveUI();workUI();
 if(S.welcome){delete S.welcome;save();setTimeout(showWelcome,500)}
 setInterval(save,5000);addEventListener('pagehide',save);
 toast('¡Bienvenido a tu isla! Construye y recoge monedas');
