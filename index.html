@@ -404,6 +404,19 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .vtab{border:2px solid #b5762f;background:#fff6dc;color:#7a3b1c;border-radius:10px;padding:4px 10px;font:400 14px "Lilita One";box-shadow:0 2px 0 #8a5a2b;cursor:pointer}
 .vtab.on{background:linear-gradient(#9bd85a,#5fae2e);color:#fff;border-color:#2c6410;box-shadow:0 2px 0 #2c6410;text-shadow:0 1px 0 #2c6410}
 .vtab i{font-style:normal;font-size:12px}
+
+.mhead{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;margin:0 0 8px;font:400 16px "Lilita One";color:#7a3b1c}
+.mbar{height:14px;border-radius:8px;background:#4a2a12;border:2px solid #f3d9a6;overflow:hidden}.mbar i{display:block;height:100%;background:linear-gradient(#a6ec6a,#4caf2a)}
+.mdone{background:#fff1c4;border:2px solid #e2b64e;border-radius:12px;padding:8px;font-weight:800;color:#7a3b1c;margin-bottom:8px}
+.mlist{max-height:56vh;overflow:auto;text-align:left;padding:2px}
+.msec{margin:10px 2px 6px;font:400 15px "Lilita One";color:#8a5a2b;text-transform:uppercase;letter-spacing:.5px}
+.mrow{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 10px;margin-bottom:6px;border-radius:12px;background:linear-gradient(#fffaf0,#fbecc8);border:3px solid #d9a24a;box-shadow:0 2px 0 #b07c2e}
+.mrow.now{border-color:#5fae2e;box-shadow:0 0 0 3px rgba(95,174,46,.35),0 2px 0 #2c6410;background:linear-gradient(#fbffe9,#eaf7c8)}
+.mrow.done{opacity:.8}.mrow.todo{background:#efe2c2;border-color:#c9ad78;box-shadow:none;color:#7a5a32}
+.mrow .mgo{grid-column:1/-1;justify-self:end;font-size:14px}
+.mst{display:grid;place-items:center;font-size:20px}.mst img{width:32px;height:32px}.mst b{width:28px;height:28px;border-radius:50%;background:#ffd23f;border:2px solid #3b200d;display:grid;place-items:center;font:400 18px "Lilita One";color:#7a3b1c}
+.mtx b{display:block;font-weight:800;color:#5a3a1a;font-size:14.5px;line-height:1.25}.mtx small{font-weight:700;color:#3f9a1c;font-size:12px}.mrow.done .mtx small{color:#8a5a2b}
+.mrw{display:flex;align-items:center;gap:3px;font:400 14px "Lilita One";color:#7a3b1c;white-space:nowrap}.mrw .coin,.mrw .shell{width:18px;height:18px;margin-left:4px}
 </style>
 <script>
 {
@@ -1235,7 +1248,21 @@ function showJuice(){jzTick();const z=jzS(),lv=jzMax();
 
 function shopOpen(o){$('shopP').classList.toggle('open',o);$('shopBg').classList.toggle('on',o);$('shopBtn').classList.toggle('on',o)}
 $('shopBtn').onclick=()=>shopOpen(!$('shopP').classList.contains('open'));$('shopX').onclick=()=>shopOpen(false);$('shopBg').onclick=()=>shopOpen(false);
-let misSeen=-1;$('misBtn').onclick=()=>{const on=!$('mis').classList.contains('on');$('mis').classList.toggle('on',on);if(on){misSeen=S.isl+':'+miGet();$('misDot').hidden=true;$('misBtn').classList.remove('new')}};
+let misSeen=-1;$('misBtn').onclick=()=>{misSeen=S.isl+':'+miGet();$('misDot').hidden=true;$('misBtn').classList.remove('new');showMisMenu(S.isl)};
+function showMisMenu(isl){const L=MISL[isl]||MIS,pr=Math.min(L.length,(S.mis||{})[isl]||0),here=isl===S.isl,pct=Math.round(pr/L.length*100);
+  const own=[...S.owned].sort((a,b)=>(ISLANDS[a].tier||1)-(ISLANDS[b].tier||1)||a-b);
+  const rw=m=>`<span class="mrw"><span class="coin"></span>${m.r.toLocaleString('es-ES')}${m.sh?`<span class="shell"></span>${m.sh}`:''}</span>`;
+  const row=(m,i)=>{const st=i<pr?'done':i===pr?'now':'todo';
+    return `<div class="mrow ${st}"><span class="mst">${st==='done'?'<img src="ui/jz_ok.webp" alt="Hecha">':st==='now'?'<b>!</b>':'🔒'}</span><div class="mtx"><b>${i+1}. ${m.t}</b>${st==='now'?`<small>${here?'Tu misión actual':'Misión actual de esta isla'}</small>`:st==='done'?'<small>Completada</small>':''}</div>${rw(m)}${st==='now'&&here&&m.ids?`<button class="b3 g mgo" data-go="1">Ir a la tienda</button>`:''}</div>`};
+  const sec=(t,arr)=>arr.length?`<h4 class="msec">${t}</h4>${arr.join('')}`:'';
+  const rows=L.map(row),now=rows.slice(pr,pr+1),done=rows.slice(0,pr).reverse(),todo=rows.slice(pr+1);
+  modal(`<h2>Misiones</h2>${own.length>1?`<div class="vtabs">${own.map(i=>`<button class="vtab${i===isl?' on':''}" data-mi="${i}">${esc(islNm(i))}${i===S.isl?' <i>📍</i>':''}</button>`).join('')}</div>`:''}
+   <div class="mhead"><span>${esc(islNm(isl))}</span><div class="mbar"><i style="width:${pct}%"></i></div><b>${pr} / ${L.length}</b></div>
+   ${pr>=L.length?'<div class="mdone">🏅 ¡Has completado todas las misiones de esta isla!</div>':''}
+   <div class="mlist">${sec('Ahora',now)}${sec('Pendientes',todo)}${sec('Hechas',done)}</div>`);
+  $('parch').style.width='min(640px,100%)';
+  $('parch').querySelectorAll('[data-mi]').forEach(b=>b.onclick=()=>showMisMenu(+b.dataset.mi));
+  const g=$('parch').querySelector('[data-go]');if(g)g.onclick=()=>{closeM();const id=misIds()[0];if(id){const it=IT[id];tab=it.zone?'playa':it.c==='aloj'?'aloj':it.c==='deco'?'deco':'edif'}buildShop();shopOpen(true)}}
 $('helpBtn').onclick=()=>modal(`<h2>Cómo se juega</h2><div style="text-align:left;font-weight:700;line-height:1.5"><p>🛖 Abre la <b>Tienda</b> (abajo a la izquierda), elige un edificio y tócalo en la isla para colocarlo.</p><p>🪙 Toca las monedas que salen de tus atracciones para recogerlas.</p><p>🙂 Toca a un turista triste para darle un raspado (10 monedas).</p><p>🗑️ Recoge la basura tocándola: si hay mucha, los turistas se enfadan.</p><p>🏗️ Toca cualquier edificio para mejorarlo, moverlo, rotarlo o venderlo.</p><p>⛵ Pulsa el barco <b>VIAJAR</b> para ir a tus otras islas.</p><p>🏆 En <b>Amigos</b> puedes visitar las islas de tus amigos, recoger su basura y enviarles regalos.</p><p>🔍 Arrastra para moverte por la isla y usa la rueda o los botones + y − para el zoom.</p></div><div class="btns"><button class="b3 g" onclick="document.getElementById('modal').classList.remove('on')">¡Entendido!</button></div>`);
 
 for(const b of S.b)if((b.u||0)>=maxU(b)){b.u=maxU(b)-1;delete b.ut;delete b.nu}
