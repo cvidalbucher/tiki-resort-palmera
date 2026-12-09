@@ -1171,9 +1171,10 @@ function showWork(k){const w=WK[k],on=wOn(k),port=`ui/${w.pre}_portrait.webp`;
 
 // ---------- Puesto de zumos: investigación de recetas ----------
 const jzMax=()=>S.b.filter(b=>b.id==='juice').reduce((m,b)=>Math.max(m,bu(b)+1),0);
-function jzTick(){const z=jzS();if(z.r&&z.r.end<=Date.now()){const j=JZ.find(x=>x.id===z.r.id);z.r=null;if(j&&!z.k.includes(j.id)){z.k.push(j.id);S.jzN=(S.jzN||0)+1;toast(`¡Nueva receta: ${j.n}! Tus puestos de zumos ganan más`);save();if($('jzList'))showJuice()}}}
+function jzTick(){const z=jzS();if(z.r&&z.r.end<=Date.now()){const j=JZ.find(x=>x.id===z.r.id);z.r=null;if(j&&!z.k.includes(j.id)){z.k.push(j.id);S.jzN=(S.jzN||0)+1;toast(`¡Nueva receta: ${j.n}! Tus puestos de zumos ganan más`);save();if(jzOpen())showJuice()}}}
 setInterval(jzTick,2000);
 function jzIcon(j,lock){return `<img class="jzim" src="ui/${lock?'jz_lock':'jz_'+j.id}.webp" alt="">`}
+const jzOpen=()=>!!$('jzList')&&$('modal').classList.contains('on');
 function showJuice(){jzTick();const z=jzS(),lv=jzMax();
   const row=j=>{const known=z.k.includes(j.id),res=z.r&&z.r.id===j.id,lock=lv<j.need,c=j.cost;
     let act;if(known)act=`<span class="jzok"><img src="ui/jz_ok.webp" alt="">En la carta</span>`;
@@ -1185,7 +1186,7 @@ function showJuice(){jzTick();const z=jzS(),lv=jzMax();
   $('parch').style.width='min(640px,100%)';
   $('parch').querySelectorAll('[data-res]').forEach(b=>b.onclick=()=>{const j=JZ.find(x=>x.id===b.dataset.res),c=j.cost;if(z.r||S.fruit<(c.f||0)||S.coins<(c.c||0)||S.shells<(c.sh||0)){toast('No tienes lo necesario');return}S.fruit-=c.f||0;S.coins-=c.c||0;S.shells-=c.sh||0;z.r={id:j.id,end:Date.now()+j.t*1e3};save();hud();toast(`Investigando: ${j.n}`);showJuice()});
   $('parch').querySelectorAll('[data-fast]').forEach(b=>b.onclick=()=>{const n=+b.dataset.fast;if(S.shells<n){toast('No tienes conchas suficientes');return}S.shells-=n;z.r.end=Date.now();save();hud();jzTick()});
-  clearTimeout(showJuice.t);showJuice.t=setTimeout(()=>{if($('jzList')&&z.r)showJuice()},5000)}
+  clearTimeout(showJuice.t);showJuice.t=setTimeout(()=>{if(jzOpen()&&z.r)showJuice()},5000)}
 
 function shopOpen(o){$('shopP').classList.toggle('open',o);$('shopBg').classList.toggle('on',o);$('shopBtn').classList.toggle('on',o)}
 $('shopBtn').onclick=()=>shopOpen(!$('shopP').classList.contains('open'));$('shopX').onclick=()=>shopOpen(false);$('shopBg').onclick=()=>shopOpen(false);
