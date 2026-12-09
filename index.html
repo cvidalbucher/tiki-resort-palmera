@@ -78,7 +78,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
   <canvas id="cv"></canvas>
   <div class="mis" id="mis"></div>
   <div class="wants" id="wants"></div>
-  <div class="mapbtns"><button class="hb" id="zin" aria-label="Acercar" title="Acercar">+</button><button class="hb" id="zout" aria-label="Alejar" title="Alejar">−</button><button class="hb" id="musBtn" aria-label="Música" title="Música"></button></div>
+  <div class="mapbtns"><button class="hb" id="zin" aria-label="Acercar" title="Acercar">+</button><button class="hb" id="zout" aria-label="Alejar" title="Alejar">−</button><button class="hb" id="musBtn" aria-label="Música" title="Música" aria-expanded="false"></button><div class="volpop" id="volPop"><b>Música</b><input type="range" id="volR" min="0" max="100" step="1" aria-label="Volumen de la música"><span id="volT">35%</span></div></div>
   <div class="corner bl"><button class="sq lbl big" id="shopBtn" aria-label="Tienda"><span>Tienda</span></button><button class="sq lbl" id="giftBtn" aria-label="Regalos"><span>Regalos</span></button></div>
   <div class="corner br"><button class="sq lbl" id="helpBtn" title="Ayuda" aria-label="Ayuda"><span>Ayuda</span></button><button class="sq lbl big" id="friendsBtn"><span>Entrar</span></button></div>
   <div class="toasts" id="toasts"></div>
@@ -323,6 +323,13 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 
 #musBtn{width:52px;height:48px;border:0;border-radius:0;box-shadow:none;padding:0;background:url(ui/n_music.webp) center/contain no-repeat;font-size:0;color:transparent;text-shadow:none}
 #musBtn.off{background-image:url(ui/n_music_off.webp)}
+
+.mapbtns{position:absolute}
+.volpop{position:absolute;left:60px;bottom:0;display:none;align-items:center;gap:10px;background:linear-gradient(#fffaf0,#f8e6b8);border:4px solid #b5762f;border-radius:14px;box-shadow:inset 0 0 0 2px #f2c98a,0 0 0 2px #3b200d,0 5px 0 rgba(0,0,0,.25);padding:8px 14px;white-space:nowrap}
+.volpop.on{display:flex}
+.volpop b{font:400 16px "Lilita One";color:#7a3b1c}
+.volpop span{font:800 14px Nunito;color:#7a3b1c;min-width:38px;text-align:right}
+.volpop input{width:150px;accent-color:#5fae2e;height:22px}
 </style>
 <script>
 {
@@ -908,11 +915,16 @@ function buildShop(){$('tabs').innerHTML=TABS.map(([k,n])=>`<button class="tab${
 function showAvatars(){modal(`<h2>Elige tu avatar</h2><div class="avg">${AVS.map(k=>`<button class="avc${(S.av||'tiki')===k?' cur':''}" data-av="${k}"><img src="ui/av_${k}.webp" alt=""><span>${AVN[k]}</span></button>`).join('')}</div>`);$('parch').style.width='min(720px,100%)';
   $('parch').querySelectorAll('[data-av]').forEach(b=>b.onclick=()=>{S.av=b.dataset.av;save();hud();closeM();toast('¡Avatar cambiado!')})}
 $('ava').onclick=showAvatars;
-const MUS=new Audio('audio/musica.mp3');MUS.loop=true;MUS.volume=.35;MUS.preload='none';
+const MUS=new Audio('audio/musica.mp3');MUS.loop=true;MUS.preload='none';
+let musVol=(()=>{try{const v=+localStorage.getItem('pr-vol');return localStorage.getItem('pr-vol')!=null&&v>=0&&v<=100?v:35}catch(e){return 35}})();MUS.volume=musVol/100;
 let musOn=(()=>{try{return localStorage.getItem('pr-music')!=='off'}catch(e){return true}})();
-function musUI(){$('musBtn').classList.toggle('off',!musOn);$('musBtn').title=musOn?'Quitar la música':'Poner la música'}
+function musUI(){$('musBtn').classList.toggle('off',!musOn);$('musBtn').title='Volumen de la música'}
 function musPlay(){if(musOn)MUS.play().catch(()=>{});else MUS.pause()}
-$('musBtn').onclick=e=>{e.stopPropagation();musOn=!musOn;try{localStorage.setItem('pr-music',musOn?'on':'off')}catch(x){}musUI();musPlay()};
+$('musBtn').onclick=e=>{e.stopPropagation();const o=!$('volPop').classList.contains('on');$('volPop').classList.toggle('on',o);$('musBtn').setAttribute('aria-expanded',o)};
+$('volPop').addEventListener('pointerdown',e=>e.stopPropagation());
+addEventListener('pointerdown',e=>{if(!e.target.closest('#volPop,#musBtn'))$('volPop').classList.remove('on')});
+$('volR').value=musOn?musVol:0;$('volT').textContent=(musOn?musVol:0)+'%';
+$('volR').oninput=()=>{const v=+$('volR').value;$('volT').textContent=v+'%';if(v>0){musVol=v;MUS.volume=v/100}musOn=v>0;try{localStorage.setItem('pr-music',musOn?'on':'off');if(v>0)localStorage.setItem('pr-vol',v)}catch(x){}musUI();musPlay()};
 const musStart=()=>{musPlay();removeEventListener('pointerdown',musStart);removeEventListener('keydown',musStart)};
 addEventListener('pointerdown',musStart);addEventListener('keydown',musStart);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)MUS.pause();else if(musOn&&MUS.currentTime>0)MUS.play().catch(()=>{})});
