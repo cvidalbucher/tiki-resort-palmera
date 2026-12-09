@@ -562,6 +562,7 @@ function showB(bb){const it=IT[bb.id],u=bu(bb);
   const go=inst=>{S.coins-=cost;if(inst){S.shells-=sh;bb.u=u+1;toast(`¡${bname(bb)}!`);gain(20)}else{bb.nu=u+1;bb.uT=secs*1000;bb.ut=Date.now()+secs*1000}closeM();save();hud()};
   $('mUp').onclick=()=>go(0);$('mIn').onclick=()=>go(1)}
 const UNL=[{lvl:8,c:5000,sh:50},{lvl:12,c:12000,sh:100},{lvl:16,c:25000,sh:180}];
+const tierOwned=()=>S.owned.filter(i=>ISLANDS[i]&&ISLANDS[i].tier).length,islTotal=()=>S.owned.filter(i=>ISLANDS[i]&&!ISLANDS[i].tier).length+UNL.length;
 const THUMB=ISLANDS.map(d=>{const i=new Image();i.src=d.src;return i});
 function islandIncome(st,el){for(const b of st.b){const it=IT[b.id];if(it.inc){const inc=it.inc*MUL[b.u||0]*(ISLANDS[st.i]?.p?.inc||1);b.s=Math.min(inc*8,(b.s||0)+inc*el/25)}if(TREES[b.id])b.gr=Math.min(TREES[b.id].t,(b.gr||0)+el)}}
 function goIsland(i,fresh){if(i===S.isl)return;S.other[S.isl]={b:S.b,trash:S.trash,ts:Date.now()};
@@ -569,10 +570,10 @@ function goIsland(i,fresh){if(i===S.isl)return;S.other[S.isl]={b:S.b,trash:S.tra
   S.b=st.b;S.trash=st.trash||[];S.isl=i;applyIsland(i);if(typeof fitCam==='function')fitCam();reocc();fixLayout();G=[];SH=[];FX=[];HELI=null;moving=null;tool=null;closeCtx&&closeCtx();
   const go=()=>{if(!ISIMG){setTimeout(go,100);return}const k=ISLAND.k;cam.x=0;cam.y=30*cam.z};go();
   save();showMis();buildShop();hud();closeM();if(fresh)setTimeout(showWelcome,300);else toast(`Has viajado a ${islNm()}`)}
-function unlockIsland(pay){const n=S.owned.length-1,u=UNL[n];if(!u)return;if(S.lvl<u.lvl){toast(`Necesitas nivel ${u.lvl}`);return}
+function unlockIsland(pay){const n=tierOwned(),u=UNL[n];if(!u)return;if(S.lvl<u.lvl){toast(`Necesitas nivel ${u.lvl}`);return}
   if(pay==='c'){if(S.coins<u.c){toast('No tienes monedas suficientes');return}S.coins-=u.c}else{if(S.shells<u.sh){toast('No tienes conchas suficientes');return}S.shells-=u.sh}
   const tierNext=ISLANDS.map((d,i)=>i).filter(i=>ISLANDS[i].tier&&!S.owned.includes(i)).sort((a,b)=>ISLANDS[a].tier-ISLANDS[b].tier)[0],free=ISLANDS.map((d,i)=>i).filter(i=>!S.owned.includes(i)),ni=tierNext!==undefined?tierNext:pick(free);S.owned.push(ni);gain(100);goIsland(ni,true)}
-function showExpand(){const n=S.owned.length-1,u=UNL[n];
+function showExpand(){const n=tierOwned(),u=UNL[n];
   const cards=ISLANDS.map((d,i)=>{const own=S.owned.includes(i);if(!own)return'';return `<div class="isc${i===S.isl?' cur':''}"><canvas data-th="${i}" width="240" height="150"></canvas><b>${esc(islNm(i))}</b><small>${d.vol}</small>${i===S.isl?'<span class="here">Estás aquí</span>':`<button class="b3 g" data-go="${i}" style="font-size:14px;padding:4px 14px;min-height:34px">Viajar</button>`}</div>`}).join('');
   const lock=u?`<div class="isc lockc"><div class="q">?</div><b>¡Desbloquea una nueva isla!</b><div class="req" style="margin:6px 0;font-size:13px">Requisitos:<br><span style="color:${S.lvl>=u.lvl?'#3f9a1c':'#b8352b'}">Nivel ${u.lvl}</span> · y pagar ${u.c.toLocaleString('es-ES')} monedas o ${u.sh} conchas</div><div class="btns" style="gap:8px"><button class="b3 g" id="uC" style="font-size:13px;padding:4px 10px;min-height:34px" ${S.lvl>=u.lvl&&S.coins>=u.c?'':'disabled'}>${u.c.toLocaleString('es-ES')} monedas</button><button class="b3 r" id="uS" style="font-size:13px;padding:4px 10px;min-height:34px" ${S.lvl>=u.lvl&&S.shells>=u.sh?'':'disabled'}>${u.sh} conchas</button></div></div>`:'<div class="isc lockc"><b>¡Tienes todas las islas!</b></div>';
   modal(`<h2>Mis islas</h2><p style="margin:0 0 10px;font-weight:700">${ISLAND.vol}: ${ISLAND.perk}</p><div class="isg">${cards}${lock}</div>`);
@@ -956,7 +957,7 @@ const TABS=[['edif','Atracciones'],['aloj','Alojamiento'],['deco','Decoración']
 function buildShop(){$('tabs').innerHTML=TABS.map(([k,n])=>`<button class="tab${tab===k?' sel':''}" data-k="${k}">${n}</button>`).join('');
   $('tabs').querySelectorAll('.tab').forEach(el=>el.onclick=()=>{tab=el.dataset.k;buildShop()});
   const e=EXP[S.ring];
-  let h=`<button class="tool${tool==='expand'?' sel':''}" data-t="expand"><svg viewBox="0 0 34 34"><path d="M5 22l12-12 12 12-12 7z" fill="#7ccf5a" stroke="#2b1a0e" stroke-width="2"/><path d="M17 4v10M12 9h10" stroke="#ff5a5f" stroke-width="3"/></svg>Mis islas<small>${S.owned.length} de ${ISLANDS.length}</small></button>`;
+  let h=`<button class="tool${tool==='expand'?' sel':''}" data-t="expand"><svg viewBox="0 0 34 34"><path d="M5 22l12-12 12 12-12 7z" fill="#7ccf5a" stroke="#2b1a0e" stroke-width="2"/><path d="M17 4v10M12 9h10" stroke="#ff5a5f" stroke-width="3"/></svg>Mis islas<small>${S.owned.length} de ${islTotal()}</small></button>`;
   if(tab==='amul')h+=CHARMS.map(ch=>`<button class="card" data-ch="${ch.id}"><div class="n">${ch.n}</div><canvas width="152" height="128"></canvas><div><div class="p"><span class="shell"></span>${costOf(ch)}</div><div class="d">${ch.txt}. Échalo al volcán.</div></div><span class="buy use">Usar</span></button>`).join('');
   else h+=Object.keys(IT).filter(id=>{const c=IT[id].c;return tab==='aloj'?c==='aloj':tab==='deco'?c==='deco':c!=='aloj'&&c!=='deco'}).map(id=>{const it=IT[id];return `<button class="card${tool===id?' sel':''}${S.coins<it.cost?' off':''}" data-id="${id}"><div class="n">${it.n}</div><canvas width="152" height="128"></canvas>${(n=>`<span class="own${n?'':' zero'}" title="Los que tienes en esta isla">Tienes ${n}</span>`)(count(id))}<span class="chip" style="background:${CAT[it.c][1]}">${CAT[it.c][0]}</span><div><div class="p"><span class="coin"></span>${it.cost}</div><div class="d">${DESC[id]}</div></div><span class="buy">${tool===id?'Elegido':'Comprar'}</span>${S.lvl<it.lvl?`<div class="lock">Nivel ${it.lvl}</div>`:''}</button>`}).join('');
   const row=$('shop');row.innerHTML=h;
