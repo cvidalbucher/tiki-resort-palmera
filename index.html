@@ -468,9 +468,32 @@ const MIS=[
  {t:'Construye un helipuerto',ok:()=>count('heli')>=1,r:300},
  {t:'Ten 15 huéspedes a la vez',ok:()=>G.length>=15,r:400},
  {t:'Levanta el templo tiki',ok:()=>count('temple')>=1,r:600},
- {t:'Llega al nivel 7',ok:()=>S.lvl>=7,r:1000}
+ {t:'Llega al nivel 7',ok:()=>S.lvl>=7,r:1000},
+ {t:'Recoge fruta de los árboles 10 veces',ok:()=>(S.harv||0)>=10,r:300},
+ {t:'Limpia 15 basuras de la isla',ok:()=>(S.cleaned||0)>=15,r:300},
+ {t:'Talla tu primer tiki en el Taller',ok:()=>(S.carved||0)>=1,r:200,sh:2},
+ {t:'Abre una heladería',ok:()=>count('ice')>=1,r:350},
+ {t:'Coloca 3 tótems tiki',ok:()=>count('totem')+count('totem2')+count('totem3')>=3,r:400},
+ {t:'Lanza un amuleto al volcán',ok:()=>(S.charms||0)>=1,r:300},
+ {t:'Monta 2 barbacoas',ok:()=>count('food')>=2,r:400},
+ {t:'Construye una piscina',ok:()=>count('pool')>=1,r:600},
+ {t:'Recoge 2.000 monedas de tus atracciones',ok:()=>S.col>=2000,r:500},
+ {t:'Mejora el chiringuito hasta el Bar tiki',ok:()=>S.b.some(b=>b.id==='bar'&&(b.u||0)>=1),r:500},
+ {t:'Recoge 30 conchas en la playa',ok:()=>(S.shc||0)>=30,r:600,sh:5},
+ {t:'Llega al nivel 8',ok:()=>S.lvl>=8,r:1500},
+ {t:'Desbloquea una isla nueva',ok:()=>S.owned.length>=2,r:2000,sh:5},
+ {t:'Ten 25 huéspedes a la vez',ok:()=>G.length>=25,r:700},
+ {t:'Monta el escenario luau',ok:()=>count('stage')>=1,r:800},
+ {t:'Talla 5 tikis en el Taller',ok:()=>(S.carved||0)>=5,r:600,sh:3},
+ {t:'Mejora un bungalow dos veces',ok:()=>S.b.some(b=>b.id==='bunga'&&(b.u||0)>=2),r:1200},
+ {t:'Ten 10 árboles frutales en la isla',ok:()=>count('ftree')+count('banana')+count('mango')>=10,r:1000},
+ {t:'Ten 20 huéspedes con felicidad media del 85 %',ok:()=>G.length>=20&&happyAvg()>=85,r:1500},
+ {t:'Llega al nivel 12',ok:()=>S.lvl>=12,r:3000},
+ {t:'Consigue 3 islas',ok:()=>S.owned.length>=3,r:4000,sh:10},
+ {t:'Ten 50 edificios en una isla',ok:()=>S.b.length>=50,r:3000},
+ {t:'Llega al nivel 15',ok:()=>S.lvl>=15,r:5000,sh:10}
 ];
-const showMis=()=>{const m=MIS[S.mi];if(typeof misSeen!=='undefined'&&misSeen!==S.mi&&$('misBtn'))$('misBtn').classList.toggle('new',!$('mis').classList.contains('on'));$('mis').innerHTML=m?`<b>Misión ${S.mi+1} de ${MIS.length}</b><span></span><em>Recompensa: ${m.r} monedas</em>`:`<b>¡Resort completo!</b><span>Has superado todas las misiones.</span>`;if(m)$('mis').querySelector('span').textContent=m.t};
+const showMis=()=>{const m=MIS[S.mi];if(typeof misSeen!=='undefined'&&misSeen!==S.mi&&$('misBtn'))$('misBtn').classList.toggle('new',!$('mis').classList.contains('on'));$('mis').innerHTML=m?`<b>Misión ${S.mi+1} de ${MIS.length}</b><span></span><em>Recompensa: ${m.r} monedas${m.sh?` y ${m.sh} conchas`:''}</em>`:`<b>¡Resort completo!</b><span>Has superado todas las misiones.</span>`;if(m)$('mis').querySelector('span').textContent=m.t};
 function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;$('toasts').appendChild(d);while($('toasts').children.length>3)$('toasts').firstChild.remove();setTimeout(()=>d.remove(),2800)}
 function gain(x){S.xp+=Math.round(x*(PERK.sacred?1.25:1));let up=false;while(S.xp>=need(S.lvl)){S.xp-=need(S.lvl);S.lvl++;const bonus=50*S.lvl;S.coins+=bonus;S.shells++;up=true}if(up){buildShop();showLevel(S.lvl)}}
 
@@ -815,7 +838,7 @@ function fruitIcon(c,x,y,k){c.lineCap='round';{const im=FRIMG[k];if(im&&im.compl
   else{ball(c,x,y,7,'#8a5a2b','#4a2c14');circ(c,x-2,y-2,1.2,'#2a1608');circ(c,x+2,y-2,1.2,'#2a1608')}}
 let noFruitT=0;
 function fruitOk(b){if(b.id!=='fruit')return 1;if(S.fruit>0){S.fruit--;return 1}if(time>noFruitT){noFruitT=time+20;toast('¡Tu puesto de frutas se ha quedado sin fruta! Recógela de los árboles')}return 0}
-function harvest(b){const tr=TREES[b.id];b.gr=0;S.fruit+=tr.y;gain(2);const p=center(b);FX.push({x:p.x,y:p.y-hgt(b)-10,t:0,txt:`+${tr.y} ${tr.n}`,col:'#ffd166'});save();hud()}
+function harvest(b){const tr=TREES[b.id];b.gr=0;S.fruit+=tr.y;S.harv=(S.harv||0)+1;gain(2);const p=center(b);FX.push({x:p.x,y:p.y-hgt(b)-10,t:0,txt:`+${tr.y} ${tr.n}`,col:'#ffd166'});save();hud()}
 function addShell(){if(SH.length>=10)return;const free=ISLAND.sand.map((p,i)=>i).filter(i=>!SH.some(s=>s.i===i));if(!free.length)return;SH.push({i:pick(free),t:(rnd()*5)|0,c:pick(['#ffd6e0','#fff0c9','#d6f0ff'])})}
 const SHIMG=[0,1,2,3,4].map(k=>{const i=new Image();i.src=`sprites/shell_${k}.webp`;return i});
 function update(dt){time+=dt;S.pt=(S.pt||0)+dt;const cap=capacity(),ap=appeal(),hap=happyAvg();
@@ -844,7 +867,7 @@ function update(dt){time+=dt;S.pt=(S.pt||0)+dt;const cap=capacity(),ap=appeal(),
     else g.hp=Math.min(100,g.hp+2+ap*.03);
     g.v++;pickTarget(g)}
   for(let i=FX.length-1;i>=0;i--){FX[i].t+=dt;if(FX[i].t>1.2)FX.splice(i,1)}
-  tick+=dt;if(tick>.5){tick=0;for(const b of S.b)if(b.ut&&b.ut<=Date.now()){b.u=b.nu;delete b.ut;delete b.nu;toast(`¡Obra terminada: ${bname(b)}!`);const p=center(b);FX.push({x:p.x,y:p.y-60,t:0,txt:'★',col:'#ffd166'});gain(20);save()}const m=MIS[S.mi];if(m&&m.ok()){S.coins+=m.r;gain(Math.ceil(m.r/5));toast(`Misión completada: +${m.r} monedas`);S.mi++;showMis();save()}hud()}
+  tick+=dt;if(tick>.5){tick=0;for(const b of S.b)if(b.ut&&b.ut<=Date.now()){b.u=b.nu;delete b.ut;delete b.nu;toast(`¡Obra terminada: ${bname(b)}!`);const p=center(b);FX.push({x:p.x,y:p.y-60,t:0,txt:'★',col:'#ffd166'});gain(20);save()}const m=MIS[S.mi];if(m&&m.ok()){S.coins+=m.r;S.shells+=m.sh||0;gain(Math.ceil(m.r/5));toast(`Misión completada: +${m.r} monedas${m.sh?` y ${m.sh} conchas`:''}`);S.mi++;showMis();save()}hud()}
   wantT-=dt;if(wantT<=0){wantT=25;const miss=WANTS.filter(w=>!has(w)&&G.some(g=>g.want===w));if(miss.length&&G.length>2)toast(`Tus turistas piden: ${CAT[miss[0]][0].toLowerCase()}`)}
 }
 
@@ -911,7 +934,7 @@ function click(sx,sy){const w=toWorld(sx,sy),t=toTile(w);
     const bb=OCC.get(t.x+','+t.y);if(bb&&!collect(bb))showCtx(bb)}
 function expand(){const e=EXP[S.ring];if(!e){toast('Tu isla ya está al máximo');return}if(S.lvl<e.lvl){toast(`Necesitas nivel ${e.lvl} para ampliar`);return}if(S.coins<e.cost){toast(`Necesitas ${e.cost} monedas`);return}
   S.coins-=e.cost;S.ring++;buildIsland();toast('¡Isla ampliada! Nuevo terreno disponible');gain(30);tool=null;save();hud();buildShop()}
-function charm(ch){const cc=costOf(ch);if(S.shells<cc){toast(`Necesitas ${cc} conchas. Búscalas en la playa`);return}S.shells-=cc;erupt=4;
+function charm(ch){const cc=costOf(ch);if(S.shells<cc){toast(`Necesitas ${cc} conchas. Búscalas en la playa`);return}S.shells-=cc;S.charms=(S.charms||0)+1;erupt=4;
   if(ch.id==='happy')G.forEach(g=>g.hp=100);else pineT=90;toast(`¡El volcán acepta tu ${ch.n.toLowerCase()}! ${ch.txt}`);save();hud();buildShop()}
 let down=null;
 cv.addEventListener('pointerdown',e=>{closeCtx();down={x:e.clientX,y:e.clientY,cx:cam.x,cy:cam.y,drag:false};cv.setPointerCapture(e.pointerId)});
@@ -1024,7 +1047,7 @@ function showCarve(){
     speed+=.09;zone=newZone();
     if(hit>=N||miss>=3)end()}
   function end(){done=true;broke=miss>=3;if(broke){chips(16);flash={txt:'¡Crac!',col:'#ff6b5e',t:0}}
-    const sh=broke?0:pts>=14?3:pts>=10?2:1,co=broke?10:pts*5;S.shells+=sh;S.coins+=co;gain(broke?2:8);save();hud();
+    const sh=broke?0:pts>=14?3:pts>=10?2:1,co=broke?10:pts*5;if(!broke)S.carved=(S.carved||0)+1;S.shells+=sh;S.coins+=co;gain(broke?2:8);save();hud();
     setTimeout(()=>{if($('cvc')!==cv)return;cancelAnimationFrame(raf);
       const stars=[1,2,3].map(k=>`<img src="ui/mg_star.webp" alt="" style="width:${k===2?58:46}px;${k>sh?'filter:grayscale(1) brightness(1.4);opacity:.45':''}">`).join('');
       modal(`<h2>${broke?'¡El tiki se ha roto!':pts>=14?'¡Obra maestra!':'¡Tiki terminado!'}</h2><img src="ui/${broke?'mg_broken':'mg_done'}.webp" alt="" style="height:150px">${broke?'':`<div style="display:flex;gap:6px;justify-content:center;align-items:flex-end;margin:4px 0">${stars}</div>`}<div class="ul" style="padding-right:18px;text-align:center"><p>Puntos de tallado: ${pts} de ${N*2}</p><p>${sh?`Ganas <b>${sh} ${sh>1?'conchas':'concha'}</b> y ${co} monedas`:`Ganas ${co} monedas por el esfuerzo`}</p></div><p style="font-weight:700">Podrás volver a tallar dentro de 10 minutos.</p><div class="btns"><button class="b3 g" id="cvOk">¡Genial!</button></div>`);$('cvOk').onclick=closeM},1100)}
