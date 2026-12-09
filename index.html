@@ -418,16 +418,35 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .mtx b{display:block;font-weight:800;color:#5a3a1a;font-size:14.5px;line-height:1.25}.mtx small{font-weight:700;color:#3f9a1c;font-size:12px}.mrow.done .mtx small{color:#8a5a2b}
 .mrw{display:flex;align-items:center;gap:3px;font:400 14px "Lilita One";color:#7a3b1c;white-space:nowrap}.mrw .coin,.mrw .shell{width:18px;height:18px;margin-left:4px}
 
+
+/* menú misiones con piezas */
+.vtab{border:0;border-style:solid;border-width:8px 14px 8px 14px;border-image:url(ui/mm_tab.webp) 26 44 26 44 fill stretch;background:none;box-shadow:none;color:#5a2e10;padding:2px 12px;text-shadow:0 1px 0 #ffe2a8}
+.vtab.on{border-image-source:url(ui/mm_tab_on.webp);background:none;box-shadow:none;color:#3a1c08;text-shadow:0 1px 0 #ffe2a8;border-color:transparent}
+.mhead{grid-template-columns:auto auto 1fr auto}
+.mhead .mico{width:44px;height:auto}
+.mbar{height:38px;border:0;border-radius:0;background:url(ui/mm_bar.webp) center/100% 100% no-repeat;position:relative;overflow:visible}
+.mbar i{position:absolute;left:17%;top:28%;bottom:30%;height:auto;max-width:66%;border-radius:6px;background:linear-gradient(#b8f27a,#4caf2a);box-shadow:inset 0 -2px 0 rgba(0,0,0,.18)}
+.mdone{display:flex;align-items:center;gap:8px;justify-content:center}.mdone img{width:46px}
+.mrow{border-radius:0;box-shadow:none;background:none;border-style:solid;border-color:transparent;border-width:16px 24px 10px 52px;border-image:url(ui/mm_row_done.webp) 50 120 27 168 fill stretch;border-right-width:40px;padding:2px 4px;margin-bottom:4px}
+.mrow.now{border-image:url(ui/mm_row_now.webp) 52 90 32 168 fill stretch;box-shadow:none;background:none;border-color:transparent}
+.mrow.done{opacity:1}
+.mrow.todo{border-image:url(ui/mm_tab_off.webp) 24 46 24 18 fill stretch;border-width:9px 26px 9px 10px;background:none;box-shadow:none;padding:4px 8px}
+.mrow.todo .mtx b{color:#fff;text-shadow:0 1px 2px #2a2018}.mrow.todo .mrw{color:#fff;text-shadow:0 1px 2px #2a2018}.mrow.todo .mst img{width:28px}
+.mst img{width:34px;height:auto}
+
 #clouds{position:fixed;inset:0;z-index:60;pointer-events:all;overflow:hidden}
 #clouds .cwash{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,#fff 40%,#eaf6ff);opacity:0;transition:opacity .45s ease .45s}
 #clouds.in .cwash{opacity:1}
 #clouds.out .cwash{opacity:0;transition:opacity .5s ease}
 #clouds .cl{position:absolute;filter:drop-shadow(0 6px 10px rgba(80,140,180,.25));transition:transform .9s cubic-bezier(.3,.8,.3,1) var(--d)}
-#clouds .cl svg{width:100%;height:auto;display:block}
+#clouds .cl{height:auto;user-select:none}
+#clouds .fly{position:absolute;top:42%;left:0;width:min(220px,30vw);transform:translateX(-40vw);opacity:0}
+#clouds.in .fly{animation:fly 1.6s ease-in-out .55s forwards}
+@keyframes fly{0%{transform:translate(-30vw,20px) rotate(-4deg);opacity:1}50%{transform:translate(40vw,-18px) rotate(3deg);opacity:1}100%{transform:translate(110vw,8px) rotate(-3deg);opacity:1}}
 #clouds .cl.l{left:-10%;transform:translateX(-120%)}#clouds .cl.r{right:-10%;transform:translateX(120%)}
 #clouds.in .cl.l{transform:translateX(55%)}#clouds.in .cl.r{transform:translateX(-55%)}
 #clouds.out .cl.l{transform:translateX(-130%)}#clouds.out .cl.r{transform:translateX(130%)}
-@media (prefers-reduced-motion:reduce){#clouds .cl{display:none}}
+@media (prefers-reduced-motion:reduce){#clouds .cl,#clouds .fly{display:none}}
 </style>
 <script>
 {
@@ -703,10 +722,10 @@ const THUMB=ISLANDS.map(d=>{const i=new Image();i.src=d.src;return i});
 function islandIncome(st,el){for(const b of st.b){const it=IT[b.id];if(it.inc){const inc=it.inc*MUL[b.u||0]*(ISLANDS[st.i]?.p?.inc||1);b.s=Math.min(inc*8,(b.s||0)+inc*el/25)}if(TREES[b.id])b.gr=Math.min(TREES[b.id].t,(b.gr||0)+el)}}
 function goIsland(i,fresh){if(i===S.isl)return;cloudTrans(()=>goIsland0(i,fresh))}
 function cloudTrans(mid){if(document.getElementById('clouds'))return;const d=document.createElement('div');d.id='clouds';
-  const puff=`<svg viewBox="0 0 200 120"><g fill="#fff"><circle cx="55" cy="72" r="38"/><circle cx="95" cy="52" r="46"/><circle cx="142" cy="68" r="38"/><circle cx="118" cy="88" r="30"/><circle cx="75" cy="92" r="28"/><rect x="30" y="80" width="140" height="36" rx="18"/></g><g fill="#dfeef7" opacity=".7"><ellipse cx="100" cy="108" rx="70" ry="10"/></g></svg>`;
-  let h='<div class="cwash"></div>';for(let k=0;k<14;k++){const L=k%2===0,y=(k*7.3)%100-10,sz=38+((k*37)%30);h+=`<div class="cl ${L?'l':'r'}" style="top:${y}%;width:${sz}vmax;--d:${(k%5)*.05}s">${puff}</div>`}d.innerHTML=h;document.body.appendChild(d);
+  let h='<div class="cwash"></div>';for(let k=0;k<16;k++){const L=k%2===0,y=(k*6.7)%100-14,sz=44+((k*37)%34);h+=`<img class="cl ${L?'l':'r'}" src="ui/cl_${k%6+1}.webp" alt="" style="top:${y}%;width:${sz}vmax;--d:${(k%5)*.05}s">`}
+  h+=`<img class="fly" src="ui/cl_${Math.random()<.5?'plane':'bird'}.webp" alt="">`;d.innerHTML=h;document.body.appendChild(d);
   requestAnimationFrame(()=>requestAnimationFrame(()=>d.classList.add('in')));
-  setTimeout(()=>{try{mid()}catch(e){console.warn(e)}setTimeout(()=>{d.classList.remove('in');d.classList.add('out');setTimeout(()=>d.remove(),1100)},450)},950)}
+  setTimeout(()=>{try{mid()}catch(e){console.warn(e)}setTimeout(()=>{d.classList.remove('in');d.classList.add('out');setTimeout(()=>d.remove(),1100)},900)},950)}
 function goIsland0(i,fresh){if(i===S.isl)return;S.other[S.isl]={b:S.b,trash:S.trash,ts:Date.now()};
   const st=S.other[i]||{b:[],trash:[],ts:Date.now()};delete S.other[i];const el=Math.min(8*3600,(Date.now()-(st.ts||Date.now()))/1000);st.i=i;islandIncome(st,el);
   S.b=st.b;S.trash=st.trash||[];S.isl=i;applyIsland(i);if(typeof fitCam==='function')fitCam();reocc();fixLayout();G=[];SH=[];FX=[];HELI=null;moving=null;tool=null;closeCtx&&closeCtx();
@@ -1270,12 +1289,12 @@ function showMisMenu(isl){const L=MISL[isl]||MIS,pr=Math.min(L.length,(S.mis||{}
   const own=[...S.owned].sort((a,b)=>(ISLANDS[a].tier||1)-(ISLANDS[b].tier||1)||a-b);
   const rw=m=>`<span class="mrw"><span class="coin"></span>${m.r.toLocaleString('es-ES')}${m.sh?`<span class="shell"></span>${m.sh}`:''}</span>`;
   const row=(m,i)=>{const st=i<pr?'done':i===pr?'now':'todo';
-    return `<div class="mrow ${st}"><span class="mst">${st==='done'?'<img src="ui/jz_ok.webp" alt="Hecha">':st==='now'?'<b>!</b>':'🔒'}</span><div class="mtx"><b>${i+1}. ${m.t}</b>${st==='now'?`<small>${here?'Tu misión actual':'Misión actual de esta isla'}</small>`:st==='done'?'<small>Completada</small>':''}</div>${rw(m)}${st==='now'&&here&&m.ids?`<button class="b3 g mgo" data-go="1">Ir a la tienda</button>`:''}</div>`};
+    return `<div class="mrow ${st}"><span class="mst"><img src="ui/mm_${st==='done'?'ok':st==='now'?'spy':'lock'}.webp" alt=""></span><div class="mtx"><b>${i+1}. ${m.t}</b>${st==='now'?`<small>${here?'Tu misión actual':'Misión actual de esta isla'}</small>`:st==='done'?'<small>Completada</small>':''}</div>${rw(m)}${st==='now'&&here&&m.ids?`<button class="b3 g mgo" data-go="1">Ir a la tienda</button>`:''}</div>`};
   const sec=(t,arr)=>arr.length?`<h4 class="msec">${t}</h4>${arr.join('')}`:'';
   const rows=L.map(row),now=rows.slice(pr,pr+1),done=rows.slice(0,pr).reverse(),todo=rows.slice(pr+1);
   modal(`<h2>Misiones</h2>${own.length>1?`<div class="vtabs">${own.map(i=>`<button class="vtab${i===isl?' on':''}" data-mi="${i}">${esc(islNm(i))}${i===S.isl?' <i>📍</i>':''}</button>`).join('')}</div>`:''}
-   <div class="mhead"><span>${esc(islNm(isl))}</span><div class="mbar"><i style="width:${pct}%"></i></div><b>${pr} / ${L.length}</b></div>
-   ${pr>=L.length?'<div class="mdone">🏅 ¡Has completado todas las misiones de esta isla!</div>':''}
+   <div class="mhead"><img class="mico" src="ui/mm_${pr>=L.length?'medal':'chest'}.webp" alt=""><span>${esc(islNm(isl))}</span><div class="mbar"><i style="width:calc(${pct}% * .66)"></i></div><b>${pr} / ${L.length}</b></div>
+   ${pr>=L.length?'<div class="mdone"><img src="ui/mm_medal.webp" alt="">¡Has completado todas las misiones de esta isla!</div>':''}
    <div class="mlist">${sec('Ahora',now)}${sec('Pendientes',todo)}${sec('Hechas',done)}</div>`);
   $('parch').style.width='min(640px,100%)';
   $('parch').querySelectorAll('[data-mi]').forEach(b=>b.onclick=()=>showMisMenu(+b.dataset.mi));
