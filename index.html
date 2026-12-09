@@ -48,7 +48,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 @media(max-width:600px){.hud h1{display:none}.xp{width:50px}}
 </style>
 <header class="hud">
-  <div class="who"><button class="ava" id="ava" title="Cambiar avatar" aria-label="Cambiar avatar"></button><div><button class="islnm" id="islName" title="Cambiar el nombre de la isla">Mi isla</button><span class="tour"><i></i>Turistas: <span id="guests">0</span></span></div></div>
+  <div class="who"><button class="ava" id="ava" title="Cambiar avatar" aria-label="Cambiar avatar"></button><div><button class="islnm" id="islName" title="Cambiar el nombre de la isla"><span id="islNameT">Mi isla</span><i class="pen" aria-hidden="true"></i></button><span class="tour"><i></i>Turistas: <span id="guests">0</span></span></div></div>
   <div class="stat ps" title="Nivel"><span class="lv" id="lvl">1</span><span class="xp"><i id="xpbar"></i></span><span id="xpt"></span></div>
   <div class="stat pc" title="Monedas"><span class="coin"></span><span id="coins">0</span></div>
   <div class="stat pg" title="Conchas"><span class="shell"></span><span id="shells">0</span></div>
@@ -354,6 +354,12 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .islnm::after{content:"✎";font-size:15px;opacity:.85}
 .islnm:hover{filter:brightness(1.1)}
 @media(max-width:700px){.islnm{font-size:15px;max-width:160px}}
+
+.islnm::after{content:none}
+.islnm{overflow:visible;max-width:none}
+#islNameT{max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pen{flex:none;width:24px;height:24px;border-radius:50%;background:#fff4dc url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 17.5V20h2.5L17 9.5 14.5 7z' fill='%23ffd23f' stroke='%233b200d' stroke-width='1.6' stroke-linejoin='round'/%3E%3Cpath d='M14.5 7 17 4.5 19.5 7 17 9.5z' fill='%23ff8a7a' stroke='%233b200d' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat;border:2px solid #3b200d;box-shadow:0 2px 0 rgba(0,0,0,.3)}
+@media(max-width:700px){#islNameT{max-width:140px}.pen{width:20px;height:20px;background-size:13px}}
 </style>
 <script>
 {
@@ -917,7 +923,7 @@ function zoom(k){cam.z=Math.max(.4,Math.min(2.4,cam.z*k));placeCtx()}
 $('zin').onclick=()=>zoom(1.2);$('zout').onclick=()=>zoom(1/1.2);
 addEventListener('keydown',e=>{if(e.key==='Escape'){closeM();closeCtx();shopOpen(false);tool=null;moving=null;buildShop()}});
 
-function hud(){$('islName').textContent=islNm();{const av=AVS.includes(S.av)?S.av:'tiki';if($('ava').dataset.av!==av){$('ava').dataset.av=av;$('ava').style.backgroundImage=`url(ui/n_avatar_f.webp),url(ui/av_${av}.webp),linear-gradient(#fbeccb,#f1d9a6)`}}$('coins').textContent=S.coins.toLocaleString('es-ES');$('shells').textContent=S.shells;$('lvl').textContent=S.lvl;$('xpbar').style.width=Math.min(100,S.xp/need(S.lvl)*100)+'%';$('xpt').textContent=S.xp+'/'+need(S.lvl);
+function hud(){$('islNameT').textContent=islNm();{const av=AVS.includes(S.av)?S.av:'tiki';if($('ava').dataset.av!==av){$('ava').dataset.av=av;$('ava').style.backgroundImage=`url(ui/n_avatar_f.webp),url(ui/av_${av}.webp),linear-gradient(#fbeccb,#f1d9a6)`}}$('coins').textContent=S.coins.toLocaleString('es-ES');$('shells').textContent=S.shells;$('lvl').textContent=S.lvl;$('xpbar').style.width=Math.min(100,S.xp/need(S.lvl)*100)+'%';$('xpt').textContent=S.xp+'/'+need(S.lvl);
   const h=happyAvg();$('guests').textContent=G.length+'/'+capacity();$('happy').textContent=Math.round(h)+'%';$('face').style.background=h>=70?'#4cd964':h>=40?'#ffcc00':'#ff3b30';$('appeal').textContent=appeal();$('trashN').textContent=S.trash.length;$('fruitN').textContent=S.fruit;$('fruitStat').classList.toggle('warn',S.fruit<=0&&count('fruit')>0);$('trashStat').style.background=S.trash.length>=5?'rgba(255,59,48,.55)':'';
   $('clock').textContent=(night()>.3?'Noche':'Día')+(pineT>0?` · Piña x2 ${Math.ceil(pineT)} s`:'');
   const wc={};G.forEach(g=>wc[g.want]=(wc[g.want]||0)+1);$('wants').innerHTML='Lo que buscan tus turistas'+WANTS.map(k=>`<div><i style="background:${CAT[k][1]}"></i>${CAT[k][0]}<em>${wc[k]||0}${has(k)?'':' · falta'}</em></div>`).join('');
