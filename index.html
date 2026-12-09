@@ -330,6 +330,10 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .volpop b{font:400 16px "Lilita One";color:#7a3b1c}
 .volpop span{font:800 14px Nunito;color:#7a3b1c;min-width:38px;text-align:right}
 .volpop input{width:150px;accent-color:#5fae2e;height:22px}
+
+.card .own{position:absolute;top:-9px;right:-6px;z-index:1;background:linear-gradient(#d39552,#93592a);border:2px solid #3b200d;border-radius:11px;padding:1px 9px;font:400 13px "Lilita One";color:#fff4dc;text-shadow:0 1px 0 #3b200d,1px 0 0 #3b200d,-1px 0 0 #3b200d;box-shadow:inset 0 1px 0 rgba(255,226,170,.6),0 2px 0 rgba(0,0,0,.3)}
+.card .own.zero{background:linear-gradient(#e9d3a6,#c9ad78);color:#7a5a32;text-shadow:none;border-color:#9a7a4a}
+.shop .row{padding-top:12px}
 </style>
 <script>
 {
@@ -903,7 +907,7 @@ function buildShop(){$('tabs').innerHTML=TABS.map(([k,n])=>`<button class="tab${
   const e=EXP[S.ring];
   let h=`<button class="tool${tool==='expand'?' sel':''}" data-t="expand"><svg viewBox="0 0 34 34"><path d="M5 22l12-12 12 12-12 7z" fill="#7ccf5a" stroke="#2b1a0e" stroke-width="2"/><path d="M17 4v10M12 9h10" stroke="#ff5a5f" stroke-width="3"/></svg>Mis islas<small>${S.owned.length} de ${ISLANDS.length}</small></button>`;
   if(tab==='amul')h+=CHARMS.map(ch=>`<button class="card" data-ch="${ch.id}"><div class="n">${ch.n}</div><canvas width="152" height="128"></canvas><div><div class="p"><span class="shell"></span>${costOf(ch)}</div><div class="d">${ch.txt}. Échalo al volcán.</div></div><span class="buy use">Usar</span></button>`).join('');
-  else h+=Object.keys(IT).filter(id=>{const c=IT[id].c;return tab==='aloj'?c==='aloj':tab==='deco'?c==='deco':c!=='aloj'&&c!=='deco'}).map(id=>{const it=IT[id];return `<button class="card${tool===id?' sel':''}${S.coins<it.cost?' off':''}" data-id="${id}"><div class="n">${it.n}</div><canvas width="152" height="128"></canvas><span class="chip" style="background:${CAT[it.c][1]}">${CAT[it.c][0]}</span><div><div class="p"><span class="coin"></span>${it.cost}</div><div class="d">${DESC[id]}</div></div><span class="buy">${tool===id?'Elegido':'Comprar'}</span>${S.lvl<it.lvl?`<div class="lock">Nivel ${it.lvl}</div>`:''}</button>`}).join('');
+  else h+=Object.keys(IT).filter(id=>{const c=IT[id].c;return tab==='aloj'?c==='aloj':tab==='deco'?c==='deco':c!=='aloj'&&c!=='deco'}).map(id=>{const it=IT[id];return `<button class="card${tool===id?' sel':''}${S.coins<it.cost?' off':''}" data-id="${id}"><div class="n">${it.n}</div><canvas width="152" height="128"></canvas>${(n=>`<span class="own${n?'':' zero'}" title="Los que tienes en esta isla">Tienes ${n}</span>`)(count(id))}<span class="chip" style="background:${CAT[it.c][1]}">${CAT[it.c][0]}</span><div><div class="p"><span class="coin"></span>${it.cost}</div><div class="d">${DESC[id]}</div></div><span class="buy">${tool===id?'Elegido':'Comprar'}</span>${S.lvl<it.lvl?`<div class="lock">Nivel ${it.lvl}</div>`:''}</button>`}).join('');
   const row=$('shop');row.innerHTML=h;
   row.querySelectorAll('.card[data-id]').forEach(el=>{const id=el.dataset.id,c=el.querySelector('canvas').getContext('2d'),big=IT[id].sz>1||IT[id].h>70;c.scale(2,2);c.translate(38,big?46:56);if(big)c.scale(.55,.55);if(sprOf(id,0)){const im=sprOf(id,0),w=SPRDEF[id][0],h=w*im.height/im.width,f=Math.min(70/w,60/h);c.setTransform(2,0,0,2,0,0);c.translate(38,62);c.scale(f,f);drawSpr(c,id,0,0,-TH/2*IT[id].sz-4,0)}else D[id](c,0,0,0,0);
     el.onclick=()=>{if(S.lvl<IT[id].lvl){toast(`Se desbloquea en el nivel ${IT[id].lvl}`);return}tool=tool===id?null:id;moving=null;buildShop();if(tool)shopOpen(false)}});
