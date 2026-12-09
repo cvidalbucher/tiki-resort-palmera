@@ -48,7 +48,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 @media(max-width:600px){.hud h1{display:none}.xp{width:50px}}
 </style>
 <header class="hud">
-  <div class="who"><button class="ava" id="ava" title="Cambiar avatar" aria-label="Cambiar avatar"></button><div><b id="islName">Mi isla</b><span class="tour"><i></i>Turistas: <span id="guests">0</span></span></div></div>
+  <div class="who"><button class="ava" id="ava" title="Cambiar avatar" aria-label="Cambiar avatar"></button><div><button class="islnm" id="islName" title="Cambiar el nombre de la isla">Mi isla</button><span class="tour"><i></i>Turistas: <span id="guests">0</span></span></div></div>
   <div class="stat ps" title="Nivel"><span class="lv" id="lvl">1</span><span class="xp"><i id="xpbar"></i></span><span id="xpt"></span></div>
   <div class="stat pc" title="Monedas"><span class="coin"></span><span id="coins">0</span></div>
   <div class="stat pg" title="Conchas"><span class="shell"></span><span id="shells">0</span></div>
@@ -349,6 +349,11 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 #carveBtn span{font-size:13px;bottom:-12px}
 .mis{top:166px}
 @media(max-width:700px){.mis{top:auto}}
+
+.islnm{display:flex;align-items:center;gap:6px;background:none;border:0;padding:0;cursor:pointer;font:400 19px "Lilita One";color:#fff4dc;text-shadow:var(--txt-ol);white-space:nowrap;max-width:240px;overflow:hidden;text-overflow:ellipsis}
+.islnm::after{content:"✎";font-size:15px;opacity:.85}
+.islnm:hover{filter:brightness(1.1)}
+@media(max-width:700px){.islnm{font-size:15px;max-width:160px}}
 </style>
 <script>
 {
@@ -534,12 +539,12 @@ function goIsland(i,fresh){if(i===S.isl)return;S.other[S.isl]={b:S.b,trash:S.tra
   const st=S.other[i]||{b:[],trash:[],ts:Date.now()};delete S.other[i];const el=Math.min(8*3600,(Date.now()-(st.ts||Date.now()))/1000);st.i=i;islandIncome(st,el);
   S.b=st.b;S.trash=st.trash||[];S.isl=i;applyIsland(i);reocc();fixLayout();G=[];SH=[];FX=[];HELI=null;moving=null;tool=null;closeCtx&&closeCtx();
   const go=()=>{if(!ISIMG){setTimeout(go,100);return}const k=ISLAND.k;cam.x=0;cam.y=30*cam.z};go();
-  save();showMis();buildShop();hud();closeM();if(fresh)setTimeout(showWelcome,300);else toast(`Has viajado a ${ISLAND.name}`)}
+  save();showMis();buildShop();hud();closeM();if(fresh)setTimeout(showWelcome,300);else toast(`Has viajado a ${islNm()}`)}
 function unlockIsland(pay){const n=S.owned.length-1,u=UNL[n];if(!u)return;if(S.lvl<u.lvl){toast(`Necesitas nivel ${u.lvl}`);return}
   if(pay==='c'){if(S.coins<u.c){toast('No tienes monedas suficientes');return}S.coins-=u.c}else{if(S.shells<u.sh){toast('No tienes conchas suficientes');return}S.shells-=u.sh}
   const free=ISLANDS.map((d,i)=>i).filter(i=>!S.owned.includes(i)),ni=pick(free);S.owned.push(ni);gain(100);goIsland(ni,true)}
 function showExpand(){const n=S.owned.length-1,u=UNL[n];
-  const cards=ISLANDS.map((d,i)=>{const own=S.owned.includes(i);if(!own)return'';return `<div class="isc${i===S.isl?' cur':''}"><canvas data-th="${i}" width="240" height="150"></canvas><b>${d.name}</b><small>${d.vol}</small>${i===S.isl?'<span class="here">Estás aquí</span>':`<button class="b3 g" data-go="${i}" style="font-size:14px;padding:4px 14px;min-height:34px">Viajar</button>`}</div>`}).join('');
+  const cards=ISLANDS.map((d,i)=>{const own=S.owned.includes(i);if(!own)return'';return `<div class="isc${i===S.isl?' cur':''}"><canvas data-th="${i}" width="240" height="150"></canvas><b>${esc(islNm(i))}</b><small>${d.vol}</small>${i===S.isl?'<span class="here">Estás aquí</span>':`<button class="b3 g" data-go="${i}" style="font-size:14px;padding:4px 14px;min-height:34px">Viajar</button>`}</div>`}).join('');
   const lock=u?`<div class="isc lockc"><div class="q">?</div><b>¡Desbloquea una nueva isla!</b><div class="req" style="margin:6px 0;font-size:13px">Requisitos:<br><span style="color:${S.lvl>=u.lvl?'#3f9a1c':'#b8352b'}">Nivel ${u.lvl}</span> · y pagar ${u.c.toLocaleString('es-ES')} monedas o ${u.sh} conchas</div><div class="btns" style="gap:8px"><button class="b3 g" id="uC" style="font-size:13px;padding:4px 10px;min-height:34px" ${S.lvl>=u.lvl&&S.coins>=u.c?'':'disabled'}>${u.c.toLocaleString('es-ES')} monedas</button><button class="b3 r" id="uS" style="font-size:13px;padding:4px 10px;min-height:34px" ${S.lvl>=u.lvl&&S.shells>=u.sh?'':'disabled'}>${u.sh} conchas</button></div></div>`:'<div class="isc lockc"><b>¡Tienes todas las islas!</b></div>';
   modal(`<h2>Mis islas</h2><p style="margin:0 0 10px;font-weight:700">${ISLAND.vol}: ${ISLAND.perk}</p><div class="isg">${cards}${lock}</div>`);
   $('parch').querySelectorAll('[data-th]').forEach(cv=>{const i=+cv.dataset.th,im=THUMB[i],d=ISLANDS[i],dr=()=>{const c=cv.getContext('2d'),sc=Math.min(240/d.w,150/d.h);c.drawImage(im,(240-d.w*sc)/2,(150-d.h*sc)/2,d.w*sc,d.h*sc)};if(im.complete)dr();else im.onload=dr});
@@ -686,6 +691,7 @@ function guest(c,g){if(g.sp>=0&&GT[g.sp]&&GT[g.sp].ok){guestSpr(c,g);return}cons
   else{c.beginPath();c.arc(p.x,p.y-22.5,4.5,Math.PI*1.05,Math.PI*1.95);c.lineTo(p.x,p.y-23);c.fillStyle='#3b2414';c.fill()}
   moodB(c,g,p.x,p.y-38)}
 const WANTIMG={comida:'food',fiesta:'party',relax:'relax',compras:'shop'};for(const k in WANTIMG){const i=new Image();i.src=`ui/n_b_${WANTIMG[k]}.webp`;WANTIMG[k]=i}
+const islNm=(i=S.isl)=>(S.inames&&S.inames[i])||ISLANDS[i].name;
 const AVS=['tiki','quemado','abuela','surfista','pirata','coco','tiburon','mono','cangrejo','socorrista','hula','loro'],AVN={tiki:'Tótem tiki',quemado:'Turista quemado',abuela:'Abuela buceadora',surfista:'Surfista',pirata:'Pirata',coco:'Chica del coco',tiburon:'Tiburón',mono:'Mono',cangrejo:'Cangrejo',socorrista:'Socorrista',hula:'Bailarina de hula',loro:'Loro'};
 const FACEIMG=[0,1,2].map(k=>{const i=new Image();i.src=`sprites/face_${k}.webp`;return i});
 function moodB(c,g,px,by){{const k=g.hp>=70?0:g.hp>=40?1:2,fi=FACEIMG[k];if(fi.complete&&fi.naturalWidth){const w=k?18:21,h=w*fi.height/fi.width;c.drawImage(fi,px-w/2+(k?0:-1.5),by+10-h,w,h);
@@ -735,7 +741,7 @@ function volHit(w){const v=craterW();return Math.abs(w.x-v.x)<120&&w.y>v.y-30&&w
 function showVolcano(){const cost=ch=>costOf(ch);modal(`<h2>${ISLAND.vol}</h2><p style="font-weight:800;margin:4px 0 12px">${ISLAND.perk}</p><div class="ul" style="padding-right:18px"><span class="burst"></span><p>Echa un amuleto al volcán:</p>${CHARMS.map(ch=>`<p>${ch.n}: ${ch.txt}. <b>${cost(ch)} conchas</b></p>`).join('')}</div><div class="btns">${CHARMS.map(ch=>`<button class="b3 ${ch.id==='happy'?'g':'r'}" data-ch="${ch.id}" ${S.shells>=cost(ch)?'':'disabled'}>${ch.n}</button>`).join('')}</div>`);
   $('parch').querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>{closeM();charm(CHARMS.find(k=>k.id===b.dataset.ch))})}
 const costOf=ch=>PERK.sacred?Math.ceil(ch.cost/2):ch.cost;
-function showWelcome(){modal(`<h2>¡Bienvenido a ${ISLAND.name}!</h2><div class="exgrid"><canvas id="wlc" width="480" height="320"></canvas><div><p style="font-weight:800;margin-top:0">Tu isla tiene el <b style="color:#b8352b">${ISLAND.vol}</b>:</p><div class="req" style="color:#7a1f12">${ISLAND.perk}</div><p>Construye cabañas y atracciones, y haz felices a tus turistas.</p><div class="btns"><button class="b3 g" id="mGo">¡A jugar!</button></div></div></div>`);$('mGo').onclick=closeM;
+function showWelcome(){modal(`<h2>¡Bienvenido a ${esc(islNm())}!</h2><div class="exgrid"><canvas id="wlc" width="480" height="320"></canvas><div><p style="font-weight:800;margin-top:0">Tu isla tiene el <b style="color:#b8352b">${ISLAND.vol}</b>:</p><div class="req" style="color:#7a1f12">${ISLAND.perk}</div><p>Construye cabañas y atracciones, y haz felices a tus turistas.</p><div class="btns"><button class="b3 g" id="mGo">¡A jugar!</button></div></div></div>`);$('mGo').onclick=closeM;
   const draw=()=>{const cv2=$('wlc');if(!cv2)return;if(!ISIMG){setTimeout(draw,200);return}const c=cv2.getContext('2d'),sc=Math.min(480/ISLAND.w,320/ISLAND.h);c.drawImage(ISIMG,(480-ISLAND.w*sc)/2,(320-ISLAND.h*sc)/2,ISLAND.w*sc,ISLAND.h*sc)};draw()}
 // isla prerenderizada
 const ISL=document.createElement('canvas'),IS=1.5,IX=-780,IY=-90,IW=1560,IH=900;ISL.width=IW*IS;ISL.height=IH*IS;
@@ -911,7 +917,7 @@ function zoom(k){cam.z=Math.max(.4,Math.min(2.4,cam.z*k));placeCtx()}
 $('zin').onclick=()=>zoom(1.2);$('zout').onclick=()=>zoom(1/1.2);
 addEventListener('keydown',e=>{if(e.key==='Escape'){closeM();closeCtx();shopOpen(false);tool=null;moving=null;buildShop()}});
 
-function hud(){$('islName').textContent=ISLAND.name;{const av=AVS.includes(S.av)?S.av:'tiki';if($('ava').dataset.av!==av){$('ava').dataset.av=av;$('ava').style.backgroundImage=`url(ui/n_avatar_f.webp),url(ui/av_${av}.webp),linear-gradient(#fbeccb,#f1d9a6)`}}$('coins').textContent=S.coins.toLocaleString('es-ES');$('shells').textContent=S.shells;$('lvl').textContent=S.lvl;$('xpbar').style.width=Math.min(100,S.xp/need(S.lvl)*100)+'%';$('xpt').textContent=S.xp+'/'+need(S.lvl);
+function hud(){$('islName').textContent=islNm();{const av=AVS.includes(S.av)?S.av:'tiki';if($('ava').dataset.av!==av){$('ava').dataset.av=av;$('ava').style.backgroundImage=`url(ui/n_avatar_f.webp),url(ui/av_${av}.webp),linear-gradient(#fbeccb,#f1d9a6)`}}$('coins').textContent=S.coins.toLocaleString('es-ES');$('shells').textContent=S.shells;$('lvl').textContent=S.lvl;$('xpbar').style.width=Math.min(100,S.xp/need(S.lvl)*100)+'%';$('xpt').textContent=S.xp+'/'+need(S.lvl);
   const h=happyAvg();$('guests').textContent=G.length+'/'+capacity();$('happy').textContent=Math.round(h)+'%';$('face').style.background=h>=70?'#4cd964':h>=40?'#ffcc00':'#ff3b30';$('appeal').textContent=appeal();$('trashN').textContent=S.trash.length;$('fruitN').textContent=S.fruit;$('fruitStat').classList.toggle('warn',S.fruit<=0&&count('fruit')>0);$('trashStat').style.background=S.trash.length>=5?'rgba(255,59,48,.55)':'';
   $('clock').textContent=(night()>.3?'Noche':'Día')+(pineT>0?` · Piña x2 ${Math.ceil(pineT)} s`:'');
   const wc={};G.forEach(g=>wc[g.want]=(wc[g.want]||0)+1);$('wants').innerHTML='Lo que buscan tus turistas'+WANTS.map(k=>`<div><i style="background:${CAT[k][1]}"></i>${CAT[k][0]}<em>${wc[k]||0}${has(k)?'':' · falta'}</em></div>`).join('');
@@ -933,7 +939,12 @@ function buildShop(){$('tabs').innerHTML=TABS.map(([k,n])=>`<button class="tab${
   row.querySelectorAll('.tool').forEach(el=>el.onclick=()=>{const t=el.dataset.t;if(t==='expand'){showExpand();return}if(t==='carve'){shopOpen(false);showCarve();return}tool=t==='none'?null:(tool===t?null:t);moving=null;buildShop();if(tool)shopOpen(false)})}
 function showAvatars(){modal(`<h2>Elige tu avatar</h2><div class="avg">${AVS.map(k=>`<button class="avc${(S.av||'tiki')===k?' cur':''}" data-av="${k}"><img src="ui/av_${k}.webp" alt=""><span>${AVN[k]}</span></button>`).join('')}</div>`);$('parch').style.width='min(720px,100%)';
   $('parch').querySelectorAll('[data-av]').forEach(b=>b.onclick=()=>{S.av=b.dataset.av;save();hud();closeM();toast('¡Avatar cambiado!')})}
-$('ava').onclick=showAvatars;$('carveBtn').onclick=showCarve;
+$('ava').onclick=showAvatars;
+function showRename(){modal(`<h2>Nombre de tu isla</h2><form id="rnF" class="lform"><label>Ponle un nombre a ${esc(islNm())}<input id="rnI" maxlength="24" value="${esc(islNm())}" required></label><p class="lerr" id="rnE"></p><div class="btns"><button class="b3 g" type="submit">Guardar</button>${S.inames&&S.inames[S.isl]?'<button class="b3 r" type="button" id="rnR">Nombre original</button>':''}</div></form>`);
+  const inp=$('rnI');inp.focus();inp.select();
+  $('rnF').onsubmit=e=>{e.preventDefault();const v=inp.value.replace(/\s+/g,' ').trim();if(v.length<2){$('rnE').textContent='Escribe al menos 2 letras.';return}S.inames=S.inames||{};S.inames[S.isl]=v;save();hud();closeM();toast('¡Isla renombrada!')};
+  if($('rnR'))$('rnR').onclick=()=>{delete S.inames[S.isl];save();hud();closeM();toast('Nombre original recuperado')}}
+$('islName').onclick=showRename;$('carveBtn').onclick=showCarve;
 function carveUI(){const l=carveLeft();$('carveL').textContent=l>0?fmtT(l):'¡Tallar!';$('carveBtn').classList.toggle('ready',l<=0)}setInterval(carveUI,20000);
 const MUS=new Audio('audio/musica.mp3');MUS.loop=true;MUS.preload='none';
 let musVol=(()=>{try{const v=+localStorage.getItem('pr-vol');return localStorage.getItem('pr-vol')!=null&&v>=0&&v<=100?v:35}catch(e){return 35}})();MUS.volume=musVol/100;
@@ -1027,9 +1038,9 @@ toast('¡Bienvenido a tu isla! Construye y recoge monedas');
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const SB=(window.SUPA_URL&&window.SUPA_KEY&&!/PEGA_AQUI/.test(window.SUPA_URL)&&window.supabase)?window.supabase.createClient(window.SUPA_URL,window.SUPA_KEY):null;
 let ME=null,MYNAME='',lastJson='',writing=false,syncT=null,liveT=null,lastSig='',visT=null;
-const liveSig=()=>JSON.stringify([S.av,S.lvl,S.isl,S.owned.length,S.b.map(b=>[b.id,b.x,b.y,b.u||0,b.r?1:0]),S.trash.map(r=>[r.x,r.y,r.t])]);
+const liveSig=()=>JSON.stringify([S.av,islNm(),S.lvl,S.isl,S.owned.length,S.b.map(b=>[b.id,b.x,b.y,b.u||0,b.r?1:0]),S.trash.map(r=>[r.x,r.y,r.t])]);
 async function liveSync(){if(!SB||!ME||writing)return;const sig=liveSig();if(sig===lastSig&&Date.now()-(liveSync.at||0)<45000)return;
-  try{const {error}=await SB.from('profiles').update({av:S.av||'tiki',lvl:S.lvl,app:appeal(),isl:S.isl,n:S.owned.length,b:S.b.map(b=>[b.id,b.x,b.y,b.u||0,b.r?1:0]),t:S.trash.map(r=>[r.x,r.y,r.t]),updated_at:new Date().toISOString()}).eq('id',ME);if(!error){lastSig=sig;liveSync.at=Date.now()}}catch(e){}}
+  try{const {error}=await SB.from('profiles').update({av:S.av||'tiki',iname:islNm(),lvl:S.lvl,app:appeal(),isl:S.isl,n:S.owned.length,b:S.b.map(b=>[b.id,b.x,b.y,b.u||0,b.r?1:0]),t:S.trash.map(r=>[r.x,r.y,r.t]),updated_at:new Date().toISOString()}).eq('id',ME);if(!error){lastSig=sig;liveSync.at=Date.now()}}catch(e){}}
 async function checkCleanups(){if(!SB||!ME)return;try{const {data,error}=await SB.from('cleanups').select('id,from_id,x,y').eq('to_id',ME);if(error||!data||!data.length)return;
   let n=0;for(const c of data){const i=S.trash.findIndex(r=>r.x===c.x&&r.y===c.y);if(i>=0){const r=S.trash[i];S.trash.splice(i,1);n++;const q=iso(r.x+.5,r.y+.5);FX.push({x:q.x,y:q.y-30,t:0,txt:'¡Limpio!',col:'#8ef27a'})}}
   await SB.from('cleanups').delete().in('id',data.map(c=>c.id));if(!n)return;save();hud();
@@ -1041,7 +1052,7 @@ function applyState(o){S=o;S.b=(S.b||[]).filter(b=>IT[b.id]);S.trash=Array.isArr
 async function cloudSave(){if(!SB||!ME||writing)return;const json=JSON.stringify(S);if(json===lastJson)return;writing=true;
   try{const now=new Date().toISOString();
     const r1=await SB.from('saves').upsert({id:ME,data:S,pt:S.pt||0,updated_at:now});if(r1.error)throw r1.error;
-    const r2=await SB.from('profiles').upsert({id:ME,name:MYNAME,av:S.av||'tiki',lvl:S.lvl,app:appeal(),isl:S.isl,n:S.owned.length,b:S.b.map(b=>[b.id,b.x,b.y,b.u||0,b.r?1:0]),t:S.trash.map(r=>[r.x,r.y,r.t]),updated_at:now});if(r2.error)throw r2.error;lastJson=json;lastSig=liveSig()}
+    const r2=await SB.from('profiles').upsert({id:ME,name:MYNAME,av:S.av||'tiki',iname:islNm(),lvl:S.lvl,app:appeal(),isl:S.isl,n:S.owned.length,b:S.b.map(b=>[b.id,b.x,b.y,b.u||0,b.r?1:0]),t:S.trash.map(r=>[r.x,r.y,r.t]),updated_at:now});if(r2.error)throw r2.error;lastJson=json;lastSig=liveSig()}
   catch(e){console.warn('nube',e)}writing=false}
 async function checkGifts(){if(!SB||!ME)return;try{const {data,error}=await SB.from('gifts').select('id,from_id,k,n').eq('to_id',ME);if(error||!data||!data.length)return;
   const ids=[...new Set(data.map(g=>g.from_id))];const {data:ps}=await SB.from('profiles').select('id,name').in('id',ids);const nm=id=>(ps||[]).find(p=>p.id===id)?.name||'Un amigo';
@@ -1056,14 +1067,14 @@ function drawSnap(cv,isl,blist){const d=ISLANDS[isl],im=THUMB[isl],c=cv.getConte
 const isOn=p=>p&&p.updated_at&&Date.now()-new Date(p.updated_at).getTime()<70000;
 function visTx(cv,isl){const d=ISLANDS[isl],k=d.k,x0=ICTR.x-d.cx*k,y0=ICTR.y-d.cy*k,f=Math.min(cv.width/(d.w*k),cv.height/(d.h*k));return q=>({x:(q.x-(x0+d.w*k/2))*f+cv.width/2,y:(q.y-(y0+d.h*k/2))*f+cv.height/2,f})}
 function showVisit(p){const me=p.id===ME;const day=new Date().toDateString();S.cl=S.cl&&S.cl.d===day?S.cl:{d:day};
-  modal(`<h2>Isla de ${esc(me?'ti':p.name)}</h2><img class="vav" src="ui/av_${AVS.includes(p.av)?p.av:'tiki'}.webp" alt=""><p style="margin:0 0 8px;font-weight:700">${esc(ISLANDS[p.isl]?.name||'')} · nivel <span id="vL">${+p.lvl||1}</span> · atractivo <span id="vA">${+p.app||0}</span> · <span id="vOn"></span></p><canvas id="vis" width="900" height="600" style="width:100%;border-radius:12px;background:#2a8fc2;cursor:pointer"></canvas><p id="vT" style="margin:6px 0 0;font-weight:700"></p>${!me?`<div class="btns" style="margin-top:10px"><button class="b3 g" id="vS">Regalar 2 conchas</button><button class="b3 r" id="vF">Regalar 5 frutas</button></div>`:''}`);
+  modal(`<h2>Isla de ${esc(me?'ti':p.name)}</h2><img class="vav" src="ui/av_${AVS.includes(p.av)?p.av:'tiki'}.webp" alt=""><p style="margin:0 0 8px;font-weight:700">${esc(p.iname||ISLANDS[p.isl]?.name||'')} · nivel <span id="vL">${+p.lvl||1}</span> · atractivo <span id="vA">${+p.app||0}</span> · <span id="vOn"></span></p><canvas id="vis" width="900" height="600" style="width:100%;border-radius:12px;background:#2a8fc2;cursor:pointer"></canvas><p id="vT" style="margin:6px 0 0;font-weight:700"></p>${!me?`<div class="btns" style="margin-top:10px"><button class="b3 g" id="vS">Regalar 2 conchas</button><button class="b3 r" id="vF">Regalar 5 frutas</button></div>`:''}`);
   $('parch').style.width='min(860px,100%)';const cv=$('vis');let cur=p;
   const info=()=>{const on=isOn(cur),nt=(cur.t||[]).length,left=5-(S.cl[cur.id]||0);$('vOn').innerHTML=on?'<i class="ondot"></i>Jugando ahora · en directo':'Desconectado · última vez '+(cur.updated_at?new Date(cur.updated_at).toLocaleString('es-ES',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'—');
     $('vL').textContent=+cur.lvl||1;$('vA').textContent=+cur.app||0;
     $('vT').textContent=me?(nt?`Tu isla tiene ${nt} ${nt>1?'basuras':'basura'}.`:'Tu isla está limpia.'):nt?(left>0?`Toca la basura para recogerla (+2 monedas cada una). Hoy puedes recoger ${left} más en esta isla.`:'Ya has recogido 5 basuras hoy en esta isla. ¡Vuelve mañana!'):'¡Su isla está limpia!'};
   const draw=()=>{cv._t=cur.t||[];drawSnap(cv,cur.isl||0,cur.b);info()};draw();
   clearInterval(visT);visT=setInterval(async()=>{if(!$('modal').classList.contains('on')||$('vis')!==cv){clearInterval(visT);return}
-    const {data}=await SB.from('profiles').select('id,name,av,lvl,app,isl,n,b,t,updated_at').eq('id',p.id).maybeSingle();if(data&&$('vis')===cv){const ch=JSON.stringify([data.b,data.t,data.isl])!==JSON.stringify([cur.b,cur.t,cur.isl]);cur=data;if(ch)draw();else info()}},4000);
+    const {data}=await SB.from('profiles').select('id,name,av,iname,lvl,app,isl,n,b,t,updated_at').eq('id',p.id).maybeSingle();if(data&&$('vis')===cv){const ch=JSON.stringify([data.b,data.t,data.isl])!==JSON.stringify([cur.b,cur.t,cur.isl]);cur=data;if(ch)draw();else info()}},4000);
   if(!me)cv.onclick=async e=>{const r=cv.getBoundingClientRect(),mx=(e.clientX-r.left)*cv.width/r.width,my=(e.clientY-r.top)*cv.height/r.height,T=visTx(cv,cur.isl||0);
     let best=-1,bd=1e9;(cur.t||[]).forEach((t,i)=>{const q=T(iso(t[0]+.5,t[1]+.5)),dx=mx-q.x,dy=my-(q.y-16*q.f),d=dx*dx+dy*dy;if(d<bd){bd=d;best=i}});
     if(best<0)return;const q=T({x:0,y:0});if(Math.sqrt(bd)>Math.max(26,34*q.f))return;
@@ -1094,7 +1105,7 @@ function updAcc(){$('friendsBtn').querySelector('span').textContent=ME?'Amigos':
 async function showFriends(){if(!SB){modal(`<h2>Amigos</h2><p style="font-weight:700">El juego todavía no está conectado a Supabase. Sigue la guía para pegar tus claves en config.js.</p>`);return}
   if(!ME){showLogin('in');return}
   modal(`<h2>Amigos</h2><p>Cargando jugadores…</p>`);await cloudSave();
-  const {data:ps,error}=await SB.from('profiles').select('id,name,av,lvl,app,isl,n,b,t,updated_at').order('lvl',{ascending:false}).order('app',{ascending:false}).limit(50);
+  const {data:ps,error}=await SB.from('profiles').select('id,name,av,iname,lvl,app,isl,n,b,t,updated_at').order('lvl',{ascending:false}).order('app',{ascending:false}).limit(50);
   if(error){modal(`<h2>Amigos</h2><p>No se han podido cargar los jugadores. Inténtalo de nuevo.</p>`);return}
   const day=new Date().toDateString();S.gl=S.gl||{};
   modal(`<h2>Amigos</h2><p style="margin:0 0 8px;font-weight:700">Clasificación de resorts · has entrado como ${esc(MYNAME)}</p><div class="flist">${ps.map((p,i)=>`<div class="frow${p.id===ME?' me':''}"><span class="pos">${i+1}</span><div class="fav"><img src="ui/av_${AVS.includes(p.av)?p.av:'tiki'}.webp" alt=""><span><span class="nm">${p.id!==ME&&isOn(p)?'<i class="ondot" title="Jugando ahora"></i>':''}${esc(p.id===ME?'Tú':p.name)}</span><small>Nivel ${+p.lvl||1} · atractivo ${+p.app||0} · ${+p.n||1} ${(+p.n||1)>1?'islas':'isla'}</small></span></div><div class="acts"><button class="b3 g" data-v="${i}">Visitar</button>${p.id!==ME?`<button class="b3 r" data-g="${i}" ${S.gl[p.id]===day?'disabled':''}>Regalar</button>`:''}</div></div>`).join('')}</div>

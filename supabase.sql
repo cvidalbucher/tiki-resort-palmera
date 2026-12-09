@@ -69,3 +69,6 @@ grant usage on all sequences in schema public to authenticated;
 
 -- 6) Avatar del jugador
 alter table public.profiles add column if not exists av text not null default 'tiki';
+
+-- 7) Nombre propio de la isla
+alter table public.profiles add column if not exists iname text;
