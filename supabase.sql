@@ -72,3 +72,6 @@ alter table public.profiles add column if not exists av text not null default 't
 
 -- 7) Nombre propio de la isla
 alter table public.profiles add column if not exists iname text;
+
+-- 8) Todas las islas del jugador (para las visitas)
+alter table public.profiles add column if not exists isls jsonb;

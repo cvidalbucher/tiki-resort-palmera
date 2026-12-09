@@ -79,7 +79,8 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
   <canvas id="cv"></canvas>
   <div class="mis" id="mis"></div>
   <div class="wants" id="wants"></div>
-  <div class="mapbtns"><button class="hb" id="zin" aria-label="Acercar" title="Acercar">+</button><button class="hb" id="zout" aria-label="Alejar" title="Alejar">−</button><button class="hb" id="musBtn" aria-label="Música" title="Música" aria-expanded="false"></button><div class="volpop" id="volPop"><b>Música</b><input type="range" id="volR" min="0" max="100" step="1" aria-label="Volumen de la música"><span id="volT">35%</span></div></div>
+  <div class="mapbtns"><button class="hb" id="zin" aria-label="Acercar" title="Acercar">+</button><button class="hb" id="zout" aria-label="Alejar" title="Alejar">−</button><button class="hb wkb" id="gardBtn" title="Jardinero: recoge la fruta por ti" aria-label="Jardinero"><i></i><span>Jardinero</span></button><button class="hb wkb" id="trashBtn" title="Barrendero: recoge la basura por ti" aria-label="Barrendero"><i></i><span>Barrendero</span></button><button class="hb" id="musBtn" aria-label="Música" title="Música" aria-expanded="false"></button><div class="volpop" id="volPop"><b>Música</b><input type="range" id="volR" min="0" max="100" step="1" aria-label="Volumen de la música"><span id="volT">35%</span></div></div>
+  <div class="corner bc"><button class="islbtn" id="islBtn" aria-label="Mis islas"><img src="ui/n_islands.webp" alt=""><span>Mis islas <b id="islCnt"></b></span></button></div>
   <div class="corner bl"><button class="sq lbl big" id="shopBtn" aria-label="Tienda"><span>Tienda</span></button><button class="sq lbl" id="giftBtn" aria-label="Regalos"><span>Regalos</span></button></div>
   <div class="corner br"><button class="sq lbl" id="helpBtn" title="Ayuda" aria-label="Ayuda"><span>Ayuda</span></button><button class="sq lbl big" id="friendsBtn"><span>Entrar</span></button></div>
   <div class="toasts" id="toasts"></div>
@@ -361,6 +362,91 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 #islNameT{max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pen{flex:none;width:24px;height:24px;border-radius:50%;background:#fff4dc url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 17.5V20h2.5L17 9.5 14.5 7z' fill='%23ffd23f' stroke='%233b200d' stroke-width='1.6' stroke-linejoin='round'/%3E%3Cpath d='M14.5 7 17 4.5 19.5 7 17 9.5z' fill='%23ff8a7a' stroke='%233b200d' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat;border:2px solid #3b200d;box-shadow:0 2px 0 rgba(0,0,0,.3)}
 @media(max-width:700px){#islNameT{max-width:140px}.pen{width:20px;height:20px;background-size:13px}}
+
+#gardBtn,#trashBtn{position:relative;width:58px;height:58px;border:3px solid #b5762f;border-radius:50%;padding:0;background:#fbeccb url(ui/gd_portrait.webp) center 18%/118% no-repeat;box-shadow:0 0 0 2px #3b200d,0 3px 0 rgba(0,0,0,.3);font-size:0;border-image:none}
+#gardBtn span,#trashBtn span{position:absolute;left:50%;bottom:-16px;transform:translateX(-50%);font:400 13px "Lilita One";color:#fff4dc;text-shadow:var(--txt-ol);white-space:nowrap}
+#gardBtn i,#trashBtn i{display:none;position:absolute;right:-12px;top:-10px;width:30px;height:33px;background:url(ui/gd_hour.webp) center/contain no-repeat}
+#gardBtn.on i,#trashBtn.on i{display:block}#gardBtn.on,#trashBtn.on{border-color:#5fae2e;box-shadow:0 0 0 2px #2c6410,0 0 10px #8ef27a}
+.mapbtns{gap:14px}
+#trashBtn{background-image:url(ui/bs_portrait.webp);background-position:center 20%}
+
+.corner.bc{left:50%;transform:translateX(-50%);bottom:8px}
+.islbtn{position:relative;display:grid;justify-items:center;background:none;border:0;padding:0;cursor:pointer;filter:drop-shadow(0 4px 3px rgba(0,0,0,.35))}
+.islbtn img{width:128px;height:auto;display:block}
+.islbtn span{margin-top:-14px;padding:2px 12px;border-radius:12px;background:linear-gradient(#d39552,#93592a);border:2px solid #3b200d;font:400 15px "Lilita One";color:#fff4dc;text-shadow:var(--txt-ol);white-space:nowrap}
+.islbtn span b{font-weight:400;color:#ffe27a}
+.islbtn:hover{filter:drop-shadow(0 4px 3px rgba(0,0,0,.35)) brightness(1.08)}.islbtn:active{transform:translateY(2px)}
+@media(max-width:600px){.islbtn img{width:92px}.islbtn span{font-size:13px}}
+
+.jzl{display:grid;gap:8px;max-height:58vh;overflow:auto;text-align:left;padding:2px}
+.jzr{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:10px;align-items:center;background:linear-gradient(#fffaf0,#fbecc8);border:3px solid #d9a24a;border-radius:14px;padding:8px 10px;box-shadow:0 3px 0 #b07c2e}
+.jzr.kn{border-color:#5fae2e;box-shadow:0 3px 0 #2c6410}
+.jzt b{display:block;font:400 17px "Lilita One";color:#7a3b1c}.jzt small{font-weight:700;color:#8a5a2b;font-size:12.5px}
+.jza{display:grid;justify-items:end;gap:4px;text-align:right}.jza small{font-weight:700;color:#7a3b1c;font-size:12px}
+.jzok{font:400 15px "Lilita One";color:#3f9a1c}.jzlk{font-weight:800;color:#8a5a2b;font-size:13px}
+.jzbar{width:150px;height:12px;border-radius:6px;background:#4a2a12;border:2px solid #f3d9a6;overflow:hidden}.jzbar i{display:block;height:100%;background:linear-gradient(#a6ec6a,#4caf2a)}
+.jzg{position:relative;width:50px;height:56px;display:block}.jzg i{position:absolute;left:9px;bottom:2px;width:30px;height:40px;border-radius:4px 4px 10px 10px;border:3px solid #3b200d;box-shadow:inset 4px 0 0 rgba(255,255,255,.45)}
+.jzg img,.jzg b{position:absolute;right:-4px;top:-2px;width:26px;height:26px;font-size:20px;line-height:26px}
+@media(max-width:520px){.jzr{grid-template-columns:44px 1fr}.jza{grid-column:1/-1;justify-items:stretch;text-align:left}.jzbar{width:100%}}
+
+.jzim{width:50px;height:56px;object-fit:contain;filter:drop-shadow(0 2px 1px rgba(0,0,0,.25))}
+.jzok{display:flex;align-items:center;gap:4px}.jzok img{width:28px;height:28px}
+.jzt2{display:inline-flex;align-items:center;gap:3px;flex-wrap:wrap;justify-content:flex-end}.jzt2 img{width:16px;height:16px;object-fit:contain}
+.jzgo{display:inline-flex;align-items:center;gap:4px}.jzgo img{width:22px;height:26px;object-fit:contain;margin-left:-4px}
+.jzhd{display:grid;grid-template-columns:56px 1fr auto;gap:10px;align-items:center;text-align:left;margin:0 0 10px}.jzhd img{width:56px}.jzhd p{margin:0;font-weight:800;font-size:14px}
+.jzfr{display:flex;align-items:center;gap:4px;font:400 20px "Lilita One";color:#7a3b1c}.jzfr img{width:44px!important}
+
+.card .misx{position:absolute;left:-8px;top:-12px;width:30px;height:30px;z-index:2;filter:drop-shadow(0 2px 1px rgba(0,0,0,.35));animation:bob 1.1s ease-in-out infinite}
+.tab{position:relative}.shop .tabs{padding-top:12px;margin-top:-64px}.tab .misx.t{position:absolute;right:-8px;top:-12px;width:22px;height:22px;animation:bob 1.1s ease-in-out infinite;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
+#shopBtn.hasmis::after{content:"";position:absolute;right:-4px;top:-10px;width:26px;height:26px;background:url(ui/i_excl.webp) center/contain no-repeat;animation:bob 1.1s ease-in-out infinite;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
+
+.vtabs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:-4px 0 8px}
+.vtab{border:2px solid #b5762f;background:#fff6dc;color:#7a3b1c;border-radius:10px;padding:4px 10px;font:400 14px "Lilita One";box-shadow:0 2px 0 #8a5a2b;cursor:pointer}
+.vtab.on{background:linear-gradient(#9bd85a,#5fae2e);color:#fff;border-color:#2c6410;box-shadow:0 2px 0 #2c6410;text-shadow:0 1px 0 #2c6410}
+.vtab i{font-style:normal;font-size:12px}
+
+.mhead{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;margin:0 0 8px;font:400 16px "Lilita One";color:#7a3b1c}
+.mbar{height:14px;border-radius:8px;background:#4a2a12;border:2px solid #f3d9a6;overflow:hidden}.mbar i{display:block;height:100%;background:linear-gradient(#a6ec6a,#4caf2a)}
+.mdone{background:#fff1c4;border:2px solid #e2b64e;border-radius:12px;padding:8px;font-weight:800;color:#7a3b1c;margin-bottom:8px}
+.mlist{max-height:56vh;overflow:auto;text-align:left;padding:2px}
+.msec{margin:10px 2px 6px;font:400 15px "Lilita One";color:#8a5a2b;text-transform:uppercase;letter-spacing:.5px}
+.mrow{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 10px;margin-bottom:6px;border-radius:12px;background:linear-gradient(#fffaf0,#fbecc8);border:3px solid #d9a24a;box-shadow:0 2px 0 #b07c2e}
+.mrow.now{border-color:#5fae2e;box-shadow:0 0 0 3px rgba(95,174,46,.35),0 2px 0 #2c6410;background:linear-gradient(#fbffe9,#eaf7c8)}
+.mrow.done{opacity:.8}.mrow.todo{background:#efe2c2;border-color:#c9ad78;box-shadow:none;color:#7a5a32}
+.mrow .mgo{grid-column:1/-1;justify-self:end;font-size:14px}
+.mst{display:grid;place-items:center;font-size:20px}.mst img{width:32px;height:32px}.mst b{width:28px;height:28px;border-radius:50%;background:#ffd23f;border:2px solid #3b200d;display:grid;place-items:center;font:400 18px "Lilita One";color:#7a3b1c}
+.mtx b{display:block;font-weight:800;color:#5a3a1a;font-size:14.5px;line-height:1.25}.mtx small{font-weight:700;color:#3f9a1c;font-size:12px}.mrow.done .mtx small{color:#8a5a2b}
+.mrw{display:flex;align-items:center;gap:3px;font:400 14px "Lilita One";color:#7a3b1c;white-space:nowrap}.mrw .coin,.mrw .shell{width:18px;height:18px;margin-left:4px}
+
+
+/* menú misiones con piezas */
+.vtab{border:0;border-style:solid;border-width:8px 14px 8px 14px;border-image:url(ui/mm_tab.webp) 26 44 26 44 fill stretch;background:none;box-shadow:none;color:#5a2e10;padding:2px 12px;text-shadow:0 1px 0 #ffe2a8}
+.vtab.on{border-image-source:url(ui/mm_tab_on.webp);background:none;box-shadow:none;color:#3a1c08;text-shadow:0 1px 0 #ffe2a8;border-color:transparent}
+.mhead{grid-template-columns:auto auto 1fr auto}
+.mhead .mico{width:44px;height:auto}
+.mbar{height:38px;border:0;border-radius:0;background:url(ui/mm_bar.webp) center/100% 100% no-repeat;position:relative;overflow:visible}
+.mbar i{position:absolute;left:17%;top:28%;bottom:30%;height:auto;max-width:66%;border-radius:6px;background:linear-gradient(#b8f27a,#4caf2a);box-shadow:inset 0 -2px 0 rgba(0,0,0,.18)}
+.mdone{display:flex;align-items:center;gap:8px;justify-content:center}.mdone img{width:46px}
+.mrow{border-radius:0;box-shadow:none;background:none;border-style:solid;border-color:transparent;border-width:16px 24px 10px 52px;border-image:url(ui/mm_row_done.webp) 50 120 27 168 fill stretch;border-right-width:40px;padding:2px 4px;margin-bottom:4px}
+.mrow.now{border-image:url(ui/mm_row_now.webp) 52 90 32 168 fill stretch;box-shadow:none;background:none;border-color:transparent}
+.mrow.done{opacity:1}
+.mrow.todo{border-image:url(ui/mm_tab_off.webp) 24 46 24 18 fill stretch;border-width:9px 26px 9px 10px;background:none;box-shadow:none;padding:4px 8px}
+.mrow.todo .mtx b{color:#fff;text-shadow:0 1px 2px #2a2018}.mrow.todo .mrw{color:#fff;text-shadow:0 1px 2px #2a2018}.mrow.todo .mst img{width:28px}
+.mst img{width:34px;height:auto}
+
+#clouds{position:fixed;inset:0;z-index:60;pointer-events:all;overflow:hidden}
+#clouds .cwash{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,#fff 40%,#eaf6ff);opacity:0;transition:opacity .45s ease .45s}
+#clouds.in .cwash{opacity:1}
+#clouds.out .cwash{opacity:0;transition:opacity .5s ease}
+#clouds .cl{position:absolute;filter:drop-shadow(0 6px 10px rgba(80,140,180,.25));transition:transform .9s cubic-bezier(.3,.8,.3,1) var(--d)}
+#clouds .cl{height:auto;user-select:none}
+#clouds .fly{position:absolute;top:42%;left:0;width:min(220px,30vw);transform:translateX(-40vw);opacity:0}
+#clouds.in .fly{animation:fly 1.6s ease-in-out .55s forwards}
+@keyframes fly{0%{transform:translate(-30vw,20px) rotate(-4deg);opacity:1}50%{transform:translate(40vw,-18px) rotate(3deg);opacity:1}100%{transform:translate(110vw,8px) rotate(-3deg);opacity:1}}
+#clouds .cl.l{left:-10%;transform:translateX(-120%)}#clouds .cl.r{right:-10%;transform:translateX(120%)}
+#clouds.in .cl.l{transform:translateX(55%)}#clouds.in .cl.r{transform:translateX(-55%)}
+#clouds.out .cl.l{transform:translateX(-130%)}#clouds.out .cl.r{transform:translateX(130%)}
+@media (prefers-reduced-motion:reduce){#clouds .cl,#clouds .fly{display:none}}
 </style>
 <script>
 {
@@ -397,6 +483,7 @@ const IT={
  hotel:{n:'Torre tiki',cost:350,lvl:4,cap:8,app:6,sz:1,h:96,c:'aloj'},
  stage:{n:'Escenario luau',cost:450,lvl:5,inc:22,app:10,sz:2,h:46,c:'fiesta'},
  temple:{n:'Templo tiki',cost:600,lvl:5,inc:18,app:14,sz:2,h:84,c:'compras'},
+ juice:{n:'Puesto de zumos',cost:180,lvl:3,inc:9,app:4,sz:1,h:50,c:'comida',note:'Investiga recetas de zumo para ganar más'},
  umbrella:{n:'Sombrilla y tumbonas',cost:500,lvl:16,inc:14,app:8,sz:1,h:50,c:'relax',zone:'beach'},
  shower:{n:'Ducha de bambú',cost:450,lvl:16,inc:12,app:7,sz:1,h:60,c:'relax',zone:'beach'},
  bonfire:{n:'Hoguera de playa',cost:600,lvl:16,inc:16,app:9,sz:1,h:30,c:'fiesta',zone:'beach'},
@@ -413,17 +500,26 @@ const IT={
  slide:{n:'Plataforma con tobogán',cost:2800,lvl:16,inc:42,app:18,sz:2,h:70,c:'fiesta',zone:'water'},
  wbunga:{n:'Bungalow sobre el agua',cost:3000,lvl:16,cap:12,app:16,sz:2,h:70,c:'aloj',zone:'water'}
 };
-const DESC={umbrella:'Sombra, tumbonas y el ruido de las olas.',shower:'Agua dulce para quitarse la arena.',bonfire:'Cuentos y malvaviscos al anochecer.',beachbar:'Cócteles con los pies en la arena.',surf:'Tablas para coger las mejores olas.',massage:'Masajes junto al mar. Relax total.',lifeguard:'Vigila la playa y da mucho ambiente.',volley:'Partidos en la arena para los fiesteros.',flamingo:'Un flamenco hinchable flotando en la laguna.',donut:'Un donut gigante para flotar al sol.',kayak:'Paseos por la laguna entre corales.',wbar:'Un bar en medio del agua. ¡Se llega nadando!',glassboat:'Mira los corales sin mojarte.',slide:'Toboganes y chapuzones en la laguna.',wbunga:'Dormir sobre el agua turquesa. Lujo total.',hut:'Cabaña de playa para turistas felices.',fruit:'Zumos y fruta fresca. Les encanta a los que vienen a comer.',bar:'Cócteles al atardecer. Ideal para los fiesteros.',palm:'Sombra y ambiente tropical.',ftree:'Naranjas recién cogidas del árbol.',banana:'Racimos de plátanos para los turistas.',coco:'Cocos frescos para los cócteles.',banpalm:'Una palmera cargada de plátanos.',mango:'Mangos dulces y mucha sombra.',torch:'Ilumina tu isla por la noche.',hammock:'Siesta asegurada para los que buscan relax.',hammock2:'Una red fresquita para echarse la siesta.',lounger:'Cojines mullidos y un coco bien frío.',lounger2:'Sol, zumo de naranja y cero prisas.',ice:'Helados de coco y mango.',castle:'Una obra maestra de arena.',food:'Barbacoa con brasas a fuego lento.',souv:'Recuerdos para llevarse a casa.',totem:'Dicen que trae buena suerte.',totem2:'Protege la isla de los malos espíritus.',totem3:'Transmite calma a todos los turistas.',fount:'Agua fresca y mucho estilo.',fount2:'Una cascada entre rocas y flores.',pool:'La estrella del relax del resort.',bunga:'Bungalow sobre pilotes con vistas.',heli:'Llegan turistas en helicóptero.',hotel:'Torre de tres plantas: muchas camas.',stage:'¡Noches de luau con baile!',temple:'Templo misterioso lleno de tesoros.'};
-const UPN={castle:['Castillo de arena','Fortaleza de arena','Palacio de arena'],hut:['Cabaña tiki','Cabaña del surfista','Cabaña del capitán','Casa de la playa','Villa tiki','Villa de la cascada'],bar:['Chiringuito','Bar tiki','Beach club tiki'],fruit:['Puesto de frutas','Frutería tropical','Mercado de frutas','Gran mercado tropical'],food:['Barbacoa','Barbacoa luau','Asador tiki','Gran banquete luau'],ice:['Heladería','Heladería tropical','Palacio del helado'],souv:['Souvenirs','Tienda de recuerdos','Bazar de la isla','Gran bazar tiki'],pool:['Piscina','Piscina con cascada','Laguna termal'],stage:['Escenario luau','Teatro luau','Gran festival luau'],bunga:['Bungalow','Bungalow con porche','Bungalow familiar','Bungalow de lujo','Bungalow de dos plantas','Gran villa bungalow'],hotel:['Torre tiki','Torre del vigía','Gran torre tiki','Torre del gran jefe'],temple:['Templo tiki','Templo dorado','Santuario del volcán'],heli:['Helipuerto','Helipuerto VIP','Aeródromo tiki']};
+const DESC={juice:'Zumos recién exprimidos. Dentro puedes investigar recetas nuevas.',umbrella:'Sombra, tumbonas y el ruido de las olas.',shower:'Agua dulce para quitarse la arena.',bonfire:'Cuentos y malvaviscos al anochecer.',beachbar:'Cócteles con los pies en la arena.',surf:'Tablas para coger las mejores olas.',massage:'Masajes junto al mar. Relax total.',lifeguard:'Vigila la playa y da mucho ambiente.',volley:'Partidos en la arena para los fiesteros.',flamingo:'Un flamenco hinchable flotando en la laguna.',donut:'Un donut gigante para flotar al sol.',kayak:'Paseos por la laguna entre corales.',wbar:'Un bar en medio del agua. ¡Se llega nadando!',glassboat:'Mira los corales sin mojarte.',slide:'Toboganes y chapuzones en la laguna.',wbunga:'Dormir sobre el agua turquesa. Lujo total.',hut:'Cabaña de playa para turistas felices.',fruit:'Zumos y fruta fresca. Les encanta a los que vienen a comer.',bar:'Cócteles al atardecer. Ideal para los fiesteros.',palm:'Sombra y ambiente tropical.',ftree:'Naranjas recién cogidas del árbol.',banana:'Racimos de plátanos para los turistas.',coco:'Cocos frescos para los cócteles.',banpalm:'Una palmera cargada de plátanos.',mango:'Mangos dulces y mucha sombra.',torch:'Ilumina tu isla por la noche.',hammock:'Siesta asegurada para los que buscan relax.',hammock2:'Una red fresquita para echarse la siesta.',lounger:'Cojines mullidos y un coco bien frío.',lounger2:'Sol, zumo de naranja y cero prisas.',ice:'Helados de coco y mango.',castle:'Una obra maestra de arena.',food:'Barbacoa con brasas a fuego lento.',souv:'Recuerdos para llevarse a casa.',totem:'Dicen que trae buena suerte.',totem2:'Protege la isla de los malos espíritus.',totem3:'Transmite calma a todos los turistas.',fount:'Agua fresca y mucho estilo.',fount2:'Una cascada entre rocas y flores.',pool:'La estrella del relax del resort.',bunga:'Bungalow sobre pilotes con vistas.',heli:'Llegan turistas en helicóptero.',hotel:'Torre de tres plantas: muchas camas.',stage:'¡Noches de luau con baile!',temple:'Templo misterioso lleno de tesoros.'};
+const UPN={juice:['Puesto de zumos','Zumería tropical','Gran bar de zumos'],castle:['Castillo de arena','Fortaleza de arena','Palacio de arena'],hut:['Cabaña tiki','Cabaña del surfista','Cabaña del capitán','Casa de la playa','Villa tiki','Villa de la cascada'],bar:['Chiringuito','Bar tiki','Beach club tiki'],fruit:['Puesto de frutas','Frutería tropical','Mercado de frutas','Gran mercado tropical'],food:['Barbacoa','Barbacoa luau','Asador tiki','Gran banquete luau'],ice:['Heladería','Heladería tropical','Palacio del helado'],souv:['Souvenirs','Tienda de recuerdos','Bazar de la isla','Gran bazar tiki'],pool:['Piscina','Piscina con cascada','Laguna termal'],stage:['Escenario luau','Teatro luau','Gran festival luau'],bunga:['Bungalow','Bungalow con porche','Bungalow familiar','Bungalow de lujo','Bungalow de dos plantas','Gran villa bungalow'],hotel:['Torre tiki','Torre del vigía','Gran torre tiki','Torre del gran jefe'],temple:['Templo tiki','Templo dorado','Santuario del volcán'],heli:['Helipuerto','Helipuerto VIP','Aeródromo tiki']};
 const MUL=[1,1.6,2.4,3.2,4.2,5.5],CMUL=[1,1.5,2,2.5,3,4],SC=[1,1.14,1.28,1.36,1.44,1.52];
-const SPRDEF={umbrella:[92],shower:[70],bonfire:[84],beachbar:[96],surf:[88],massage:[96],lifeguard:[78],volley:[176],flamingo:[58],donut:[58],kayak:[180],wbar:[186],glassboat:[176],slide:[184],wbunga:[184],hut:[76,86,95,96,97,100],bunga:[88,94,104,98,102,108],hotel:[64,72,72,80],fruit:[72,80,86,88],food:[72,80,86,88],souv:[70,78,86,90],ice:[70,80,88],ftree:[60],banana:[58],mango:[62],palm:[58],coco:[62],banpalm:[60],bar:[76,88,96],totem:[44],totem2:[46],totem3:[46],hammock:[82],hammock2:[82],lounger:[72],lounger2:[72],stage:[160,176,184],fount:[64],fount2:[70],temple:[140,160,180],pool:[160,184,196],castle:[62,72,80],heli:[168,186,196]},SPR={};
+const SPRDEF={juice:[84,100,124],umbrella:[92],shower:[70],bonfire:[84],beachbar:[96],surf:[88],massage:[96],lifeguard:[78],volley:[176],flamingo:[58],donut:[58],kayak:[180],wbar:[186],glassboat:[176],slide:[184],wbunga:[184],hut:[76,86,95,96,97,100],bunga:[88,94,104,98,102,108],hotel:[64,72,72,80],fruit:[72,80,86,88],food:[72,80,86,88],souv:[70,78,86,90],ice:[70,80,88],ftree:[60],banana:[58],mango:[62],palm:[58],coco:[62],banpalm:[60],bar:[76,88,96],totem:[44],totem2:[46],totem3:[46],hammock:[82],hammock2:[82],lounger:[72],lounger2:[72],stage:[160,176,184],fount:[64],fount2:[70],temple:[140,160,180],pool:[160,184,196],castle:[62,72,80],heli:[168,186,196]},SPR={};
 for(const id in SPRDEF)SPRDEF[id].forEach((w,u)=>{const im=new Image();im.onload=()=>{SPR[id+u]=im;if(typeof buildShop==='function')buildShop()};im.src=`sprites/${id}_${u}.webp`});
 const sprOf=(id,u)=>SPR[id+u]||null,maxU=b=>UPN[b.id]?UPN[b.id].length:1;
 function sprH(id,u){const im=sprOf(id,u);return im?SPRDEF[id][u]*im.height/im.width:0}
 function drawSpr(c,id,u,x,y,flip){const im=sprOf(id,u);if(!im)return false;const w=SPRDEF[id][u],h=w*im.height/im.width,z=IT[id].sz;c.save();c.translate(x,y+TH/2*z+4);if(flip)c.scale(-1,1);c.drawImage(im,-w/2,-h,w,h);c.restore();return true}
 const hgt=b=>{const h=sprH(b.id,bu(b));return h?h-14:IT[b.id].h*SC[bu(b)]*PS};
 const bu=b=>b.u||0,bname=b=>{const n=UPN[b.id];return n?n[bu(b)]:IT[b.id].n};
-const incOf=b=>(IT[b.id].inc||0)*MUL[bu(b)]*(PERK.inc||1),busy=b=>b.ut&&b.ut>Date.now();
+const incOf=b=>(IT[b.id].inc||0)*MUL[bu(b)]*(PERK.inc||1)*(b.id==='juice'?1+jzBonus():1),busy=b=>b.ut&&b.ut>Date.now();
+const JZ=[
+ {id:'naranja',n:'Zumo de naranja',col:'#ff9f1c',fr:'orange',b:0,t:0,need:0,cost:{}},
+ {id:'platano',n:'Batido de plátano',col:'#ffd84a',fr:'banana',b:.15,t:120,need:1,cost:{f:15,c:150}},
+ {id:'mango',n:'Zumo de mango',col:'#ffb347',fr:'mango',b:.3,t:300,need:2,cost:{f:25,c:300}},
+ {id:'coco',n:'Agua de coco',col:'#e9f5e1',fr:'coco',b:.45,t:600,need:2,cost:{f:35,c:500}},
+ {id:'pina',n:'Piña colada sin alcohol',col:'#fff0a8',fr:'pina',b:.65,t:1200,need:3,cost:{f:50,c:800,sh:3}},
+ {id:'arcoiris',n:'Zumo arcoíris',col:'linear-gradient(#ff5a5f,#ffd23f,#6cc644,#3aa6d6)',fr:'arco',b:1,t:2400,need:3,cost:{f:80,c:1500,sh:8}}];
+const jzS=()=>{S.jz=S.jz||{k:['naranja'],r:null};return S.jz};
+const jzBonus=()=>{const z=jzS();let m=0;for(const j of JZ)if(z.k.includes(j.id))m=Math.max(m,j.b);return m};
 const CHARMS=[{id:'happy',n:'Amuleto de felicidad',cost:8,txt:'Todos los turistas felices'},{id:'pine',n:'Piña de oro',cost:12,txt:'Monedas x2 durante 90 s'}];
 const EXP=[{cost:400,lvl:2},{cost:1000,lvl:3},{cost:2200,lvl:5}];
 const SHIRTS=['#ff5a5f','#ffd166','#06d6a0','#118ab2','#f78c6b','#c77dff','#ffffff'],SKIN=['#f1c27d','#e0ac69','#c68642','#8d5524','#ffdbac'];
@@ -438,7 +534,7 @@ for(let y=0;y<N;y++)for(let x=0;x<N;x++){const d=Math.hypot(x+.5-C,y+.5-C)+Math.
 const VOL={x:5,y:5};for(let i=0;i<3;i++)for(let j=0;j<3;j++)T[(VOL.y+j)*N+VOL.x+i]=3;
 const land=(x,y)=>x>=0&&y>=0&&x<N&&y<N&&T[y*N+x]>0;
 let dock={x:0,y:11};for(let x=0;x<N;x++)if(land(x,11))dock.x=x;
-const ISLANDS=[{"name": "Isla de las Cascadas Gemelas", "vol": "Volcán de la Fortuna", "perk": "Todas tus atracciones dan un 25 % más de monedas.", "p": {"inc": 1.25}, "src": "sprites/isla_v1.webp", "k": 0.85, "cx": 754, "cy": 511, "w": 1536, "h": 1024, "T": "0000000000000000000000000000000400000000000000044444444444000000000000444444444444000000000044444244444444000000044444422422244440000000444442222222444000000444222222222244444000042222222222224444440044442222222222244444004444422222222244444400444442222222224444440004442222222222444444000444222222222244444400004422222222244444440000442222222224444400000044442222222444440000000444442444444444000000004444444444444000000000444444444444400000000000444444444000000000000000000400000000", "sand": [[1023, 815], [1318, 675], [1198, 755], [797, 848], [1127, 788], [943, 822], [1185, 694], [994, 726], [1103, 696], [222, 733], [1054, 765], [94, 549], [631, 878], [1246, 726], [1391, 663], [870, 836], [1092, 740], [540, 859], [901, 802], [1255, 670], [177, 611], [410, 790], [1320, 723], [1403, 727], [1040, 721], [990, 773], [1152, 749], [688, 897], [754, 871], [587, 857], [1070, 808], [985, 847], [138, 579], [1358, 698], [298, 774], [472, 865]], "spawn": {"x": 16, "y": 9}, "crater": [867, 74], "boat": [1240, 880]}, {"name": "Isla Humeante", "vol": "Volcán Dormido", "perk": "Tus turistas pierden la felicidad el doble de despacio.", "p": {"decay": 0.5}, "src": "sprites/isla_v2.webp", "k": 0.85, "cx": 804, "cy": 523, "w": 1536, "h": 1024, "T": "0000000000000000000000000000000000000000000000004404444004000000000000444444444444000000000044444444442440000000044442222222444400000000444222222224444000000444422222222244440000044442222222224444000004444222222222444440000444222222222224444000044442222222222444400004442222222222244440000444222222222244444000002222222222224444400004422222222224444440000044244442444444440000004444444444444440000000044444444444440000000000444444444400000000000000000044440000000000000000000000000000", "sand": [[1419, 610], [1234, 801], [1275, 722], [360, 742], [1046, 832], [1324, 699], [1154, 821], [768, 862], [1366, 648], [1098, 827], [863, 839], [981, 841], [1430, 529], [283, 690], [934, 829], [1454, 461], [648, 843], [1179, 783], [1281, 673], [1402, 567], [422, 778], [1367, 720], [328, 707], [715, 848], [445, 828], [1117, 786], [572, 859], [1469, 504], [819, 855], [1263, 766], [1229, 715]], "spawn": {"x": 15, "y": 14}, "crater": [881, 86], "boat": [1075, 895]}, {"name": "Isla del Río de Lava", "vol": "Volcán de Fuego", "perk": "Entra en erupción cada 3 minutos y llena la playa de conchas.", "p": {"fire": 1}, "src": "sprites/isla_v3.webp", "k": 0.85, "cx": 788, "cy": 559, "w": 1536, "h": 1024, "T": "0000000000000000000000000444440000000000000000044444444440000000000004444444444444000000000444444444444444000000044444442222244440000004444422222222444400004444222222222244440000044222222222224444400004422222222222444440004442222222222244444004444422222222224444400044442222222224444440004444422222222444444400444422222222244444400004442222222224444400000044244442222444440000004444444224444444000000044444444444440000000000444444444444000000000000444444444000000000000000044400000000", "sand": [[191, 760], [676, 913], [1236, 756], [1063, 826], [1096, 778], [302, 835], [533, 940], [1336, 678], [620, 905], [788, 911], [973, 855], [1142, 751], [1308, 722], [924, 857], [862, 861], [1143, 799], [477, 919], [1396, 656], [591, 940], [347, 884], [1189, 742], [995, 803], [182, 710], [411, 901], [1283, 760], [733, 921], [1454, 504], [838, 902], [346, 825], [1470, 636], [567, 892], [1224, 879], [257, 830], [522, 894]], "spawn": {"x": 15, "y": 11}, "crater": [908, 91], "boat": [1212, 885]}, {"name": "Isla de la Gran Playa", "vol": "Volcán Sagrado", "perk": "Los amuletos cuestan la mitad y ganas un 25 % más de experiencia.", "p": {"sacred": 1}, "src": "sprites/isla_v4.webp", "k": 0.85, "cx": 796, "cy": 520, "w": 1536, "h": 1024, "T": "0000000000000000000000000000000400000000000000400444444440000000000044444444444444000000004444444444444440000000444442222222244400000044444222222222444000004444222222222244440000442222222222224444400044222222222222444444044422222222222224444404444422222222222444440044444222222222244444004444222222222244444400444422222222224444440004442222222222444444000444444442222244444400004444444222444444400000044444444444444000000000444444444444000000000000444444444000000000000004444440000000", "sand": [[1427, 511], [1097, 859], [1293, 796], [1177, 729], [909, 810], [1093, 753], [1229, 748], [1351, 750], [983, 834], [1300, 725], [1174, 808], [1030, 771], [1436, 456], [230, 634], [1461, 667], [1242, 697], [1144, 842], [1100, 813], [601, 858], [649, 876], [548, 878], [1472, 500], [1360, 670], [1132, 779], [1223, 796], [121, 592], [985, 781], [760, 883], [1050, 831], [228, 702], [704, 886], [1430, 704], [1403, 563], [424, 844], [493, 866], [202, 750], [332, 803], [936, 852], [1391, 729], [938, 774]], "spawn": {"x": 16, "y": 12}, "crater": [758, 62], "boat": [1235, 925]}, {"name": "Isla de las Mesetas", "vol": "Volcán de la Meseta", "perk": "Isla grande con dos alturas: tus atracciones dan un 15 % más de monedas y los turistas pierden la felicidad más despacio.", "p": {"inc": 1.15, "decay": 0.75}, "src": "sprites/isla_v5.webp", "k": 1.15, "cx": 780, "cy": 555, "w": 1536, "h": 1024, "T": "4444222444044444400000442222244444004444000044222224444444000440004222254444444442444400444455544444222244444444455555444222225554444444555542222222245546044445542222222222454404442222222222222445560444222222222222224456044422222222222224445604442222222222222444560442222222222222444654444222222222222244455444422222222222224465444444422222222222444444044442222222224444664004444222224444444466440044444444444444446444000444444444444666640000044444444646666640000000044444466664400000", "sand": [[1183, 736], [813, 885], [152, 672], [1073, 779], [1331, 728], [779, 858], [833, 844], [802, 851], [498, 819], [426, 768], [206, 714], [583, 856], [179, 585], [1097, 822], [480, 839], [726, 258], [597, 843], [1032, 782], [283, 773], [216, 721], [420, 798], [1444, 592], [1455, 555], [1444, 566], [653, 873], [311, 364], [330, 820], [268, 770], [479, 835], [1430, 587], [655, 868], [418, 771], [955, 840], [845, 858], [596, 878], [298, 774], [346, 808], [1098, 773], [1097, 770], [856, 847], [382, 789], [1463, 553], [900, 832], [776, 879], [1314, 719], [375, 761], [406, 791], [198, 730], [1115, 803], [502, 860], [478, 835], [985, 861], [1216, 762], [1031, 793], [1056, 787], [856, 859], [616, 861], [391, 824], [97, 612], [454, 854]], "spawn": {"x": 18, "y": 14}, "crater": [925, 40], "boat": [1255, 885], "tier": 2}, {"name": "Isla de las Terrazas", "vol": "Volcán de las Terrazas", "perk": "Isla de tres alturas con laguna: tus atracciones dan un 30 % más de monedas y los turistas pierden la felicidad más despacio.", "p": {"inc": 1.3, "decay": 0.75}, "src": "sprites/isla_v6.webp", "k": 1.3, "cx": 810, "cy": 560, "w": 1536, "h": 1024, "T": "4442255444555555540000422245554555555555440022224455545554455554402224444522424444555444224444222222444422244444444222222455422224444444222222255554222444444422222224555222244440442222244445522224464404222244444422222546444444444444422222555644404444444222222245664444444442222222224446444404442222222224446644400442222222222444664400042222222222244466400004222222222244446644404422222222224446664464622222222224444666444442222222224444666604444444444224444466600444444444444444466640", "sand": [[218, 514], [150, 611], [253, 573], [1182, 808], [1363, 734], [840, 909], [829, 892], [1029, 791], [1117, 771], [732, 877], [1239, 754], [844, 877], [1369, 471], [943, 871], [645, 895], [1276, 729], [309, 828], [670, 885], [269, 818], [488, 906], [1009, 853], [254, 812], [661, 863], [361, 832], [858, 851], [1215, 777], [990, 472], [1318, 444], [1129, 809], [1073, 838], [1229, 794], [367, 814], [328, 826], [887, 858], [1310, 732], [385, 867], [1323, 738], [808, 765], [1318, 762], [1189, 390], [1230, 738], [256, 797], [181, 737], [440, 717], [405, 854], [460, 854], [1003, 808], [748, 855], [887, 893], [1022, 866], [1335, 740], [950, 832], [1101, 823], [634, 909], [836, 858], [705, 919], [1160, 809], [822, 874], [1094, 806], [243, 809]], "spawn": {"x": 20, "y": 11}, "crater": [905, 70], "boat": [1310, 900], "tier": 3}, {"name": "Gran Atolón", "vol": "Volcán del Atolón", "perk": "La isla final: una gran laguna con playa. Tus atracciones dan un 40 % más de monedas y aquí puedes construir también sobre la arena.", "p": {"inc": 1.4, "decay": 0.7}, "src": "sprites/isla_v7.webp", "k": 1.2, "cx": 770, "cy": 520, "w": 1536, "h": 1024, "T": "4444444225554224440000444444224445222224440044444224444244445444404442224444455444554444222224444044556644422224454444440444066445425445544444440447666664504444444477777766666454406667777777777776665444667777777777777766244466777777777777776624446777777777777777664446677777777777777766444447777777777777776644444444777777777776664224444477777777776666422444667776777766666644255466666666666666660444556666666666666446004444666666666666644400444466666666664444000000000446444440000040", "sand": [[262, 639], [944, 796], [1159, 779], [321, 540], [1211, 718], [608, 801], [580, 760], [970, 810], [676, 792], [437, 392], [1048, 801], [680, 253], [1208, 758], [240, 654], [1204, 781], [389, 636], [1027, 603], [501, 759], [1190, 778], [826, 781], [1248, 760], [622, 731], [600, 818], [1210, 561], [436, 634], [879, 815], [1242, 562], [1109, 773], [440, 728], [414, 268], [849, 841], [1160, 389], [586, 571], [540, 796], [643, 361], [1230, 682], [906, 343], [343, 661], [1225, 759], [822, 797], [379, 727], [1133, 743], [635, 730], [1186, 790], [724, 750], [345, 544], [663, 716], [1140, 470], [630, 352], [305, 546], [1343, 765], [275, 623], [284, 653], [682, 842], [588, 747], [688, 811], [527, 682], [639, 741], [662, 769], [482, 726], [1049, 789], [507, 709], [1195, 776], [1189, 793], [1311, 735], [854, 793], [217, 635], [433, 702], [989, 851], [485, 337], [484, 668], [1234, 801], [775, 841], [965, 869], [319, 575], [1013, 873], [1437, 696], [460, 779], [334, 789], [1338, 787]], "spawn": {"x": 21, "y": 12}, "crater": [920, 55], "boat": [1373, 880], "tier": 4, "sandBuild": 1}];
+const ISLANDS=[{"name": "Isla de las Cascadas Gemelas", "vol": "Volcán de la Fortuna", "perk": "Todas tus atracciones dan un 25 % más de monedas.", "p": {"inc": 1.25}, "src": "sprites/isla_v1.webp", "k": 0.85, "cx": 754, "cy": 511, "w": 1536, "h": 1024, "T": "0000000000000000000000000000000400000000000000044444444444000000000000444444444444000000000044444244444444000000044444422422244440000000444442222222444000000444222222222244444000042222222222224444440044442222222222244444004444422222222244444400444442222222224444440004442222222222444444000444222222222244444400004422222222244444440000442222222224444400000044442222222444440000000444442444444444000000004444444444444000000000444444444444400000000000444444444000000000000000000400000000", "sand": [[1023, 815], [1318, 675], [1198, 755], [797, 848], [1127, 788], [943, 822], [1185, 694], [994, 726], [1103, 696], [222, 733], [1054, 765], [94, 549], [631, 878], [1246, 726], [1391, 663], [870, 836], [1092, 740], [540, 859], [901, 802], [1255, 670], [177, 611], [410, 790], [1320, 723], [1403, 727], [1040, 721], [990, 773], [1152, 749], [688, 897], [754, 871], [587, 857], [1070, 808], [985, 847], [138, 579], [1358, 698], [298, 774], [472, 865]], "spawn": {"x": 16, "y": 9}, "crater": [867, 74], "boat": [1240, 880]}, {"name": "Isla Humeante", "vol": "Volcán Dormido", "perk": "Tus turistas pierden la felicidad el doble de despacio.", "p": {"decay": 0.5}, "src": "sprites/isla_v2.webp", "k": 0.85, "cx": 804, "cy": 523, "w": 1536, "h": 1024, "T": "0000000000000000000000000000000000000000000000004404444004000000000000444444444444000000000044444444442440000000044442222222444400000000444222222224444000000444422222222244440000044442222222224444000004444222222222444440000444222222222224444000044442222222222444400004442222222222244440000444222222222244444000002222222222224444400004422222222224444440000044244442444444440000004444444444444440000000044444444444440000000000444444444400000000000000000044440000000000000000000000000000", "sand": [[1419, 610], [1234, 801], [1275, 722], [360, 742], [1046, 832], [1324, 699], [1154, 821], [768, 862], [1366, 648], [1098, 827], [863, 839], [981, 841], [1430, 529], [283, 690], [934, 829], [1454, 461], [648, 843], [1179, 783], [1281, 673], [1402, 567], [422, 778], [1367, 720], [328, 707], [715, 848], [445, 828], [1117, 786], [572, 859], [1469, 504], [819, 855], [1263, 766], [1229, 715]], "spawn": {"x": 15, "y": 14}, "crater": [881, 86], "boat": [1075, 895]}, {"name": "Isla del Río de Lava", "vol": "Volcán de Fuego", "perk": "Entra en erupción cada 3 minutos y llena la playa de conchas.", "p": {"fire": 1}, "src": "sprites/isla_v3.webp", "k": 0.85, "cx": 788, "cy": 559, "w": 1536, "h": 1024, "T": "0000000000000000000000000444440000000000000000044444444440000000000004444444444444000000000444444444444444000000044444442222244440000004444422222222444400004444222222222244440000044222222222224444400004422222222222444440004442222222222244444004444422222222224444400044442222222224444440004444422222222444444400444422222222244444400004442222222224444400000044244442222444440000004444444224444444000000044444444444440000000000444444444444000000000000444444444000000000000000044400000000", "sand": [[191, 760], [676, 913], [1236, 756], [1063, 826], [1096, 778], [302, 835], [533, 940], [1336, 678], [620, 905], [788, 911], [973, 855], [1142, 751], [1308, 722], [924, 857], [862, 861], [1143, 799], [477, 919], [1396, 656], [591, 940], [347, 884], [1189, 742], [995, 803], [182, 710], [411, 901], [1283, 760], [733, 921], [1454, 504], [838, 902], [346, 825], [1470, 636], [567, 892], [1224, 879], [257, 830], [522, 894]], "spawn": {"x": 15, "y": 11}, "crater": [908, 91], "boat": [1212, 885]}, {"name": "Isla de la Gran Playa", "vol": "Volcán Sagrado", "perk": "Los amuletos cuestan la mitad y ganas un 25 % más de experiencia.", "p": {"sacred": 1}, "src": "sprites/isla_v4.webp", "k": 0.85, "cx": 796, "cy": 520, "w": 1536, "h": 1024, "T": "0000000000000000000000000000000400000000000000400444444440000000000044444444444444000000004444444444444440000000444442222222244400000044444222222222444000004444222222222244440000442222222222224444400044222222222222444444044422222222222224444404444422222222222444440044444222222222244444004444222222222244444400444422222222224444440004442222222222444444000444444442222244444400004444444222444444400000044444444444444000000000444444444444000000000000444444444000000000000004444440000000", "sand": [[1427, 511], [1097, 859], [1293, 796], [1177, 729], [909, 810], [1093, 753], [1229, 748], [1351, 750], [983, 834], [1300, 725], [1174, 808], [1030, 771], [1436, 456], [230, 634], [1461, 667], [1242, 697], [1144, 842], [1100, 813], [601, 858], [649, 876], [548, 878], [1472, 500], [1360, 670], [1132, 779], [1223, 796], [121, 592], [985, 781], [760, 883], [1050, 831], [228, 702], [704, 886], [1430, 704], [1403, 563], [424, 844], [493, 866], [202, 750], [332, 803], [936, 852], [1391, 729], [938, 774]], "spawn": {"x": 16, "y": 12}, "crater": [758, 62], "boat": [1235, 925]}, {"name": "Isla de las Mesetas", "vol": "Volcán de la Meseta", "perk": "Isla grande con dos alturas: tus atracciones dan un 15 % más de monedas y los turistas pierden la felicidad más despacio.", "p": {"inc": 1.15, "decay": 0.75}, "src": "sprites/isla_v5.webp", "k": 1.15, "cx": 780, "cy": 555, "w": 1536, "h": 1024, "T": "4444222444044444400000442222244444004444000044222224444444000440004222254444444442444400444455544444222244444444455555444222225554444444555542222222245546044445542222222222454404442222222222222445560444222222222222224456044422222222222224445604442222222222222444560442222222222222444654444222222222222244455444422222222222224465444444422222222222444444044442222222224444664004444222224444444466440044444444444444446444000444444444444666640000044444444646666640000000044444466664400000", "sand": [[1183, 736], [813, 885], [152, 672], [1073, 779], [1331, 728], [779, 858], [833, 844], [802, 851], [498, 819], [426, 768], [206, 714], [583, 856], [179, 585], [1097, 822], [480, 839], [726, 258], [597, 843], [1032, 782], [283, 773], [216, 721], [420, 798], [1444, 592], [1455, 555], [1444, 566], [653, 873], [311, 364], [330, 820], [268, 770], [479, 835], [1430, 587], [655, 868], [418, 771], [955, 840], [845, 858], [596, 878], [298, 774], [346, 808], [1098, 773], [1097, 770], [856, 847], [382, 789], [1463, 553], [900, 832], [776, 879], [1314, 719], [375, 761], [406, 791], [198, 730], [1115, 803], [502, 860], [478, 835], [985, 861], [1216, 762], [1031, 793], [1056, 787], [856, 859], [616, 861], [391, 824], [97, 612], [454, 854]], "spawn": {"x": 18, "y": 14}, "crater": [925, 40], "boat": [1255, 885], "tier": 2}, {"name": "Isla de las Terrazas", "vol": "Volcán de las Terrazas", "perk": "Isla de tres alturas con laguna: tus atracciones dan un 30 % más de monedas y los turistas pierden la felicidad más despacio.", "p": {"inc": 1.3, "decay": 0.75}, "src": "sprites/isla_v6.webp", "k": 1.3, "cx": 810, "cy": 560, "w": 1536, "h": 1024, "T": "4442255444555555540000422245554555555555440022224455545554455554402224444522424444555444224444222222444422244444444222222455422224444444222222255554222444444422222224555222244440442222244445522224464404222244444422222546444444444444422222555644404444444222222245664444444442222222224446444404442222222224446644400442222222222444664400042222222222244466400004222222222244446644404422222222224446664464622222222224444666444442222222224444666604444444444224444466600444444444444444466640", "sand": [[218, 514], [150, 611], [253, 573], [1182, 808], [1363, 734], [840, 909], [829, 892], [1029, 791], [1117, 771], [732, 877], [1239, 754], [844, 877], [1369, 471], [943, 871], [645, 895], [1276, 729], [309, 828], [670, 885], [269, 818], [488, 906], [1009, 853], [254, 812], [661, 863], [361, 832], [858, 851], [1215, 777], [990, 472], [1318, 444], [1129, 809], [1073, 838], [1229, 794], [367, 814], [328, 826], [887, 858], [1310, 732], [385, 867], [1323, 738], [808, 765], [1318, 762], [1189, 390], [1230, 738], [256, 797], [181, 737], [440, 717], [405, 854], [460, 854], [1003, 808], [748, 855], [887, 893], [1022, 866], [1335, 740], [950, 832], [1101, 823], [634, 909], [836, 858], [705, 919], [1160, 809], [822, 874], [1094, 806], [243, 809]], "spawn": {"x": 20, "y": 11}, "crater": [905, 70], "boat": [1310, 900], "tier": 3}, {"name": "Gran Atolón", "vol": "Volcán del Atolón", "perk": "La isla final: una gran laguna con playa. Tus atracciones dan un 40 % más de monedas y aquí puedes construir también sobre la arena.", "p": {"inc": 1.4, "decay": 0.7}, "src": "sprites/isla_v7.webp", "k": 1.2, "cx": 770, "cy": 520, "w": 1536, "h": 1024, "T": "4444444225554224440000444444224445222224440044444224444244445444404442224444455444554444222224444044556644422224454444440444066445425445544444440447666664504444444477777766666454406667777777777776665444667777777777777766244466777777777777776624466777777777777777664446677777777777777766444467777777777777776644444444777777777776664224444677777777776666422446667776777766666644255666666666666666660444556666666666666446004444666666666666644400444666666666664444000000000466666640000040", "sand": [[262, 639], [944, 796], [1159, 779], [321, 540], [1211, 718], [608, 801], [580, 760], [970, 810], [676, 792], [437, 392], [1048, 801], [680, 253], [1208, 758], [240, 654], [1204, 781], [389, 636], [1027, 603], [501, 759], [1190, 778], [826, 781], [1248, 760], [622, 731], [600, 818], [1210, 561], [436, 634], [879, 815], [1242, 562], [1109, 773], [440, 728], [414, 268], [849, 841], [1160, 389], [586, 571], [540, 796], [643, 361], [1230, 682], [906, 343], [343, 661], [1225, 759], [822, 797], [379, 727], [1133, 743], [635, 730], [1186, 790], [724, 750], [345, 544], [663, 716], [1140, 470], [630, 352], [305, 546], [1343, 765], [275, 623], [284, 653], [682, 842], [588, 747], [688, 811], [527, 682], [639, 741], [662, 769], [482, 726], [1049, 789], [507, 709], [1195, 776], [1189, 793], [1311, 735], [854, 793], [217, 635], [433, 702], [989, 851], [485, 337], [484, 668], [1234, 801], [775, 841], [965, 869], [319, 575], [1013, 873], [1437, 696], [460, 779], [334, 789], [1338, 787]], "spawn": {"x": 21, "y": 12}, "crater": [920, 55], "boat": [1373, 880], "tier": 4, "sandBuild": 1}];
 let ISLAND=ISLANDS[0],ISIMG=null,SPAWN={x:11,y:11},PERK={};const ICTR={x:0,y:C*TH};
 function applyIsland(i){ISLAND=ISLANDS[i];PERK=ISLAND.p;ISIMG=null;const im=new Image(),want=ISLAND;try{im.fetchPriority='high'}catch(e){}im.onload=()=>{if(ISLAND===want)ISIMG=im};im.onerror=()=>{setTimeout(()=>{if(ISLAND===want)applyIsland(ISLANDS.indexOf(want))},1500)};im.src=ISLAND.src;for(let j=0;j<N*N;j++)T[j]=+ISLAND.T[j];SPAWN=ISLAND.spawn;dock=SPAWN}
 const ipx=(x,y)=>({x:ICTR.x+(x-ISLAND.cx)*ISLAND.k,y:ICTR.y+(y-ISLAND.cy)*ISLAND.k});
@@ -475,42 +571,83 @@ const ripe=b=>{const tr=TREES[b.id];return tr&&b.gr>=tr.t};
  if(got>=1)setTimeout(()=>toast(`Mientras no estabas, tus atracciones han generado ${Math.floor(got)} monedas`),600);}
 
 const MIS=[
- {t:'Construye 2 cabañas tiki',ok:()=>count('hut')>=2,r:100},
- {t:'Recoge 100 monedas de tus atracciones',ok:()=>S.col>=100,r:80},
- {t:'Planta 3 árboles frutales',ok:()=>count('ftree')+count('banana')+count('mango')>=3,r:60},
- {t:'Recoge 5 conchas en la playa',ok:()=>(S.shc||0)>=5,r:100},
+ {t:'Construye 2 cabañas tiki',ids:['hut'],ok:()=>count('hut')>=2,r:100},
+ {t:'Recoge 100 monedas de tus atracciones',ok:()=>ic('col')>=100,r:80},
+ {t:'Planta 3 árboles frutales',ids:['ftree','banana','mango'],ok:()=>count('ftree')+count('banana')+count('mango')>=3,r:60},
+ {t:'Recoge 5 conchas en la playa',ok:()=>ic('shc')>=5,r:100},
  {t:'Ten 5 huéspedes con felicidad media del 70 %',ok:()=>G.length>=5&&happyAvg()>=70,r:150},
  {t:'Mejora una cabaña hasta la Cabaña del capitán',ok:()=>S.b.some(b=>b.id==='hut'&&(b.u||0)>=2),r:200},
- {t:'Abre una tienda de souvenirs',ok:()=>count('souv')>=1,r:150},
- {t:'Construye un helipuerto',ok:()=>count('heli')>=1,r:300},
+ {t:'Abre una tienda de souvenirs',ids:['souv'],ok:()=>count('souv')>=1,r:150},
+ {t:'Construye un helipuerto',ids:['heli'],ok:()=>count('heli')>=1,r:300},
  {t:'Ten 15 huéspedes a la vez',ok:()=>G.length>=15,r:400},
- {t:'Levanta el templo tiki',ok:()=>count('temple')>=1,r:600},
+ {t:'Levanta el templo tiki',ids:['temple'],ok:()=>count('temple')>=1,r:600},
  {t:'Llega al nivel 7',ok:()=>S.lvl>=7,r:1000},
- {t:'Recoge fruta de los árboles 10 veces',ok:()=>(S.harv||0)>=10,r:300},
- {t:'Limpia 15 basuras de la isla',ok:()=>(S.cleaned||0)>=15,r:300},
+ {t:'Recoge fruta de los árboles 10 veces',ok:()=>ic('harv')>=10,r:300},
+ {t:'Limpia 15 basuras de la isla',ok:()=>ic('cleaned')>=15,r:300},
  {t:'Talla tu primer tiki en el Taller',ok:()=>(S.carved||0)>=1,r:200,sh:2},
- {t:'Abre una heladería',ok:()=>count('ice')>=1,r:350},
- {t:'Coloca 3 tótems tiki',ok:()=>count('totem')+count('totem2')+count('totem3')>=3,r:400},
+ {t:'Abre una heladería',ids:['ice'],ok:()=>count('ice')>=1,r:350},
+ {t:'Coloca 3 tótems tiki',ids:['totem','totem2','totem3'],ok:()=>count('totem')+count('totem2')+count('totem3')>=3,r:400},
  {t:'Lanza un amuleto al volcán',ok:()=>(S.charms||0)>=1,r:300},
- {t:'Monta 2 barbacoas',ok:()=>count('food')>=2,r:400},
- {t:'Construye una piscina',ok:()=>count('pool')>=1,r:600},
- {t:'Recoge 2.000 monedas de tus atracciones',ok:()=>S.col>=2000,r:500},
+ {t:'Monta 2 barbacoas',ids:['food'],ok:()=>count('food')>=2,r:400},
+ {t:'Construye una piscina',ids:['pool'],ok:()=>count('pool')>=1,r:600},
+ {t:'Recoge 2.000 monedas de tus atracciones',ok:()=>ic('col')>=2000,r:500},
  {t:'Mejora el chiringuito hasta el Bar tiki',ok:()=>S.b.some(b=>b.id==='bar'&&(b.u||0)>=1),r:500},
- {t:'Recoge 30 conchas en la playa',ok:()=>(S.shc||0)>=30,r:600,sh:5},
+ {t:'Recoge 30 conchas en la playa',ok:()=>ic('shc')>=30,r:600,sh:5},
  {t:'Llega al nivel 8',ok:()=>S.lvl>=8,r:1500},
  {t:'Desbloquea una isla nueva',ok:()=>S.owned.length>=2,r:2000,sh:5},
  {t:'Ten 25 huéspedes a la vez',ok:()=>G.length>=25,r:700},
- {t:'Monta el escenario luau',ok:()=>count('stage')>=1,r:800},
+ {t:'Monta el escenario luau',ids:['stage'],ok:()=>count('stage')>=1,r:800},
  {t:'Talla 5 tikis en el Taller',ok:()=>(S.carved||0)>=5,r:600,sh:3},
  {t:'Mejora un bungalow dos veces',ok:()=>S.b.some(b=>b.id==='bunga'&&(b.u||0)>=2),r:1200},
- {t:'Ten 10 árboles frutales en la isla',ok:()=>count('ftree')+count('banana')+count('mango')>=10,r:1000},
+ {t:'Ten 10 árboles frutales en la isla',ids:['ftree','banana','mango'],ok:()=>count('ftree')+count('banana')+count('mango')>=10,r:1000},
  {t:'Ten 20 huéspedes con felicidad media del 85 %',ok:()=>G.length>=20&&happyAvg()>=85,r:1500},
  {t:'Llega al nivel 12',ok:()=>S.lvl>=12,r:3000},
  {t:'Consigue 3 islas',ok:()=>S.owned.length>=3,r:4000,sh:10},
  {t:'Ten 50 edificios en una isla',ok:()=>S.b.length>=50,r:3000},
  {t:'Llega al nivel 15',ok:()=>S.lvl>=15,r:5000,sh:10}
 ];
-const showMis=()=>{const m=MIS[S.mi];if(typeof misSeen!=='undefined'&&misSeen!==S.mi&&$('misBtn'))$('misBtn').classList.toggle('new',!$('mis').classList.contains('on'));$('mis').innerHTML=m?`<b>Misión ${S.mi+1} de ${MIS.length}</b><span></span><em>Recompensa: ${m.r} monedas${m.sh?` y ${m.sh} conchas`:''}</em>`:`<b>¡Resort completo!</b><span>Has superado todas las misiones.</span>`;if(m)$('mis').querySelector('span').textContent=m.t};
+
+const ic=k=>{S.isc=S.isc||{};const o=S.isc[S.isl]||{};return o[k]||0},icAdd=(k,n)=>{S.isc=S.isc||{};const o=S.isc[S.isl]=S.isc[S.isl]||{};o[k]=(o[k]||0)+n};
+const TREE3=['ftree','banana','mango'],cT=()=>count('ftree')+count('banana')+count('mango');
+const MISL={
+ 4:[{t:'Construye 3 cabañas tiki en esta isla',ids:['hut'],ok:()=>count('hut')>=3,r:400},
+  {t:'Planta 4 árboles frutales',ids:TREE3,ok:()=>cT()>=4,r:400},
+  {t:'Abre un puesto de zumos',ids:['juice'],ok:()=>count('juice')>=1,r:500},
+  {t:'Recoge 500 monedas de las atracciones de esta isla',ok:()=>ic('col')>=500,r:500},
+  {t:'Construye una piscina',ids:['pool'],ok:()=>count('pool')>=1,r:700},
+  {t:'Ten 12 huéspedes a la vez',ok:()=>G.length>=12,r:800},
+  {t:'Coloca 3 tótems tiki',ids:['totem','totem2','totem3'],ok:()=>count('totem')+count('totem2')+count('totem3')>=3,r:800},
+  {t:'Monta el escenario luau',ids:['stage'],ok:()=>count('stage')>=1,r:1200},
+  {t:'Levanta el templo tiki',ids:['temple'],ok:()=>count('temple')>=1,r:1500},
+  {t:'Recoge 3.000 monedas en esta isla',ok:()=>ic('col')>=3000,r:2000,sh:5},
+  {t:'Ten 20 huéspedes con felicidad media del 80 %',ok:()=>G.length>=20&&happyAvg()>=80,r:2500,sh:8}],
+ 5:[{t:'Construye 2 bungalows',ids:['bunga'],ok:()=>count('bunga')>=2,r:800},
+  {t:'Abre 2 puestos de zumos',ids:['juice'],ok:()=>count('juice')>=2,r:800},
+  {t:'Construye un helipuerto',ids:['heli'],ok:()=>count('heli')>=1,r:1000},
+  {t:'Mejora un puesto de zumos a Zumería tropical',ok:()=>S.b.some(b=>b.id==='juice'&&(b.u||0)>=1),r:1000},
+  {t:'Planta 6 árboles frutales',ids:TREE3,ok:()=>cT()>=6,r:900},
+  {t:'Recoge fruta 15 veces en esta isla',ok:()=>ic('harv')>=15,r:1000},
+  {t:'Construye 2 torres tiki',ids:['hotel'],ok:()=>count('hotel')>=2,r:1500},
+  {t:'Ten 25 huéspedes a la vez',ok:()=>G.length>=25,r:2000},
+  {t:'Coloca la fuente de bambú y la cascada de piedra',ids:['fount','fount2'],ok:()=>count('fount')>=1&&count('fount2')>=1,r:1500},
+  {t:'Recoge 6.000 monedas en esta isla',ok:()=>ic('col')>=6000,r:3000,sh:8},
+  {t:'Mejora el templo tiki al máximo',ids:['temple'],ok:()=>S.b.some(b=>b.id==='temple'&&(b.u||0)>=maxU(b)-1),r:4000,sh:10}],
+ 6:[{t:'Pon una sombrilla con tumbonas en la playa',ids:['umbrella'],ok:()=>count('umbrella')>=1,r:800},
+  {t:'Abre el chiringuito de playa',ids:['beachbar'],ok:()=>count('beachbar')>=1,r:1000},
+  {t:'Coloca la torre de socorrista',ids:['lifeguard'],ok:()=>count('lifeguard')>=1,r:1000},
+  {t:'Monta un campo de vóley playa',ids:['volley'],ok:()=>count('volley')>=1,r:1500},
+  {t:'Construye un bungalow sobre el agua',ids:['wbunga'],ok:()=>count('wbunga')>=1,r:2500},
+  {t:'Pon el flamenco y el donut en la laguna',ids:['flamingo','donut'],ok:()=>count('flamingo')>=1&&count('donut')>=1,r:800},
+  {t:'Abre el bar flotante',ids:['wbar'],ok:()=>count('wbar')>=1,r:2500},
+  {t:'Construye la plataforma con tobogán',ids:['slide'],ok:()=>count('slide')>=1,r:3000},
+  {t:'Ten 8 edificios de playa o de agua',ok:()=>S.b.filter(b=>IT[b.id].zone).length>=8,r:3000},
+  {t:'Recoge 20 basuras en esta isla',ok:()=>ic('cleaned')>=20,r:2000},
+  {t:'Ten 30 huéspedes a la vez',ok:()=>G.length>=30,r:4000,sh:10},
+  {t:'Recoge 10.000 monedas en esta isla',ok:()=>ic('col')>=10000,r:6000,sh:15}]};
+function migrMis(){if(S.misV)return;S.misV=1;S.mis=S.mis||{};S.isc=S.isc||{};const mi=S.mi||0;for(const i of (S.owned||[S.isl])){if(ISLANDS[i]&&!ISLANDS[i].tier){S.mis[i]=mi;S.isc[i]={col:S.col||0,shc:S.shc||0,harv:S.harv||0,cleaned:S.cleaned||0}}}}
+const curMIS=()=>MISL[S.isl]||MIS,miGet=()=>{S.mis=S.mis||{};return S.mis[S.isl]||0},miInc=()=>{S.mis=S.mis||{};S.mis[S.isl]=miGet()+1};
+const misIds=()=>{const m=curMIS()[miGet()];return m&&m.ids?m.ids:[]};
+const showMis=()=>{const m=curMIS()[miGet()];if(typeof misSeen!=='undefined'&&misSeen!==S.isl+':'+miGet()&&$('misBtn'))$('misBtn').classList.toggle('new',!$('mis').classList.contains('on'));$('mis').innerHTML=m?`<b>Misión ${miGet()+1} de ${curMIS().length}</b><span></span><em>Recompensa: ${m.r} monedas${m.sh?` y ${m.sh} conchas`:''}</em>`:`<b>¡Resort completo!</b><span>Has superado todas las misiones.</span>`;if(m)$('mis').querySelector('span').textContent=m.t};
 function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;$('toasts').appendChild(d);while($('toasts').children.length>3)$('toasts').firstChild.remove();setTimeout(()=>d.remove(),2800)}
 function gain(x){S.xp+=Math.round(x*(PERK.sacred?1.25:1));let up=false;while(S.xp>=need(S.lvl)){S.xp-=need(S.lvl);S.lvl++;const bonus=50*S.lvl;S.coins+=bonus;S.shells++;up=true}if(up){buildShop();showLevel(S.lvl)}}
 
@@ -531,12 +668,13 @@ function showCtx(bb){CTXB=bb;const it=IT[bb.id],u=bu(bb),up=!!UPN[bb.id],back=Ma
   const ic=(c,t)=>`<i style="background:${c}">${t}</i>`;
   $('ctx').innerHTML=`<h3>${bname(bb)}<span class="lvl">${up?`Nivel ${u+1} de ${maxU(bb)}`:'Decoración'}${bz?' · en obras':''}</span></h3>
    <button id="cUp" ${up&&(u<maxU(bb)-1||bz)?'':'disabled'}>${ic('#5fae2e','★')}${bz?'Ver obra':u>=maxU(bb)-1&&up?'Nivel máximo':up?'Mejorar':'No se mejora'}</button>
+   ${bb.id==='juice'?`<button id="cJz"><i style="background:#fff4dc url(ui/jz_book.webp) center/90% no-repeat"></i>Recetas de zumo${S.jz&&S.jz.r&&S.jz.r.end<=Date.now()?' · ¡lista!':''}</button>`:''}
    <button id="cIn">${ic('#e2b64e','i')}Información</button>
    <button id="cMv">${ic('#118ab2','✥')}Mover</button>
    <button id="cRo">${ic('#c77dff','↻')}Rotar</button>
    <button id="cSl" class="dang">${ic('#e2574c','$')}Vender · +${back}</button>`;
   $('ctx').classList.add('on');placeCtx();
-  $('cUp').onclick=()=>{closeCtx();showB(bb)};$('cIn').onclick=()=>{closeCtx();showInfo(bb)};
+  $('cUp').onclick=()=>{closeCtx();showB(bb)};if($('cJz'))$('cJz').onclick=()=>{closeCtx();showJuice(bb)};$('cIn').onclick=()=>{closeCtx();showInfo(bb)};
   $('cMv').onclick=()=>{closeCtx();tool='move';moving=bb;buildShop();toast('Toca donde quieras colocarlo · Esc para cancelar')};
   $('cRo').onclick=()=>{bb.r=!bb.r;save()};
   let ok=0;$('cSl').onclick=()=>{if(!ok){ok=1;$('cSl').lastChild.textContent='¿Seguro? Pulsa otra vez';return}collect(bb);S.coins+=back;S.b.splice(S.b.indexOf(bb),1);reocc();toast(`Vendido: +${back} monedas`);closeCtx();save();hud();buildShop()}}
@@ -582,7 +720,13 @@ const UNL=[{lvl:8,c:5000,sh:50},{lvl:12,c:12000,sh:100},{lvl:16,c:25000,sh:180}]
 const tierOwned=()=>S.owned.filter(i=>ISLANDS[i]&&ISLANDS[i].tier).length,islTotal=()=>S.owned.filter(i=>ISLANDS[i]&&!ISLANDS[i].tier).length+UNL.length;
 const THUMB=ISLANDS.map(d=>{const i=new Image();i.src=d.src;return i});
 function islandIncome(st,el){for(const b of st.b){const it=IT[b.id];if(it.inc){const inc=it.inc*MUL[b.u||0]*(ISLANDS[st.i]?.p?.inc||1);b.s=Math.min(inc*8,(b.s||0)+inc*el/25)}if(TREES[b.id])b.gr=Math.min(TREES[b.id].t,(b.gr||0)+el)}}
-function goIsland(i,fresh){if(i===S.isl)return;S.other[S.isl]={b:S.b,trash:S.trash,ts:Date.now()};
+function goIsland(i,fresh){if(i===S.isl)return;cloudTrans(()=>goIsland0(i,fresh))}
+function cloudTrans(mid){if(document.getElementById('clouds'))return;const d=document.createElement('div');d.id='clouds';
+  let h='<div class="cwash"></div>';for(let k=0;k<16;k++){const L=k%2===0,y=(k*6.7)%100-14,sz=44+((k*37)%34);h+=`<img class="cl ${L?'l':'r'}" src="ui/cl_${k%6+1}.webp" alt="" style="top:${y}%;width:${sz}vmax;--d:${(k%5)*.05}s">`}
+  h+=`<img class="fly" src="ui/cl_${Math.random()<.5?'plane':'bird'}.webp" alt="">`;d.innerHTML=h;document.body.appendChild(d);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>d.classList.add('in')));
+  setTimeout(()=>{try{mid()}catch(e){console.warn(e)}setTimeout(()=>{d.classList.remove('in');d.classList.add('out');setTimeout(()=>d.remove(),1100)},900)},950)}
+function goIsland0(i,fresh){if(i===S.isl)return;S.other[S.isl]={b:S.b,trash:S.trash,ts:Date.now()};
   const st=S.other[i]||{b:[],trash:[],ts:Date.now()};delete S.other[i];const el=Math.min(8*3600,(Date.now()-(st.ts||Date.now()))/1000);st.i=i;islandIncome(st,el);
   S.b=st.b;S.trash=st.trash||[];S.isl=i;applyIsland(i);if(typeof fitCam==='function')fitCam();reocc();fixLayout();G=[];SH=[];FX=[];HELI=null;moving=null;tool=null;closeCtx&&closeCtx();
   const go=()=>{if(!ISIMG){setTimeout(go,100);return}const k=ISLAND.k;cam.x=0;cam.y=30*cam.z};go();
@@ -594,7 +738,7 @@ function showExpand(){const n=tierOwned(),u=UNL[n];
   const cards=ISLANDS.map((d,i)=>{const own=S.owned.includes(i);if(!own)return'';return `<div class="isc${i===S.isl?' cur':''}"><canvas data-th="${i}" width="240" height="150"></canvas><b>${esc(islNm(i))}</b><small>${d.vol}</small>${i===S.isl?'<span class="here">Estás aquí</span>':`<button class="b3 g" data-go="${i}" style="font-size:14px;padding:4px 14px;min-height:34px">Viajar</button>`}</div>`}).join('');
   const lock=u?`<div class="isc lockc"><div class="q">?</div><b>¡Desbloquea una nueva isla!</b><div class="req" style="margin:6px 0;font-size:13px">Requisitos:<br><span style="color:${S.lvl>=u.lvl?'#3f9a1c':'#b8352b'}">Nivel ${u.lvl}</span> · y pagar ${u.c.toLocaleString('es-ES')} monedas o ${u.sh} conchas</div><div class="btns" style="gap:8px"><button class="b3 g" id="uC" style="font-size:13px;padding:4px 10px;min-height:34px" ${S.lvl>=u.lvl&&S.coins>=u.c?'':'disabled'}>${u.c.toLocaleString('es-ES')} monedas</button><button class="b3 r" id="uS" style="font-size:13px;padding:4px 10px;min-height:34px" ${S.lvl>=u.lvl&&S.shells>=u.sh?'':'disabled'}>${u.sh} conchas</button></div></div>`:'<div class="isc lockc"><b>¡Tienes todas las islas!</b></div>';
   modal(`<h2>Mis islas</h2><p style="margin:0 0 10px;font-weight:700">${ISLAND.vol}: ${ISLAND.perk}</p><div class="isg">${cards}${lock}</div>`);
-  $('parch').querySelectorAll('[data-th]').forEach(cv=>{const i=+cv.dataset.th,im=THUMB[i],d=ISLANDS[i],dr=()=>{const c=cv.getContext('2d'),sc=Math.min(240/d.w,150/d.h);c.drawImage(im,(240-d.w*sc)/2,(150-d.h*sc)/2,d.w*sc,d.h*sc)};if(im.complete)dr();else im.onload=dr});
+  $('parch').querySelectorAll('[data-th]').forEach(cv=>{const i=+cv.dataset.th;cv.width=480;cv.height=300;const bl=(i===S.isl?S.b:((S.other||{})[i]||{}).b||[]).filter(b=>IT[b.id]).map(b=>[b.id,b.x,b.y,b.u||0,b.r?1:0]);cv._t=(i===S.isl?S.trash:((S.other||{})[i]||{}).trash||[]).map(r=>[r.x,r.y,r.t]);drawSnap(cv,i,bl,1.3)});
   $('parch').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>goIsland(+b.dataset.go));
   if($('uC')){$('uC').onclick=()=>unlockIsland('c');$('uS').onclick=()=>unlockIsland('s')};return;
   const e=EXP[S.ring];if(!e){modal('<h2>¡Isla completa!</h2><p>Ya has ampliado toda la isla.</p><div class="btns"><button class="b3 g" id="mOk">Vale</button></div>');$('mOk').onclick=closeM;return}
@@ -845,7 +989,7 @@ function trashType(id){return id==='fruit'||id==='ice'?1:id==='food'?2:0}
 function dropTrash(b,t){if(S.trash.length>=10)return;const z=b?IT[b.id].sz:1,cx=b?b.x:SPAWN.x,cy=b?b.y:SPAWN.y,c=[];
   for(let i=-2;i<=z+1;i++)for(let j=-2;j<=z+1;j++){const x=cx+i,y=cy+j;if(walkable(x,y)&&!hasTrash(x,y)&&!(x===SPAWN.x&&y===SPAWN.y)&&coverFrac(x,y)<=.25)c.push([x,y])}
   if(!c.length)return;const [x,y]=pick(c);S.trash.push({x,y,t:t==null?(rnd()*3)|0:t});if(S.trash.length===5||S.trash.length===10)toast('¡Hay mucha basura! Tus turistas están perdiendo la felicidad');save()}
-function cleanTrash(i){const r=S.trash[i];S.trash.splice(i,1);S.coins+=2;S.cleaned=(S.cleaned||0)+1;gain(3);const p=iso(r.x+.5,r.y+.5);FX.push({x:p.x,y:p.y-30,t:0,txt:'¡Limpio! +2',col:'#8ef27a'});save();hud()}
+function cleanTrash(i){const r=S.trash[i];S.trash.splice(i,1);S.coins+=2;S.cleaned=(S.cleaned||0)+1;icAdd('cleaned',1);gain(3);const p=iso(r.x+.5,r.y+.5);FX.push({x:p.x,y:p.y-30,t:0,txt:'¡Limpio! +2',col:'#8ef27a'});save();hud()}
 function trashDraw(c,r){const im=TRIMG[r.t],p=iso(r.x+.5,r.y+.5);shadow(c,p.x,p.y,18);if(im&&im.complete&&im.naturalWidth){const w=42,h=w*im.height/im.width;c.drawImage(im,p.x-w/2,p.y-h+6,w,h)}else{ball(c,p.x,p.y-12,14,'#333','#111')}
   for(let k=0;k<3;k++){const a=time*(3+k)+k*2.1+r.x;circ(c,p.x+Math.cos(a)*16,p.y-34+Math.sin(a*1.3)*7,1.6,'#222')}}
 let trashT=120;
@@ -857,8 +1001,8 @@ function fruitIcon(c,x,y,k){c.lineCap='round';{const im=FRIMG[k];if(im&&im.compl
   else if(k==='mango'){c.save();c.translate(x,y);c.rotate(-.5);const g=c.createLinearGradient(-6,0,6,0);g.addColorStop(0,'#ff4d3d');g.addColorStop(1,'#ffd166');c.beginPath();c.ellipse(0,0,6,8,0,0,7);c.fillStyle=g;c.fill();c.strokeStyle=OL;c.lineWidth=1.4;c.stroke();c.restore()}
   else{ball(c,x,y,7,'#8a5a2b','#4a2c14');circ(c,x-2,y-2,1.2,'#2a1608');circ(c,x+2,y-2,1.2,'#2a1608')}}
 let noFruitT=0;
-function fruitOk(b){if(b.id!=='fruit')return 1;if(S.fruit>0){S.fruit--;return 1}if(time>noFruitT){noFruitT=time+20;toast('¡Tu puesto de frutas se ha quedado sin fruta! Recógela de los árboles')}return 0}
-function harvest(b){const tr=TREES[b.id];b.gr=0;S.fruit+=tr.y;S.harv=(S.harv||0)+1;gain(2);const p=center(b);FX.push({x:p.x,y:p.y-hgt(b)-10,t:0,txt:`+${tr.y} ${tr.n}`,col:'#ffd166'});save();hud()}
+function fruitOk(b){if(b.id!=='fruit'&&b.id!=='juice')return 1;if(S.fruit>0){S.fruit--;return 1}if(time>noFruitT){noFruitT=time+20;toast(b.id==='juice'?'¡Tu puesto de zumos se ha quedado sin fruta! Recógela de los árboles':'¡Tu puesto de frutas se ha quedado sin fruta! Recógela de los árboles')}return 0}
+function harvest(b){const tr=TREES[b.id];b.gr=0;S.fruit+=tr.y;S.harv=(S.harv||0)+1;icAdd('harv',1);gain(2);const p=center(b);FX.push({x:p.x,y:p.y-hgt(b)-10,t:0,txt:`+${tr.y} ${tr.n}`,col:'#ffd166'});save();hud()}
 function addShell(){if(SH.length>=10)return;const free=ISLAND.sand.map((p,i)=>i).filter(i=>!SH.some(s=>s.i===i));if(!free.length)return;SH.push({i:pick(free),t:(rnd()*5)|0,c:pick(['#ffd6e0','#fff0c9','#d6f0ff'])})}
 const SHIMG=[0,1,2,3,4].map(k=>{const i=new Image();i.src=`sprites/shell_${k}.webp`;return i});
 function update(dt){time+=dt;S.pt=(S.pt||0)+dt;const cap=capacity(),ap=appeal(),hap=happyAvg();
@@ -877,6 +1021,7 @@ function update(dt){time+=dt;S.pt=(S.pt||0)+dt;const cap=capacity(),ap=appeal(),
   if(PERK.fire){fireT-=dt;if(fireT<=0){fireT=180;erupt=5;for(let k=0;k<5;k++)addShell();toast('¡El Volcán de Fuego ha entrado en erupción! Hay conchas nuevas en la playa')}}
   for(let i=0;i<G.length;i++)for(let j=i+1;j<G.length;j++){const a=G[i],b=G[j],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy);if(d<.5&&d>1e-4){const f=(.5-d)*dt*2.2,ux=dx/d,uy=dy/d,wa=a.w?.3:1,wb=b.w?.3:1;
     const mv=(o,sx,sy)=>{const nx=o.x+sx,ny=o.y+sy;if(walkT(Math.floor(nx),Math.floor(ny))||!walkT(Math.floor(o.x),Math.floor(o.y))){o.x=nx;o.y=ny}};mv(a,-ux*f*wa,-uy*f*wa);mv(b,ux*f*wb,uy*f*wb)}}
+  updW(dt);
   for(let i=G.length-1;i>=0;i--){const g=G[i];g.hp=Math.max(0,g.hp-dt*.9*(PERK.decay||1)*(1+S.trash.length*.15));for(const r of S.trash)if(Math.hypot(r.x+.5-g.x,r.y+.5-g.y)<1.4)g.hp=Math.max(0,g.hp-dt*2.5);const wp=g.path&&g.path.length?g.path[0]:{x:g.tx,y:g.ty},dx=wp.x-g.x,dy=wp.y-g.y,d=Math.hypot(dx,dy),fin=Math.hypot(g.tx-g.x,g.ty-g.y);
     if(g.path&&g.path.length&&d<.15){g.path.shift();continue}
     if(fin>.06){const s=Math.min(d,1.3/BS*dt*(g.spd||1));g.vx=dx/(d||1);g.vy=dy/(d||1);g.x+=g.vx*s;g.y+=g.vy*s;g.ph+=dt*9*(g.spd||1);continue}
@@ -887,7 +1032,7 @@ function update(dt){time+=dt;S.pt=(S.pt||0)+dt;const cap=capacity(),ap=appeal(),
     else g.hp=Math.min(100,g.hp+2+ap*.03);
     g.v++;pickTarget(g)}
   for(let i=FX.length-1;i>=0;i--){FX[i].t+=dt;if(FX[i].t>1.2)FX.splice(i,1)}
-  tick+=dt;if(tick>.5){tick=0;for(const b of S.b)if(b.ut&&b.ut<=Date.now()){b.u=b.nu;delete b.ut;delete b.nu;toast(`¡Obra terminada: ${bname(b)}!`);const p=center(b);FX.push({x:p.x,y:p.y-60,t:0,txt:'★',col:'#ffd166'});gain(20);save()}const m=MIS[S.mi];if(m&&m.ok()){S.coins+=m.r;S.shells+=m.sh||0;gain(Math.ceil(m.r/5));toast(`Misión completada: +${m.r} monedas${m.sh?` y ${m.sh} conchas`:''}`);S.mi++;showMis();save()}hud()}
+  tick+=dt;if(tick>.5){tick=0;for(const b of S.b)if(b.ut&&b.ut<=Date.now()){b.u=b.nu;delete b.ut;delete b.nu;toast(`¡Obra terminada: ${bname(b)}!`);const p=center(b);FX.push({x:p.x,y:p.y-60,t:0,txt:'★',col:'#ffd166'});gain(20);save()}const m=curMIS()[miGet()];if(m&&m.ok()){S.coins+=m.r;S.shells+=m.sh||0;gain(Math.ceil(m.r/5));toast(`Misión completada: +${m.r} monedas${m.sh?` y ${m.sh} conchas`:''}`);miInc();showMis();buildShop();save()}hud()}
   wantT-=dt;if(wantT<=0){wantT=25;const miss=WANTS.filter(w=>!has(w)&&G.some(g=>g.want===w));if(miss.length&&G.length>2)toast(`Tus turistas piden: ${CAT[miss[0]][0].toLowerCase()}`)}
 }
 
@@ -898,7 +1043,7 @@ function render(){const c=cx,nt=night();L=[];c.setTransform(dpr,0,0,dpr,0,0);c.c
   if(ISIMG){const k=ISLAND.k;c.drawImage(ISIMG,ctr.x-ISLAND.cx*k,ctr.y-ISLAND.cy*k,ISLAND.w*k,ISLAND.h*k);volFX(c)}
   if(!ISIMG){c.setTransform(dpr,0,0,dpr,0,0);c.textAlign='center';c.font='26px "Lilita One",sans-serif';c.lineWidth=6;c.strokeStyle='#3b200d';c.fillStyle='#fff4dc';const tx='Cargando la isla'+'.'.repeat(1+((performance.now()/400)|0)%3);c.strokeText(tx,W/2,H/2);c.fillText(tx,W/2,H/2);return}
   const tiles=[];for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(T[y*N+x])tiles.push([x,y]);
-  if(tool&&tool!=='none'){c.strokeStyle='rgba(255,255,255,.28)';c.lineWidth=1;for(const[x,y]of tiles){if(!(IT[tool]?tileOK(tool,x,y):own(x,y))||T[y*N+x]===3||OCC.has(x+','+y))continue;const p=iso(x+.5,y+.5);rdia(c,p.x,p.y,TW/2-2,TH/2-1,5);c.stroke()}}
+  if(tool&&tool!=='none'){c.strokeStyle='rgba(255,255,255,.28)';c.lineWidth=1;for(const[x,y]of tiles){if(!(IT[tool]?tileOK(tool,x,y):own(x,y))||T[y*N+x]===3||OCC.has(x+','+y))continue;const p=iso(x+.5,y+.5);rdia(c,p.x,p.y,TW/2-2,TH/2-1,5);if(IT[tool]&&IT[tool].zone){c.fillStyle=IT[tool].zone==='water'?'rgba(255,255,255,.28)':'rgba(110,220,80,.32)';c.fill();c.strokeStyle='rgba(255,255,255,.75)';c.lineWidth=1.5}c.stroke()}}
   if(tool==='expand'&&S.ring<EXP.length){const nr=4.8+(S.ring+1)*1.6;for(const[x,y]of tiles){const d=DI[y*N+x];if(d>R()&&d<=nr&&T[y*N+x]!==3){const p=iso(x+.5,y+.5);dia(c,p.x,p.y,32,16);c.fillStyle='rgba(255,220,80,.4)';c.fill()}}}
   for(const s of SH)shellDraw(c,s);
   const gid=tool==='move'&&moving?moving.id:(tool&&IT[tool]?tool:null);
@@ -906,8 +1051,8 @@ function render(){const c=cx,nt=night();L=[];c.setTransform(dpr,0,0,dpr,0,0);c.c
   if(hover&&(tool==='sell'||(tool==='move'&&!moving))){const bb=OCC.get(hover.x+','+hover.y);if(bb){const z=IT[bb.id].sz;for(let i=0;i<z;i++)for(let j=0;j<z;j++){const p=iso(bb.x+i+.5,bb.y+j+.5);dia(c,p.x,p.y,TW/2,TH/2);c.fillStyle=tool==='sell'?'rgba(255,60,60,.45)':'rgba(255,220,80,.5)';c.fill()}}}
   const ob=[];
   for(const bb of S.b){if(bb===moving)continue;const z=IT[bb.id].sz;ob.push({d:bb.x+bb.y+z,f:()=>{const p=center(bb);drawB(c,bb,p,nt)}})}
-  for(const g of G)ob.push({d:g.x+g.y,f:()=>guest(c,g)});for(const r of S.trash)ob.push({d:r.x+r.y+1,f:()=>trashDraw(c,r)});
-  if(hover&&gid){const z=IT[gid].sz;ob.push({d:hover.x+hover.y+z,f:()=>{c.globalAlpha=.65;const p=iso(hover.x+z/2,hover.y+z/2);if(!drawSpr(c,gid,moving?bu(moving):0,p.x,p.y,moving&&moving.r)){c.save();c.translate(p.x,p.y);c.scale(PS,PS);D[gid](c,0,0,time,nt);c.restore()}c.globalAlpha=1}})}
+  for(const g of G)ob.push({d:g.x+g.y,f:()=>guest(c,g)});for(const k in WK){const g=WK[k].g;if(g)ob.push({d:g.x+g.y,f:()=>drawW(c,k)})}for(const r of S.trash)ob.push({d:r.x+r.y+1,f:()=>trashDraw(c,r)});
+  if(hover&&gid){const z=IT[gid].sz;ob.push({d:hover.x+hover.y+z,f:()=>{c.globalAlpha=.65;const p=iso(hover.x+z/2,hover.y+z/2);if(!drawSpr(c,gid,moving?bu(moving):0,p.x,p.y,moving&&moving.r)){c.save();c.translate(p.x,p.y);c.scale(PS,PS);if(D[gid])D[gid](c,0,0,time,nt);c.restore()}c.globalAlpha=1}})}
   ob.sort((p,q)=>p.d-q.d).forEach(o=>o.f());
   for(const g of G){const gp=iso(g.x,g.y),gd=g.x+g.y;let hid=false;
     for(const bb of S.b){const z=IT[bb.id].sz;if(bb.x+bb.y+z<=gd||bb===moving)continue;const p=center(bb),im=sprOf(bb.id,bu(bb));let w,h,bot;
@@ -935,7 +1080,7 @@ let last=performance.now();
 function loop(n){const dt=Math.min(.1,(n-last)/1000);last=n;update(dt);render();requestAnimationFrame(loop)}
 
 // interacción
-function collect(bb){if(ripe(bb)){harvest(bb);return true}const amt=Math.floor(bb.s);if(amt<1)return false;bb.s-=amt;S.coins+=amt;S.col+=amt;gain(Math.ceil(amt/3));const p=center(bb);FX.push({x:p.x,y:p.y-hgt(bb)-10,t:0,txt:'+'+amt,col:'#ffc83d'});save();hud();return true}
+function collect(bb){if(ripe(bb)){harvest(bb);return true}const amt=Math.floor(bb.s);if(amt<1)return false;bb.s-=amt;S.coins+=amt;S.col+=amt;icAdd('col',amt);gain(Math.ceil(amt/3));const p=center(bb);FX.push({x:p.x,y:p.y-hgt(bb)-10,t:0,txt:'+'+amt,col:'#ffc83d'});save();hud();return true}
 function click(sx,sy){const w=toWorld(sx,sy),t=toTile(w);
   
   if(tool==='move'){if(!moving){const bb=OCC.get(t.x+','+t.y);if(bb){moving=bb;toast('Elige dónde colocarlo')}}else{if(canPlace(moving.id,t.x,t.y,moving)){moving.x=t.x;moving.y=t.y;reocc();G.forEach(o=>{const p=route(o);if(p)o.path=p;else pickTarget(o)});save();moving=null;tool=null;buildShop()}else toast('No cabe ahí · Esc para cancelar')}return}
@@ -944,7 +1089,7 @@ function click(sx,sy){const w=toWorld(sx,sy),t=toTile(w);
   if(tool==='sell'){const bb=OCC.get(t.x+','+t.y);if(bb){collect(bb);const back=Math.floor(IT[bb.id].cost/2);S.coins+=back;S.b.splice(S.b.indexOf(bb),1);reocc();toast(`Vendido: +${back} monedas`);save();hud();buildShop()}return}
   for(let i=0;i<S.trash.length;i++){const r=S.trash[i],p=iso(r.x+.5,r.y+.5);if((r.x===t.x&&r.y===t.y)||Math.hypot(w.x-p.x,w.y-(p.y-16))<24){cleanTrash(i);return}}
   for(const bb of S.b){if(!(bb.s>=1)&&!ripe(bb))continue;const p=center(bb),by=p.y-hgt(bb)-16;if(Math.hypot(w.x-p.x,w.y-by)<20&&collect(bb))return}
-  for(let i=0;i<SH.length;i++){const sp=ISLAND.sand[SH[i].i]||[0,0],p=ipx(sp[0],sp[1]);if(Math.hypot(w.x-p.x,w.y-p.y+10)<18){SH.splice(i,1);S.shells++;S.shc=(S.shc||0)+1;gain(2);FX.push({x:p.x,y:p.y-14,t:0,txt:'+1 concha',col:'#ffd6e0'});save();hud();buildShop();return}}
+  for(let i=0;i<SH.length;i++){const sp=ISLAND.sand[SH[i].i]||[0,0],p=ipx(sp[0],sp[1]);if(Math.hypot(w.x-p.x,w.y-p.y+10)<18){SH.splice(i,1);S.shells++;S.shc=(S.shc||0)+1;icAdd('shc',1);gain(2);FX.push({x:p.x,y:p.y-14,t:0,txt:'+1 concha',col:'#ffd6e0'});save();hud();buildShop();return}}
   {const bb=hitB(w)||OCC.get(t.x+','+t.y);if(bb){if(!collect(bb))showCtx(bb);return}}
   if(boatHit(w)){showExpand();return}
   if(volHit(w)){showVolcano();return}
@@ -967,20 +1112,20 @@ function zoom(k){cam.z=Math.max(.4,Math.min(2.4,cam.z*k));placeCtx()}
 $('zin').onclick=()=>zoom(1.2);$('zout').onclick=()=>zoom(1/1.2);
 addEventListener('keydown',e=>{if(e.key==='Escape'){closeM();closeCtx();shopOpen(false);tool=null;moving=null;buildShop()}});
 
-function hud(){$('islNameT').textContent=islNm();{const av=AVS.includes(S.av)?S.av:'tiki';if($('ava').dataset.av!==av){$('ava').dataset.av=av;$('ava').style.backgroundImage=`url(ui/n_avatar_f.webp),url(ui/av_${av}.webp),linear-gradient(#fbeccb,#f1d9a6)`}}$('coins').textContent=S.coins.toLocaleString('es-ES');$('shells').textContent=S.shells;$('lvl').textContent=S.lvl;$('xpbar').style.width=Math.min(100,S.xp/need(S.lvl)*100)+'%';$('xpt').textContent=S.xp+'/'+need(S.lvl);
+function hud(){if($('islCnt'))$('islCnt').textContent=`${S.owned.length}/${islTotal()}`;$('islNameT').textContent=islNm();{const av=AVS.includes(S.av)?S.av:'tiki';if($('ava').dataset.av!==av){$('ava').dataset.av=av;$('ava').style.backgroundImage=`url(ui/n_avatar_f.webp),url(ui/av_${av}.webp),linear-gradient(#fbeccb,#f1d9a6)`}}$('coins').textContent=S.coins.toLocaleString('es-ES');$('shells').textContent=S.shells;$('lvl').textContent=S.lvl;$('xpbar').style.width=Math.min(100,S.xp/need(S.lvl)*100)+'%';$('xpt').textContent=S.xp+'/'+need(S.lvl);
   const h=happyAvg();$('guests').textContent=G.length+'/'+capacity();$('happy').textContent=Math.round(h)+'%';$('face').style.background=h>=70?'#4cd964':h>=40?'#ffcc00':'#ff3b30';$('appeal').textContent=appeal();$('trashN').textContent=S.trash.length;$('fruitN').textContent=S.fruit;$('fruitStat').classList.toggle('warn',S.fruit<=0&&count('fruit')>0);$('trashStat').style.background=S.trash.length>=5?'rgba(255,59,48,.55)':'';
   $('clock').textContent=(night()>.3?'Noche':'Día')+(pineT>0?` · Piña x2 ${Math.ceil(pineT)} s`:'');
   const wc={};G.forEach(g=>wc[g.want]=(wc[g.want]||0)+1);$('wants').innerHTML='Lo que buscan tus turistas'+WANTS.map(k=>`<div><i style="background:${CAT[k][1]}"></i>${CAT[k][0]}<em>${wc[k]||0}${has(k)?'':' · falta'}</em></div>`).join('');
   document.querySelectorAll('.card[data-id]').forEach(el=>el.classList.toggle('off',S.coins<IT[el.dataset.id].cost))}
 const TABS=[['edif','Atracciones'],['aloj','Alojamiento'],['deco','Decoración'],['playa','Playa'],['amul','Volcán']];
-function buildShop(){if(tab==='playa'&&!ISLAND.sandBuild)tab='edif';$('tabs').innerHTML=TABS.filter(([k])=>k!=='playa'||ISLAND.sandBuild).map(([k,n])=>`<button class="tab${tab===k?' sel':''}" data-k="${k}">${n}</button>`).join('');
+function buildShop(){if(tab==='playa'&&!ISLAND.sandBuild)tab='edif';const mt=new Set(misIds().map(id=>{const it=IT[id];return it.zone?'playa':it.c==='aloj'?'aloj':it.c==='deco'?'deco':'edif'}));$('tabs').innerHTML=TABS.filter(([k])=>k!=='playa'||ISLAND.sandBuild).map(([k,n])=>`<button class="tab${tab===k?' sel':''}" data-k="${k}">${n}${mt.has(k)?'<img class="misx t" src="ui/i_excl.webp" alt="">':''}</button>`).join('');$('shopBtn').classList.toggle('hasmis',misIds().length>0);
   $('tabs').querySelectorAll('.tab').forEach(el=>el.onclick=()=>{tab=el.dataset.k;buildShop()});
   const e=EXP[S.ring];
-  let h=`<button class="tool${tool==='expand'?' sel':''}" data-t="expand"><img class="tico" src="ui/n_islands.webp" alt="">Mis islas<small>${S.owned.length} de ${islTotal()}</small></button>`;
+  let h='';
   if(tab==='amul')h+=CHARMS.map(ch=>`<button class="card" data-ch="${ch.id}"><div class="n">${ch.n}</div><canvas width="152" height="128"></canvas><div><div class="p"><span class="shell"></span>${costOf(ch)}</div><div class="d">${ch.txt}. Échalo al volcán.</div></div><span class="buy use">Usar</span></button>`).join('');
-  else h+=Object.keys(IT).filter(id=>{const c=IT[id].c;if(tab==='playa')return !!IT[id].zone;if(IT[id].zone)return false;return tab==='aloj'?c==='aloj':tab==='deco'?c==='deco':c!=='aloj'&&c!=='deco'}).map(id=>{const it=IT[id];return `<button class="card${tool===id?' sel':''}${S.coins<it.cost?' off':''}" data-id="${id}"><div class="n">${it.n}</div><canvas width="152" height="128"></canvas>${(n=>`<span class="own${n?'':' zero'}" title="Los que tienes en esta isla">Tienes ${n}</span>`)(count(id))}<span class="chip" style="background:${CAT[it.c][1]}">${CAT[it.c][0]}</span><div><div class="p"><span class="coin"></span>${it.cost}</div><div class="d">${DESC[id]}</div></div><span class="buy">${tool===id?'Elegido':'Comprar'}</span>${S.lvl<it.lvl?`<div class="lock">Nivel ${it.lvl}</div>`:''}</button>`}).join('');
+  else h+=Object.keys(IT).sort((x,y)=>misIds().includes(y)-misIds().includes(x)).filter(id=>{const c=IT[id].c;if(tab==='playa')return !!IT[id].zone;if(IT[id].zone)return false;return tab==='aloj'?c==='aloj':tab==='deco'?c==='deco':c!=='aloj'&&c!=='deco'}).map(id=>{const it=IT[id];return `<button class="card${tool===id?' sel':''}${S.coins<it.cost?' off':''}" data-id="${id}">${misIds().includes(id)?'<img class="misx" src="ui/i_excl.webp" alt="Misión" title="¡Lo pide tu misión!">':''}<div class="n">${it.n}</div><canvas width="152" height="128"></canvas>${(n=>`<span class="own${n?'':' zero'}" title="Los que tienes en esta isla">Tienes ${n}</span>`)(count(id))}<span class="chip" style="background:${CAT[it.c][1]}">${CAT[it.c][0]}</span><div><div class="p"><span class="coin"></span>${it.cost}</div><div class="d">${DESC[id]}</div></div><span class="buy">${tool===id?'Elegido':'Comprar'}</span>${S.lvl<it.lvl?`<div class="lock">Nivel ${it.lvl}</div>`:''}</button>`}).join('');
   const row=$('shop');row.innerHTML=h;
-  row.querySelectorAll('.card[data-id]').forEach(el=>{const id=el.dataset.id,c=el.querySelector('canvas').getContext('2d'),big=IT[id].sz>1||IT[id].h>70;c.scale(2,2);c.translate(38,big?46:56);if(big)c.scale(.55,.55);if(sprOf(id,0)){const im=sprOf(id,0),w=SPRDEF[id][0],h=w*im.height/im.width,f=Math.min(70/w,60/h);c.setTransform(2,0,0,2,0,0);c.translate(38,62);c.scale(f,f);drawSpr(c,id,0,0,-TH/2*IT[id].sz-4,0)}else D[id](c,0,0,0,0);
+  row.querySelectorAll('.card[data-id]').forEach(el=>{const id=el.dataset.id,c=el.querySelector('canvas').getContext('2d'),big=IT[id].sz>1||IT[id].h>70;c.scale(2,2);c.translate(38,big?46:56);if(big)c.scale(.55,.55);if(sprOf(id,0)){const im=sprOf(id,0),w=SPRDEF[id][0],h=w*im.height/im.width,f=Math.min(70/w,60/h);c.setTransform(2,0,0,2,0,0);c.translate(38,62);c.scale(f,f);drawSpr(c,id,0,0,-TH/2*IT[id].sz-4,0)}else if(D[id])D[id](c,0,0,0,0);
     el.onclick=()=>{if(S.lvl<IT[id].lvl){toast(`Se desbloquea en el nivel ${IT[id].lvl}`);return}tool=tool===id?null:id;moving=null;buildShop();if(tool)shopOpen(false)}});
   row.querySelectorAll('.card[data-ch]').forEach(el=>{const ch=CHARMS.find(k=>k.id===el.dataset.ch),c=el.querySelector('canvas').getContext('2d');c.scale(2,2);c.translate(38,34);
     if(ch.id==='happy'){circ(c,0,0,16,'#4cd964',1);c.fillStyle='#222';c.fillRect(-7,-6,4,4);c.fillRect(3,-6,4,4);c.strokeStyle='#222';c.lineWidth=2.5;c.beginPath();c.arc(0,1,8,.2,2.94);c.stroke()}
@@ -989,7 +1134,7 @@ function buildShop(){if(tab==='playa'&&!ISLAND.sandBuild)tab='edif';$('tabs').in
   row.querySelectorAll('.tool').forEach(el=>el.onclick=()=>{const t=el.dataset.t;if(t==='expand'){showExpand();return}if(t==='carve'){shopOpen(false);showCarve();return}tool=t==='none'?null:(tool===t?null:t);moving=null;buildShop();if(tool)shopOpen(false)})}
 function showAvatars(){modal(`<h2>Elige tu avatar</h2><div class="avg">${AVS.map(k=>`<button class="avc${(S.av||'tiki')===k?' cur':''}" data-av="${k}"><img src="ui/av_${k}.webp" alt=""><span>${AVN[k]}</span></button>`).join('')}</div>`);$('parch').style.width='min(720px,100%)';
   $('parch').querySelectorAll('[data-av]').forEach(b=>b.onclick=()=>{S.av=b.dataset.av;save();hud();closeM();toast('¡Avatar cambiado!')})}
-$('ava').onclick=showAvatars;
+$('ava').onclick=showAvatars;$('islBtn').onclick=e=>{e.stopPropagation();showExpand()};$('gardBtn').onclick=e=>{e.stopPropagation();showWork('gard')};$('trashBtn').onclick=e=>{e.stopPropagation();showWork('trash')};setInterval(workUI,15000);
 function showRename(){modal(`<h2>Nombre de tu isla</h2><form id="rnF" class="lform"><label>Ponle un nombre a ${esc(islNm())}<input id="rnI" maxlength="24" value="${esc(islNm())}" required></label><p class="lerr" id="rnE"></p><div class="btns"><button class="b3 g" type="submit">Guardar</button>${S.inames&&S.inames[S.isl]?'<button class="b3 r" type="button" id="rnR">Nombre original</button>':''}</div></form>`);
   const inp=$('rnI');inp.focus();inp.select();
   $('rnF').onsubmit=e=>{e.preventDefault();const v=inp.value.replace(/\s+/g,' ').trim();if(v.length<2){$('rnE').textContent='Escribe al menos 2 letras.';return}S.inames=S.inames||{};S.inames[S.isl]=v;save();hud();closeM();toast('¡Isla renombrada!')};
@@ -1020,51 +1165,52 @@ function showCarve(){
   if(carveLeft()>0){modal(`<h2>Taller tiki</h2><img src="ui/mg_half.webp" alt="" style="height:130px"><p style="font-weight:800">Tus herramientas se están afilando.<br>Podrás tallar otro tiki en <b>${fmtT(carveLeft())}</b>.</p><p style="font-weight:700;margin-top:0">¿No quieres esperar? Paga a un carpintero para afilarlas ya.<br><small style="font-weight:700;color:#8a5a2b">El precio sube con tu nivel: 100 monedas por nivel.</small></p><div class="btns"><button class="b3 g" id="cvPay"${S.coins<carvePay()?' disabled':''}>Tallar ya · ${carvePay()} monedas</button><button class="b3 r" id="cvOk">Esperar</button></div>${S.coins<carvePay()?'<p style="font-weight:700;color:#b8352b">No tienes monedas suficientes.</p>':''}`);$('cvOk').onclick=closeM;
     $('cvPay').onclick=()=>{if(S.coins<carvePay()){toast('No tienes monedas suficientes');return}S.coins-=carvePay();S.carveT=0;save();hud();carveUI();showCarve()};return}
   modal(`<h2>Taller tiki</h2><p style="margin:0 0 8px;font-weight:800">Pulsa cuando la gubia esté en la zona <span style="color:#3f9a1c">verde</span> para tallar. ¡En la <span style="color:#c98a00">dorada</span> es un golpe perfecto! Tres fallos y el tiki se rompe.</p>
-  <canvas id="cvc" width="560" height="440" style="width:100%;max-width:560px;border-radius:14px;background:radial-gradient(circle at 50% 35%,#fff8e4,#f1d9a6);touch-action:manipulation;cursor:pointer"></canvas>
+  <canvas id="cvc" width="560" height="470" style="width:100%;max-width:560px;border-radius:14px;background:radial-gradient(circle at 50% 35%,#fff8e4,#f1d9a6);touch-action:manipulation;cursor:pointer"></canvas>
   <div class="btns" style="margin-top:10px"><button class="b3 g" id="cvHit">¡Tallar!</button></div>`);
   $('parch').style.width='min(640px,100%)';S.carveT=Date.now();save();carveUI();
   const ld=n=>{const i=new Image();i.src=`ui/${n}.webp`;return i};
-  const I={log:ld('mg_log'),half:ld('mg_half'),done:ld('mg_done'),broken:ld('mg_broken'),chisel:ld('mg_chisel'),mallet:ld('mg_mallet'),bench:ld('mg_bench'),bar:ld('mg_bar'),chips:[1,2,3,4,5].map(k=>ld('mg_chip'+k))};
+  const I={log:ld('mg_log'),half:ld('mg_half'),done:ld('mg_done'),broken:ld('mg_broken'),chisel:ld('mg_chisel'),mallet:ld('mg_mallet'),bar:ld('mg_bar'),chips:[1,2,3,4,5].map(k=>ld('mg_chip'+k))};
   const ok=i=>i.complete&&i.naturalWidth;
-  const cv=$('cvc'),c=cv.getContext('2d'),W=cv.width,H=cv.height;
-  const N=8;let hit=0,pts=0,miss=0,pos=0,dir=1,speed=.75,done=false,broke=false,fx=[],cracks=[],flash=null,swing=0,last=performance.now(),zone=newZone(),raf;
-  function newZone(){const g=Math.max(.13,.24-hit*.014),p=g*.32,cx=.2+Math.random()*.6;return {a:cx-g/2,b:cx+g/2,pa:cx-p/2,pb:cx+p/2}}
-  // layout
-  const benchW=250,benchH=benchW*256/277,benchX=W/2-benchW/2,benchY=H-66-benchH;
-  const logH=200,logW=logH*147/274,logX=W/2-logW/2-10,logY=benchY+benchH*.42-logH;
-  function img(i,x,y,w,h){if(ok(i))c.drawImage(i,x,y,w,h)}
-  function reveal(i,frac){if(!ok(i)||frac<=0)return;const w=logH*i.width/i.height;c.save();c.beginPath();c.rect(W/2-w/2-10-4,logY-6,w+8,(logH+12)*frac);c.clip();c.drawImage(i,W/2-w/2-10,logY,w,logH);c.restore()}
+  const cv=$('cvc'),c=cv.getContext('2d');cv.height=470;const W=cv.width,H=cv.height;
+  const N=8;let hit=0,pts=0,miss=0,pos=0,dir=1,speed=.5,done=false,broke=false,fx=[],cracks=[],flash=null,swing=0,last=performance.now(),zone=newZone(),raf,stage=0,prevStage=0,fade=1;
+  function newZone(){const g=Math.max(.22,.36-hit*.016),p=g*.38,cx=.22+Math.random()*.56;return {a:cx-g/2,b:cx+g/2,pa:cx-p/2,pb:cx+p/2}}
+  const LH=250,GX=W/2,GY=345,stg=()=>broke?3:hit>=6?2:hit>=3?1:0,SIMG=()=>[I.log,I.half,I.done,I.broken];
+  function drawStage(k,a){const im=SIMG()[k];if(!ok(im))return;const h=k===3?LH*1.02:LH,w=h*im.width/im.height;c.globalAlpha=a;c.drawImage(im,GX-w/2,GY-h,w,h);c.globalAlpha=1}
   function draw(t){const dt=Math.min(.05,(t-last)/1000);last=t;
     if(!done){pos+=dir*speed*dt;if(pos>1){pos=1;dir=-1}if(pos<0){pos=0;dir=1}}
     c.clearRect(0,0,W,H);
-    img(I.bench,benchX,benchY,benchW,benchH);
-    if(broke){const bw=logH*1.05*182/272;img(I.broken,W/2-bw/2-10,logY-6,bw,logH*1.05)}
-    else{
-      if(hit<4){img(I.log,logX,logY,logW,logH);reveal(I.half,hit/4)}
-      else{const w=logH*140/268;img(I.half,W/2-w/2-10,logY,w,logH);reveal(I.done,(hit-4)/4)}
-      c.save();c.beginPath();c.rect(logX,logY,logW,logH);c.clip();c.strokeStyle='#3b200d';c.lineWidth=3;for(const k of cracks){c.beginPath();c.moveTo(k[0],k[1]);for(let j=2;j<k.length;j+=2)c.lineTo(k[j],k[j+1]);c.stroke()}c.restore()}
-    // tools: chisel against the log at the carving line, mallet swings onto it
-    const ly=logY+Math.min(.92,.12+hit/N*.8)*logH,sw=swing>0?Math.sin(Math.min(1,swing/0.22)*Math.PI):0;if(swing>0)swing=Math.max(0,swing-dt);
-    if(!broke&&!done||swing>0){c.save();c.translate(logX+logW-6+sw*6,ly);c.rotate(-.35);img(I.chisel,-8,-60,62,67);c.restore();
-      c.save();c.translate(logX+logW+70,ly-70);c.rotate(-.9+sw*1.1);img(I.mallet,-22,-70,60,68);c.restore()}
-    // chips
-    fx=fx.filter(f=>(f.t+=dt)<.9);for(const f of fx){f.x+=f.vx*dt;f.y+=f.vy*dt;f.vy+=650*dt;f.r+=f.vr*dt;c.save();c.globalAlpha=Math.min(1,2*(1-f.t/.9));c.translate(f.x,f.y);c.rotate(f.r);img(f.i,-f.s/2,-f.s/2,f.s,f.s*f.i.height/(f.i.width||1));c.restore()}
-    // bamboo meter
-    const BX=W/2-200,BW=400,BY=H-30,BH=48;img(I.bar,BX,BY-BH/2,BW,BH);
-    const X0=BX+BW*.045,X1=BX+BW*.97,ty=BY-8,th=16;
-    c.globalAlpha=.9;c.fillStyle='#e2574c';c.beginPath();c.roundRect(X0,ty,X1-X0,th,8);c.fill();
-    c.fillStyle='#6cc644';c.fillRect(X0+(X1-X0)*zone.a,ty,(X1-X0)*(zone.b-zone.a),th);c.fillStyle='#ffd23f';c.fillRect(X0+(X1-X0)*zone.pa,ty,(X1-X0)*(zone.pb-zone.pa),th);c.globalAlpha=1;
-    const nx=X0+(X1-X0)*pos;c.fillStyle='#fff';c.strokeStyle='#3b200d';c.lineWidth=3;c.beginPath();c.moveTo(nx,ty-4);c.lineTo(nx-10,ty-22);c.lineTo(nx+10,ty-22);c.closePath();c.fill();c.stroke();c.fillRect(nx-2,ty-2,4,th+4);c.strokeRect(nx-2,ty-2,4,th+4);
-    c.font='22px "Lilita One",sans-serif';c.textAlign='left';c.lineWidth=5;c.strokeStyle='#fff4dc';c.fillStyle='#7a3b1c';c.strokeText(`Golpes ${hit}/${N}`,16,32);c.fillText(`Golpes ${hit}/${N}`,16,32);c.textAlign='right';const ft='Fallos '+'✖'.repeat(miss)+'○'.repeat(3-miss);c.strokeText(ft,W-16,32);c.fillText(ft,W-16,32);
-    if(flash){flash.t+=dt;c.textAlign='center';c.font='36px "Lilita One",sans-serif';c.lineWidth=6;c.strokeStyle='#3b200d';c.fillStyle=flash.col;c.globalAlpha=Math.max(0,1-flash.t/0.9);const yy=logY+40-flash.t*40;c.strokeText(flash.txt,W/2-10,yy);c.fillText(flash.txt,W/2-10,yy);c.globalAlpha=1;if(flash.t>.9)flash=null}
+    // suelo
+    const gg=c.createRadialGradient(GX,GY,10,GX,GY,190);gg.addColorStop(0,'rgba(120,80,40,.28)');gg.addColorStop(1,'rgba(120,80,40,0)');c.fillStyle=gg;c.beginPath();c.ellipse(GX,GY,190,42,0,0,7);c.fill();
+    c.fillStyle='rgba(0,0,0,.18)';c.beginPath();c.ellipse(GX,GY-4,78,16,0,0,7);c.fill();
+    // tiki (fundido entre fases)
+    const st=stg();if(st!==stage){prevStage=stage;stage=st;fade=0}fade=Math.min(1,fade+dt*3.5);
+    if(fade<1)drawStage(prevStage,1-fade);drawStage(stage,fade);
+    if(!broke){c.save();c.beginPath();c.rect(GX-70,GY-LH,140,LH);c.clip();c.strokeStyle='#3b200d';c.lineWidth=3;for(const k of cracks){c.beginPath();c.moveTo(k[0],k[1]);for(let j=2;j<k.length;j+=2)c.lineTo(k[j],k[j+1]);c.stroke()}c.restore()}
+    // herramientas: la gubia apoyada en el tronco y el mazo golpeando
+    const ly=GY-LH*(.82-Math.min(hit,N-1)/N*.62),sw=swing>0?Math.sin(Math.min(1,1-swing/0.22)*Math.PI):0;if(swing>0)swing=Math.max(0,swing-dt);
+    if(!done||swing>0){c.save();c.translate(GX+52+sw*5,ly);c.rotate(-.55);if(ok(I.chisel))c.drawImage(I.chisel,-4,-62,64,69);c.restore();
+      c.save();c.translate(GX+122,ly-58);c.rotate(-.35+sw*.9);if(ok(I.mallet))c.drawImage(I.mallet,-40,-84,82,93);c.restore()}
+    // astillas
+    fx=fx.filter(f=>(f.t+=dt)<.9);for(const f of fx){f.x+=f.vx*dt;f.y+=f.vy*dt;f.vy+=650*dt;f.r+=f.vr*dt;c.save();c.globalAlpha=Math.min(1,2*(1-f.t/.9));c.translate(f.x,f.y);c.rotate(f.r);if(ok(f.i))c.drawImage(f.i,-f.s/2,-f.s/2,f.s,f.s*f.i.height/f.i.width);c.restore()}
+    // medidor de bambú
+    const BW=430,BX=W/2-BW/2,BH=50,BY=H-44;if(ok(I.bar))c.drawImage(I.bar,BX,BY-BH/2,BW,BH);
+    const X0=BX+BW*.05,X1=BX+BW*.965,ty=BY-9,th=18;
+    c.fillStyle='#e2574c';c.beginPath();c.roundRect(X0,ty,X1-X0,th,9);c.fill();
+    c.fillStyle='#6cc644';c.beginPath();c.roundRect(X0+(X1-X0)*zone.a,ty,(X1-X0)*(zone.b-zone.a),th,6);c.fill();
+    c.fillStyle='#ffd23f';c.fillRect(X0+(X1-X0)*zone.pa,ty,(X1-X0)*(zone.pb-zone.pa),th);
+    const nx=X0+(X1-X0)*pos;c.fillStyle='#fff';c.strokeStyle='#3b200d';c.lineWidth=3;c.beginPath();c.moveTo(nx,ty-3);c.lineTo(nx-11,ty-22);c.lineTo(nx+11,ty-22);c.closePath();c.fill();c.stroke();c.fillRect(nx-2,ty-2,4,th+4);c.strokeRect(nx-2,ty-2,4,th+4);
+    // marcador
+    const pill=(x,txt,al)=>{c.font='20px "Lilita One",sans-serif';const w=c.measureText(txt).width+24,x0=al==='left'?x:x-w;c.fillStyle='rgba(255,246,220,.92)';c.strokeStyle='#b5762f';c.lineWidth=3;c.beginPath();c.roundRect(x0,12,w,34,17);c.fill();c.stroke();c.fillStyle='#7a3b1c';c.textAlign='left';c.fillText(txt,x0+12,36)};
+    pill(12,`Golpes ${hit}/${N}`,'left');pill(W-12,'Fallos '+'✖'.repeat(miss)+'○'.repeat(3-miss),'right');
+    if(flash){flash.t+=dt;c.textAlign='center';c.font='32px "Lilita One",sans-serif';c.lineWidth=7;c.strokeStyle='#3b200d';c.fillStyle=flash.col;c.globalAlpha=Math.max(0,1-flash.t/0.9);const yy=GY-LH*.55-flash.t*30;c.strokeText(flash.txt,GX-170,yy);c.fillText(flash.txt,GX-170,yy);c.globalAlpha=1;if(flash.t>.9)flash=null}
     if($('cvc')===cv&&$('modal').classList.contains('on'))raf=requestAnimationFrame(draw)}
   raf=requestAnimationFrame(draw);
-  function chips(n){const y=logY+Math.min(.92,.12+hit/N*.8)*logH;for(let k=0;k<n;k++)fx.push({x:logX+logW*.5+(Math.random()-.3)*logW,y,vx:(Math.random()-.4)*380,vy:-180-Math.random()*260,r:Math.random()*6,vr:(Math.random()-.5)*14,s:14+Math.random()*12,i:pick(I.chips),t:0})}
+  function chips(n){const y=GY-LH*(.82-Math.min(hit,N-1)/N*.62);for(let k=0;k<n;k++)fx.push({x:GX+40,y,vx:(Math.random()-.2)*340,vy:-160-Math.random()*240,r:Math.random()*6,vr:(Math.random()-.5)*14,s:14+Math.random()*12,i:pick(I.chips),t:0})}
   function strike(){if(done)return;swing=.22;
     if(pos>=zone.pa&&pos<=zone.pb){pts+=2;chips(12);hit++;flash={txt:'¡Perfecto!',col:'#ffd23f',t:0}}
     else if(pos>=zone.a&&pos<=zone.b){pts+=1;chips(7);hit++;flash={txt:'¡Bien!',col:'#8ef27a',t:0}}
-    else{miss++;const x=logX+15+Math.random()*(logW-30),y=logY+30+Math.random()*(logH-80);cracks.push([x,y,x+10,y+18,x-6,y+34,x+9,y+56]);flash={txt:'¡Ups!',col:'#ff6b5e',t:0}}
-    speed+=.09;zone=newZone();
+    else{miss++;const x=GX-40+Math.random()*60,y=GY-LH+50+Math.random()*(LH-110);cracks.push([x,y,x+10,y+18,x-6,y+34,x+9,y+56]);flash={txt:'¡Ups!',col:'#ff6b5e',t:0}}
+    speed+=.05;zone=newZone();
     if(hit>=N||miss>=3)end()}
   function end(){done=true;broke=miss>=3;if(broke){chips(16);flash={txt:'¡Crac!',col:'#ff6b5e',t:0}}
     const sh=broke?0:pts>=14?3:pts>=10?2:1,co=broke?10:pts*5;if(!broke)S.carved=(S.carved||0)+1;S.shells+=sh;S.coins+=co;gain(broke?2:8);save();hud();
@@ -1073,13 +1219,90 @@ function showCarve(){
       modal(`<h2>${broke?'¡El tiki se ha roto!':pts>=14?'¡Obra maestra!':'¡Tiki terminado!'}</h2><img src="ui/${broke?'mg_broken':'mg_done'}.webp" alt="" style="height:150px">${broke?'':`<div style="display:flex;gap:6px;justify-content:center;align-items:flex-end;margin:4px 0">${stars}</div>`}<div class="ul" style="padding-right:18px;text-align:center"><p>Puntos de tallado: ${pts} de ${N*2}</p><p>${sh?`Ganas <b>${sh} ${sh>1?'conchas':'concha'}</b> y ${co} monedas`:`Ganas ${co} monedas por el esfuerzo`}</p></div><p style="font-weight:700">Podrás volver a tallar dentro de 10 minutos.</p><div class="btns"><button class="b3 g" id="cvOk">¡Genial!</button></div>`);$('cvOk').onclick=closeM},1100)}
   $('cvHit').onclick=strike;cv.onpointerdown=e=>{e.preventDefault();strike()};
   const kd=e=>{if($('cvc')!==cv){removeEventListener('keydown',kd);return}if(e.code==='Space'){e.preventDefault();strike()}};addEventListener('keydown',kd)}
+// ---------- Trabajadores de pago (jardinero y barrendero) ----------
+const WORK_H=3600e3,WORK_PAY=10;
+const WK={
+ gard:{name:'Jardinero',pre:'gd',H:{carry:56,pick:52,rest:52,walk:50},imgs:['front','back','left','right','pick','carry','sit'],rest:'sit',done:'El jardinero ha terminado su turno',
+  txt:'Contrata al jardinero y recogerá él solo la fruta de todos tus árboles mientras dure su turno.',stat:'Fruta recogida por él',
+  find(){return S.b.filter(b=>ripe(b)).map(b=>({ref:b,slots:wSlots(b.x,b.y,IT[b.id].sz),pos:center(b)}))},
+  alive(o){return S.b.includes(o)&&ripe(o)},act(o){harvest(o)}},
+ trash:{name:'Barrendero',pre:'bs',H:{carry:52,pick:42,rest:52,walk:50},imgs:['front','backl','backr','left','right','pick','carry','rest'],rest:'rest',done:'El barrendero ha terminado su turno',
+  txt:'Contrata al barrendero y recogerá él solo toda la basura de la isla mientras dure su turno.',stat:'Basura recogida por él',
+  find(){return S.trash.map(r=>({ref:r,slots:walkable(r.x,r.y)?[{x:r.x,y:r.y}]:wSlots(r.x,r.y,1),pos:iso(r.x+.5,r.y+.5)}))},
+  alive(o){return S.trash.includes(o)},act(o){const i=S.trash.indexOf(o);if(i>=0)cleanTrash(i)}}};
+for(const k in WK){const w=WK[k];w.im={};for(const n of w.imgs){const i=new Image();i.src=`ui/${w.pre}_${n}.webp`;w.im[n]=i}w.g=null}
+const BIN=(()=>{const i=new Image();i.src='ui/bs_bin.webp';return i})();
+const wKey=k=>k==='gard'?'gard':'bsT',wOn=k=>(S[wKey(k)]||0)>Date.now(),wLeft=k=>Math.max(0,(S[wKey(k)]||0)-Date.now());
+function wSlots(x0,y0,z){const r=[];for(let i=-1;i<=z;i++)for(let j=-1;j<=z;j++){if(i>=0&&i<z&&j>=0&&j<z)continue;if(walkable(x0+i,y0+j))r.push({x:x0+i,y:y0+j})}return r}
+function updW(dt){for(const k in WK)updOne(k,dt)}
+function updOne(k,dt){const w=WK[k];
+  if(!wOn(k)){if(w.g){w.g=null;toast(w.done);workUI()}return}
+  if(!w.g)w.g={x:SPAWN.x+.5,y:SPAWN.y+.5,tx:0,ty:0,path:[],st:'idle',t:0,ph:Math.random()*6,vx:0,vy:1,tb:null,face:1};
+  const g=w.g;
+  if(g.st==='pick'){g.t-=dt;if(g.t<=0){if(g.tb&&w.alive(g.tb)){w.act(g.tb);S[k+'N']=(S[k+'N']||0)+1}g.st='carry';g.t=1.2}return}
+  if(g.st==='carry'){g.t-=dt;if(g.t<=0)g.st='idle';return}
+  if(g.st==='rest'){g.t-=dt;if(g.t>0)return;g.st='idle'}
+  if(g.st==='idle'){let best=null;
+    for(const o of w.find()){for(const sl of o.slots.sort((a,b)=>Math.hypot(a.x+.5-g.x,a.y+.5-g.y)-Math.hypot(b.x+.5-g.x,b.y+.5-g.y)).slice(0,2)){const p=route({x:g.x,y:g.y,tx:sl.x+.5,ty:sl.y+.5});if(!p)continue;if(!best||p.length<best.p.length)best={o,sl,p};break}}
+    if(best){g.tb=best.o.ref;g.pos=best.o.pos;g.path=best.p;g.tx=best.sl.x+.5;g.ty=best.sl.y+.5;g.st='walk'}else{g.st='rest';g.t=5}return}
+  if(g.st==='walk'){if(!g.tb||!w.alive(g.tb)){g.st='idle';return}
+    const wp=g.path.length?g.path[0]:{x:g.tx,y:g.ty},dx=wp.x-g.x,dy=wp.y-g.y,d=Math.hypot(dx,dy);
+    if(d<.08){if(g.path.length){g.path.shift();return}const q=iso(g.x,g.y);g.face=g.pos.x>=q.x?1:-1;g.st='pick';g.t=1.4;return}
+    const st=Math.min(d,1.5*dt);g.vx=dx/d;g.vy=dy/d;g.x+=g.vx*st;g.y+=g.vy*st;g.ph+=dt*9}}
+function drawW(c,k){const w=WK[k],g=w.g,p=iso(g.x,g.y);let n,bob=0,flip=false;
+  if(g.st==='walk'){const sx=g.vx-g.vy,sy=(g.vx+g.vy)/2,side=Math.abs(sx)>Math.abs(sy)*1.1;
+    if(k==='gard')n=side?(sx>0?'right':'left'):(sy>0?'front':'back');else n=side?(sx>0?'right':'left'):(sy>0?'front':(sx<0?'backl':'backr'));bob=-Math.abs(Math.sin(g.ph))*2.5}
+  else{n=g.st==='pick'?'pick':g.st==='carry'?'carry':g.st==='rest'?w.rest:'front';flip=(g.st==='pick'||g.st==='carry')&&g.face<0}
+  const im=w.im[n];if(!im||!im.complete||!im.naturalWidth)return;const H=w.H[g.st==='walk'||g.st==='idle'?'walk':g.st]||50,wd=H*im.width/im.height;
+  if(k==='trash'&&g.st==='rest'&&BIN.complete&&BIN.naturalWidth){shadow(c,p.x+20,p.y+3,10);c.drawImage(BIN,p.x+8,p.y-30,26,32)}
+  shadow(c,p.x,p.y-1,11);c.save();c.translate(p.x,p.y+bob);if(g.st==='walk')c.rotate(Math.sin(g.ph)*.05);if(flip)c.scale(-1,1);c.drawImage(im,-wd/2,-H+2,wd,H);c.restore();
+  if(g.st==='pick'){const t=performance.now()/180;for(let i=0;i<3;i++){const a=t+i*2.1;c.fillStyle=k==='gard'?'rgba(255,210,80,.9)':'rgba(140,255,140,.9)';c.beginPath();c.arc(p.x+g.face*14+Math.cos(a)*6,p.y-(k==='gard'?50:20)+Math.sin(a)*4,1.8,0,7);c.fill()}}}
+function workUI(){for(const k in WK){const b=$(k+'Btn');if(!b)continue;const on=wOn(k);b.classList.toggle('on',on);b.querySelector('span').textContent=on?fmtT(wLeft(k)):WK[k].name}}
+function showWork(k){const w=WK[k],on=wOn(k),port=`ui/${w.pre}_portrait.webp`;
+  modal(`<h2>${w.name}</h2><div class="exgrid"><img src="${port}" alt="" style="width:100%;max-width:220px;margin:auto"><div><p style="font-weight:800;margin-top:0">${on?`Está trabajando en tu isla. Le queda <b>${fmtT(wLeft(k))}</b> de turno.`:w.txt}</p><div class="ul" style="padding-right:18px;margin:8px 0"><p>Turno de 1 hora · <b>${WORK_PAY} conchas</b></p><p style="font-size:14px">${w.stat}: ${S[k+'N']||0} veces</p></div><p style="font-size:13px;font-weight:700;color:#8a5a2b">Solo trabaja mientras el juego está abierto.</p></div></div><div class="btns"><button class="b3 g" id="wkHire"${S.shells<WORK_PAY?' disabled':''}>${on?'Ampliar 1 hora':'Contratar'} · ${WORK_PAY} conchas</button><button class="b3 r" id="wkNo">Cerrar</button></div>${S.shells<WORK_PAY?'<p style="font-weight:700;color:#b8352b">No tienes conchas suficientes.</p>':''}`);
+  $('parch').style.width='min(620px,100%)';$('wkNo').onclick=closeM;
+  $('wkHire').onclick=()=>{if(S.shells<WORK_PAY){toast('No tienes conchas suficientes');return}S.shells-=WORK_PAY;S[wKey(k)]=Math.max(Date.now(),S[wKey(k)]||0)+WORK_H;save();hud();workUI();closeM();toast(on?'¡Turno ampliado una hora!':`¡El ${w.name.toLowerCase()} ya está en camino!`)}}
+
+// ---------- Puesto de zumos: investigación de recetas ----------
+const jzMax=()=>S.b.filter(b=>b.id==='juice').reduce((m,b)=>Math.max(m,bu(b)+1),0);
+function jzTick(){const z=jzS();if(z.r&&z.r.end<=Date.now()){const j=JZ.find(x=>x.id===z.r.id);z.r=null;if(j&&!z.k.includes(j.id)){z.k.push(j.id);S.jzN=(S.jzN||0)+1;toast(`¡Nueva receta: ${j.n}! Tus puestos de zumos ganan más`);save();if(jzOpen())showJuice()}}}
+setInterval(jzTick,2000);
+function jzIcon(j,lock){return `<img class="jzim" src="ui/${lock?'jz_lock':'jz_'+j.id}.webp" alt="">`}
+const jzOpen=()=>!!$('jzList')&&$('modal').classList.contains('on');
+function showJuice(){jzTick();const z=jzS(),lv=jzMax();
+  const row=j=>{const known=z.k.includes(j.id),res=z.r&&z.r.id===j.id,lock=lv<j.need,c=j.cost;
+    let act;if(known)act=`<span class="jzok"><img src="ui/jz_ok.webp" alt="">En la carta</span>`;
+    else if(res){const left=Math.max(0,z.r.end-Date.now()),pct=100-left/(j.t*1e3)*100,sk=Math.max(1,Math.ceil(left/60000));act=`<div class="jzbar"><i style="width:${pct}%"></i></div><small class="jzt2"><img src="ui/jz_hour.webp" alt="">Faltan ${fmtT(left)}</small><button class="b3 g" data-fast="${sk}" style="font-size:13px">Terminar ya · ${sk} 🐚</button>`}
+    else if(lock)act=`<span class="jzlk">🔒 Mejora el puesto a nivel ${j.need}</span>`;
+    else{const can=!z.r&&S.fruit>=(c.f||0)&&S.coins>=(c.c||0)&&S.shells>=(c.sh||0);act=`<small class="jzt2">${c.f} fruta · ${c.c} monedas${c.sh?` · ${c.sh} conchas`:''} · <img src="ui/jz_hour.webp" alt="">${fmtT(j.t*1e3)}</small><button class="b3 g jzgo" data-res="${j.id}" ${can?'':'disabled'} style="font-size:14px"><img src="ui/jz_blender.webp" alt="">${z.r?'Ya investigas otra':'Investigar'}</button>`}
+    return `<div class="jzr${known?' kn':''}">${jzIcon(j,lock&&!known)}<div class="jzt"><b>${j.n}</b><small>${j.b?`+${Math.round(j.b*100)} % monedas en tus puestos de zumos`:'La receta de la casa'}</small></div><div class="jza">${act}</div></div>`};
+  modal(`<h2>Recetas de zumo</h2><div class="jzhd"><img src="ui/jz_book.webp" alt=""><p>Investiga recetas nuevas: tus puestos de zumos usan siempre la mejor y ganan más monedas. Ahora: <span style="color:#3f9a1c">+${Math.round(jzBonus()*100)} %</span></p><span class="jzfr"><img src="ui/jz_basket.webp" alt="">${S.fruit}</span></div><div class="jzl" id="jzList">${JZ.map(row).join('')}</div>`);
+  $('parch').style.width='min(640px,100%)';
+  $('parch').querySelectorAll('[data-res]').forEach(b=>b.onclick=()=>{const j=JZ.find(x=>x.id===b.dataset.res),c=j.cost;if(z.r||S.fruit<(c.f||0)||S.coins<(c.c||0)||S.shells<(c.sh||0)){toast('No tienes lo necesario');return}S.fruit-=c.f||0;S.coins-=c.c||0;S.shells-=c.sh||0;z.r={id:j.id,end:Date.now()+j.t*1e3};save();hud();toast(`Investigando: ${j.n}`);showJuice()});
+  $('parch').querySelectorAll('[data-fast]').forEach(b=>b.onclick=()=>{const n=+b.dataset.fast;if(S.shells<n){toast('No tienes conchas suficientes');return}S.shells-=n;z.r.end=Date.now();save();hud();jzTick()});
+  clearTimeout(showJuice.t);showJuice.t=setTimeout(()=>{if(jzOpen()&&z.r)showJuice()},5000)}
+
 function shopOpen(o){$('shopP').classList.toggle('open',o);$('shopBg').classList.toggle('on',o);$('shopBtn').classList.toggle('on',o)}
 $('shopBtn').onclick=()=>shopOpen(!$('shopP').classList.contains('open'));$('shopX').onclick=()=>shopOpen(false);$('shopBg').onclick=()=>shopOpen(false);
-let misSeen=-1;$('misBtn').onclick=()=>{const on=!$('mis').classList.contains('on');$('mis').classList.toggle('on',on);if(on){misSeen=S.mi;$('misDot').hidden=true;$('misBtn').classList.remove('new')}};
+let misSeen=-1;$('misBtn').onclick=()=>{misSeen=S.isl+':'+miGet();$('misDot').hidden=true;$('misBtn').classList.remove('new');showMisMenu(S.isl)};
+function showMisMenu(isl){const L=MISL[isl]||MIS,pr=Math.min(L.length,(S.mis||{})[isl]||0),here=isl===S.isl,pct=Math.round(pr/L.length*100);
+  const own=[...S.owned].sort((a,b)=>(ISLANDS[a].tier||1)-(ISLANDS[b].tier||1)||a-b);
+  const rw=m=>`<span class="mrw"><span class="coin"></span>${m.r.toLocaleString('es-ES')}${m.sh?`<span class="shell"></span>${m.sh}`:''}</span>`;
+  const row=(m,i)=>{const st=i<pr?'done':i===pr?'now':'todo';
+    return `<div class="mrow ${st}"><span class="mst"><img src="ui/mm_${st==='done'?'ok':st==='now'?'spy':'lock'}.webp" alt=""></span><div class="mtx"><b>${i+1}. ${m.t}</b>${st==='now'?`<small>${here?'Tu misión actual':'Misión actual de esta isla'}</small>`:st==='done'?'<small>Completada</small>':''}</div>${rw(m)}${st==='now'&&here&&m.ids?`<button class="b3 g mgo" data-go="1">Ir a la tienda</button>`:''}</div>`};
+  const sec=(t,arr)=>arr.length?`<h4 class="msec">${t}</h4>${arr.join('')}`:'';
+  const rows=L.map(row),now=rows.slice(pr,pr+1),done=rows.slice(0,pr).reverse(),todo=rows.slice(pr+1);
+  modal(`<h2>Misiones</h2>${own.length>1?`<div class="vtabs">${own.map(i=>`<button class="vtab${i===isl?' on':''}" data-mi="${i}">${esc(islNm(i))}${i===S.isl?' <i>📍</i>':''}</button>`).join('')}</div>`:''}
+   <div class="mhead"><img class="mico" src="ui/mm_${pr>=L.length?'medal':'chest'}.webp" alt=""><span>${esc(islNm(isl))}</span><div class="mbar"><i style="width:calc(${pct}% * .66)"></i></div><b>${pr} / ${L.length}</b></div>
+   ${pr>=L.length?'<div class="mdone"><img src="ui/mm_medal.webp" alt="">¡Has completado todas las misiones de esta isla!</div>':''}
+   <div class="mlist">${sec('Ahora',now)}${sec('Pendientes',todo)}${sec('Hechas',done)}</div>`);
+  $('parch').style.width='min(640px,100%)';
+  $('parch').querySelectorAll('[data-mi]').forEach(b=>b.onclick=()=>showMisMenu(+b.dataset.mi));
+  const g=$('parch').querySelector('[data-go]');if(g)g.onclick=()=>{closeM();const id=misIds()[0];if(id){const it=IT[id];tab=it.zone?'playa':it.c==='aloj'?'aloj':it.c==='deco'?'deco':'edif'}buildShop();shopOpen(true)}}
 $('helpBtn').onclick=()=>modal(`<h2>Cómo se juega</h2><div style="text-align:left;font-weight:700;line-height:1.5"><p>🛖 Abre la <b>Tienda</b> (abajo a la izquierda), elige un edificio y tócalo en la isla para colocarlo.</p><p>🪙 Toca las monedas que salen de tus atracciones para recogerlas.</p><p>🙂 Toca a un turista triste para darle un raspado (10 monedas).</p><p>🗑️ Recoge la basura tocándola: si hay mucha, los turistas se enfadan.</p><p>🏗️ Toca cualquier edificio para mejorarlo, moverlo, rotarlo o venderlo.</p><p>⛵ Pulsa el barco <b>VIAJAR</b> para ir a tus otras islas.</p><p>🏆 En <b>Amigos</b> puedes visitar las islas de tus amigos, recoger su basura y enviarles regalos.</p><p>🔍 Arrastra para moverte por la isla y usa la rueda o los botones + y − para el zoom.</p></div><div class="btns"><button class="b3 g" onclick="document.getElementById('modal').classList.remove('on')">¡Entendido!</button></div>`);
 
 for(const b of S.b)if((b.u||0)>=maxU(b)){b.u=maxU(b)-1;delete b.ut;delete b.nu}
-buildShop();showMis();hud();carveUI();
+migrMis();buildShop();showMis();hud();carveUI();workUI();
 if(S.welcome){delete S.welcome;save();setTimeout(showWelcome,500)}
 setInterval(save,5000);addEventListener('pagehide',save);
 toast('¡Bienvenido a tu isla! Construye y recoge monedas');
@@ -1088,50 +1311,53 @@ toast('¡Bienvenido a tu isla! Construye y recoge monedas');
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const SB=(window.SUPA_URL&&window.SUPA_KEY&&!/PEGA_AQUI/.test(window.SUPA_URL)&&window.supabase)?window.supabase.createClient(window.SUPA_URL,window.SUPA_KEY):null;
 let ME=null,MYNAME='',lastJson='',writing=false,syncT=null,liveT=null,lastSig='',visT=null;
-const liveSig=()=>JSON.stringify([S.av,islNm(),S.lvl,S.isl,S.owned.length,S.b.map(b=>[b.id,b.x,b.y,b.u||0,b.r?1:0]),S.trash.map(r=>[r.x,r.y,r.t])]);
+const islsData=()=>{const o={};for(const i of S.owned){const l=i===S.isl?S.b:((S.other||{})[i]||{}).b||[];o[i]={b:l.filter(b=>IT[b.id]).map(b=>[b.id,b.x,b.y,b.u||0,b.r?1:0]),nm:islNm(i)}}return o};
+const liveSig=()=>JSON.stringify([S.owned.length,S.av,islNm(),S.lvl,S.isl,S.owned.length,S.b.map(b=>[b.id,b.x,b.y,b.u||0,b.r?1:0]),S.trash.map(r=>[r.x,r.y,r.t])]);
 async function liveSync(){if(!SB||!ME||writing)return;const sig=liveSig();if(sig===lastSig&&Date.now()-(liveSync.at||0)<45000)return;
-  try{const {error}=await SB.from('profiles').update({av:S.av||'tiki',iname:islNm(),lvl:S.lvl,app:appeal(),isl:S.isl,n:S.owned.length,b:S.b.map(b=>[b.id,b.x,b.y,b.u||0,b.r?1:0]),t:S.trash.map(r=>[r.x,r.y,r.t]),updated_at:new Date().toISOString()}).eq('id',ME);if(!error){lastSig=sig;liveSync.at=Date.now()}}catch(e){}}
+  try{const {error}=await SB.from('profiles').update({av:S.av||'tiki',iname:islNm(),isls:islsData(),lvl:S.lvl,app:appeal(),isl:S.isl,n:S.owned.length,b:S.b.map(b=>[b.id,b.x,b.y,b.u||0,b.r?1:0]),t:S.trash.map(r=>[r.x,r.y,r.t]),updated_at:new Date().toISOString()}).eq('id',ME);if(!error){lastSig=sig;liveSync.at=Date.now()}}catch(e){}}
 async function checkCleanups(){if(!SB||!ME)return;try{const {data,error}=await SB.from('cleanups').select('id,from_id,x,y').eq('to_id',ME);if(error||!data||!data.length)return;
   let n=0;for(const c of data){const i=S.trash.findIndex(r=>r.x===c.x&&r.y===c.y);if(i>=0){const r=S.trash[i];S.trash.splice(i,1);n++;const q=iso(r.x+.5,r.y+.5);FX.push({x:q.x,y:q.y-30,t:0,txt:'¡Limpio!',col:'#8ef27a'})}}
   await SB.from('cleanups').delete().in('id',data.map(c=>c.id));if(!n)return;save();hud();
   const ids=[...new Set(data.map(c=>c.from_id))];const {data:ps}=await SB.from('profiles').select('id,name').in('id',ids);const names=(ps||[]).map(p=>p.name).join(', ')||'Un amigo';
   toast(`${names} ha recogido ${n} ${n>1?'basuras':'basura'} de tu isla. ¡Gracias!`);liveSync()}catch(e){console.warn('limpiezas',e)}}
 const toEmail=n=>n.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]/g,'')+'@jugadores.palmeraresort.app';
-function applyState(o){S=o;S.b=(S.b||[]).filter(b=>IT[b.id]);S.trash=Array.isArray(S.trash)?S.trash:[];if(!(S.fruit>=0))S.fruit=10;if(!(S.isl>=0&&S.isl<ISLANDS.length))S.isl=0;if(!Array.isArray(S.owned))S.owned=[S.isl];if(!S.other||typeof S.other!=='object')S.other={};
+function applyState(o){S=o;if(typeof migrMis==='function')migrMis();S.b=(S.b||[]).filter(b=>IT[b.id]);S.trash=Array.isArray(S.trash)?S.trash:[];if(!(S.fruit>=0))S.fruit=10;if(!(S.isl>=0&&S.isl<ISLANDS.length))S.isl=0;if(!Array.isArray(S.owned))S.owned=[S.isl];if(!S.other||typeof S.other!=='object')S.other={};
   for(const b of S.b)if((b.u||0)>=maxU(b)){b.u=maxU(b)-1;delete b.ut;delete b.nu}applyIsland(S.isl);reocc();fixLayout();G=[];SH=[];FX=[];HELI=null;moving=null;tool=null;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}buildShop();showMis();hud()}
 async function cloudSave(){if(!SB||!ME||writing)return;const json=JSON.stringify(S);if(json===lastJson)return;writing=true;
   try{const now=new Date().toISOString();
     const r1=await SB.from('saves').upsert({id:ME,data:S,pt:S.pt||0,updated_at:now});if(r1.error)throw r1.error;
-    const r2=await SB.from('profiles').upsert({id:ME,name:MYNAME,av:S.av||'tiki',iname:islNm(),lvl:S.lvl,app:appeal(),isl:S.isl,n:S.owned.length,b:S.b.map(b=>[b.id,b.x,b.y,b.u||0,b.r?1:0]),t:S.trash.map(r=>[r.x,r.y,r.t]),updated_at:now});if(r2.error)throw r2.error;lastJson=json;lastSig=liveSig()}
+    const r2=await SB.from('profiles').upsert({id:ME,name:MYNAME,av:S.av||'tiki',iname:islNm(),isls:islsData(),lvl:S.lvl,app:appeal(),isl:S.isl,n:S.owned.length,b:S.b.map(b=>[b.id,b.x,b.y,b.u||0,b.r?1:0]),t:S.trash.map(r=>[r.x,r.y,r.t]),updated_at:now});if(r2.error)throw r2.error;lastJson=json;lastSig=liveSig()}
   catch(e){console.warn('nube',e)}writing=false}
 async function checkGifts(){if(!SB||!ME)return;try{const {data,error}=await SB.from('gifts').select('id,from_id,k,n').eq('to_id',ME);if(error||!data||!data.length)return;
   const ids=[...new Set(data.map(g=>g.from_id))];const {data:ps}=await SB.from('profiles').select('id,name').in('id',ids);const nm=id=>(ps||[]).find(p=>p.id===id)?.name||'Un amigo';
   for(const g of data){if(g.k==='shells')S.shells+=g.n;else S.fruit+=g.n}await SB.from('gifts').delete().in('id',data.map(g=>g.id));save();hud();
   modal(`<h2>¡Tienes regalos!</h2><div class="ul" style="padding-right:18px"><span class="burst"></span>${data.map(g=>`<p>${esc(nm(g.from_id))} te ha regalado ${g.n} ${g.k==='shells'?'conchas':'frutas'}</p>`).join('')}</div><div class="btns"><button class="b3 g" id="gOk">¡Gracias!</button></div>`);$('gOk').onclick=closeM}catch(e){console.warn('regalos',e)}}
-async function sendGift(fid,k,btn){const day=new Date().toDateString();S.gl=S.gl||{};if(S.gl[fid]===day){toast('Ya le has enviado un regalo hoy');return}
-  const {error}=await SB.from('gifts').insert({to_id:fid,from_id:ME,k,n:k==='shells'?2:5});if(error){toast('No se pudo enviar el regalo');return}S.gl[fid]=day;save();toast('¡Regalo enviado!');if(btn)btn.disabled=true}
-function drawSnap(cv,isl,blist){const d=ISLANDS[isl],im=THUMB[isl],c=cv.getContext('2d'),W=cv.width,H=cv.height,k=d.k,x0=ICTR.x-d.cx*k,y0=ICTR.y-d.cy*k,f=Math.min(W/(d.w*k),H/(d.h*k));
+const GIFT_CD=10*60e3,giftLeft=fid=>{const t=(S.gl||{})[fid];return typeof t==='number'?Math.max(0,t+GIFT_CD-Date.now()):0};
+async function sendGift(fid,k,btn){S.gl=S.gl||{};if(giftLeft(fid)>0){toast(`Podrás enviarle otro regalo en ${fmtT(giftLeft(fid))}`);return}
+  const {error}=await SB.from('gifts').insert({to_id:fid,from_id:ME,k,n:k==='shells'?2:5});if(error){toast('No se pudo enviar el regalo');return}S.gl[fid]=Date.now();save();toast('¡Regalo enviado! Podrás enviarle otro en 10 minutos');if(btn)btn.disabled=true}
+function drawSnap(cv,isl,blist,zm){const d=ISLANDS[isl],im=THUMB[isl],c=cv.getContext('2d'),W=cv.width,H=cv.height,k=d.k,x0=ICTR.x-d.cx*k,y0=ICTR.y-d.cy*k,f=Math.min(W/(d.w*k),H/(d.h*k))*(zm||1);
   const go=()=>{c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,W,H);c.translate(W/2,H/2);c.scale(f,f);c.translate(-(x0+d.w*k/2),-(y0+d.h*k/2));c.drawImage(im,x0,y0,d.w*k,d.h*k);
     const bs=(blist||[]).map(a=>({id:a[0],x:a[1],y:a[2],u:a[3],r:!!a[4]})).filter(b=>IT[b.id]).sort((a,b)=>(a.x+a.y+IT[a.id].sz)-(b.x+b.y+IT[b.id].sz));for(const b of bs)drawB(c,b,center(b),0,b.u,0);for(const t of (cv._t||[]))trashDraw(c,{x:t[0],y:t[1],t:t[2]})};
   if(im.complete)go();else im.onload=go;setTimeout(go,800)}
 const isOn=p=>p&&p.updated_at&&Date.now()-new Date(p.updated_at).getTime()<70000;
 function visTx(cv,isl){const d=ISLANDS[isl],k=d.k,x0=ICTR.x-d.cx*k,y0=ICTR.y-d.cy*k,f=Math.min(cv.width/(d.w*k),cv.height/(d.h*k));return q=>({x:(q.x-(x0+d.w*k/2))*f+cv.width/2,y:(q.y-(y0+d.h*k/2))*f+cv.height/2,f})}
 function showVisit(p){const me=p.id===ME;const day=new Date().toDateString();S.cl=S.cl&&S.cl.d===day?S.cl:{d:day};
-  modal(`<h2>Isla de ${esc(me?'ti':p.name)}</h2><img class="vav" src="ui/av_${AVS.includes(p.av)?p.av:'tiki'}.webp" alt=""><p style="margin:0 0 8px;font-weight:700">${esc(p.iname||ISLANDS[p.isl]?.name||'')} · nivel <span id="vL">${+p.lvl||1}</span> · atractivo <span id="vA">${+p.app||0}</span> · <span id="vOn"></span></p><canvas id="vis" width="900" height="600" style="width:100%;border-radius:12px;background:#2a8fc2;cursor:pointer"></canvas><p id="vT" style="margin:6px 0 0;font-weight:700"></p>${!me?`<div class="btns" style="margin-top:10px"><button class="b3 g" id="vS">Regalar 2 conchas</button><button class="b3 r" id="vF">Regalar 5 frutas</button></div>`:''}`);
-  $('parch').style.width='min(860px,100%)';const cv=$('vis');let cur=p;
+  modal(`<h2>Isla de ${esc(me?'ti':p.name)}</h2><img class="vav" src="ui/av_${AVS.includes(p.av)?p.av:'tiki'}.webp" alt=""><div class="vtabs" id="vTabs"></div><p style="margin:0 0 8px;font-weight:700"><span id="vN">${esc(p.iname||ISLANDS[p.isl]?.name||'')}</span> · nivel <span id="vL">${+p.lvl||1}</span> · atractivo <span id="vA">${+p.app||0}</span> · <span id="vOn"></span></p><canvas id="vis" width="900" height="600" style="width:100%;border-radius:12px;background:#2a8fc2;cursor:pointer"></canvas><p id="vT" style="margin:6px 0 0;font-weight:700"></p>${!me?`<div class="btns" style="margin-top:10px"><button class="b3 g" id="vS">Regalar 2 conchas</button><button class="b3 r" id="vF">Regalar 5 frutas</button></div>`:''}`);
+  $('parch').style.width='min(860px,100%)';const cv=$('vis');let cur=p,sel=p.isl||0;
+  const tabs=()=>{const L=cur.isls&&Object.keys(cur.isls).length?Object.keys(cur.isls).map(Number):[cur.isl||0];L.sort((a,b)=>(ISLANDS[a].tier||1)-(ISLANDS[b].tier||1)||a-b);$('vTabs').innerHTML=L.length>1?L.map(i=>`<button class="vtab${i===sel?' on':''}" data-vi="${i}">${esc((cur.isls&&cur.isls[i]&&cur.isls[i].nm)||ISLANDS[i].name)}${i===(cur.isl||0)?' <i>📍</i>':''}</button>`).join(''):'';$('vTabs').querySelectorAll('[data-vi]').forEach(b=>b.onclick=()=>{sel=+b.dataset.vi;draw()})};
   const info=()=>{const on=isOn(cur),nt=(cur.t||[]).length,left=5-(S.cl[cur.id]||0);$('vOn').innerHTML=on?'<i class="ondot"></i>Jugando ahora · en directo':'Desconectado · última vez '+(cur.updated_at?new Date(cur.updated_at).toLocaleString('es-ES',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'—');
     $('vL').textContent=+cur.lvl||1;$('vA').textContent=+cur.app||0;
     $('vT').textContent=me?(nt?`Tu isla tiene ${nt} ${nt>1?'basuras':'basura'}.`:'Tu isla está limpia.'):nt?(left>0?`Toca la basura para recogerla (+2 monedas cada una). Hoy puedes recoger ${left} más en esta isla.`:'Ya has recogido 5 basuras hoy en esta isla. ¡Vuelve mañana!'):'¡Su isla está limpia!'};
-  const draw=()=>{cv._t=cur.t||[];drawSnap(cv,cur.isl||0,cur.b);info()};draw();
+  const draw=()=>{const here=sel===(cur.isl||0);cv._t=here?cur.t||[]:[];drawSnap(cv,sel,here?cur.b:((cur.isls||{})[sel]||{}).b||[]);$('vN').textContent=here?(((cur.isls||{})[sel]||{}).nm||cur.iname||ISLANDS[sel].name):(((cur.isls||{})[sel]||{}).nm||ISLANDS[sel].name)+' (aquí no está ahora)';tabs();info()};draw();
   clearInterval(visT);visT=setInterval(async()=>{if(!$('modal').classList.contains('on')||$('vis')!==cv){clearInterval(visT);return}
-    const {data}=await SB.from('profiles').select('id,name,av,iname,lvl,app,isl,n,b,t,updated_at').eq('id',p.id).maybeSingle();if(data&&$('vis')===cv){const ch=JSON.stringify([data.b,data.t,data.isl])!==JSON.stringify([cur.b,cur.t,cur.isl]);cur=data;if(ch)draw();else info()}},4000);
-  if(!me)cv.onclick=async e=>{const r=cv.getBoundingClientRect(),mx=(e.clientX-r.left)*cv.width/r.width,my=(e.clientY-r.top)*cv.height/r.height,T=visTx(cv,cur.isl||0);
+    const {data}=await SB.from('profiles').select('id,name,av,iname,isls,lvl,app,isl,n,b,t,updated_at').eq('id',p.id).maybeSingle();if(data&&$('vis')===cv){const ch=JSON.stringify([data.b,data.t,data.isl,data.isls])!==JSON.stringify([cur.b,cur.t,cur.isl,cur.isls]);if(data.isl!==cur.isl&&sel===cur.isl)sel=data.isl;cur=data;if(ch)draw();else info()}},4000);
+  if(!me)cv.onclick=async e=>{if(sel!==(cur.isl||0))return;const r=cv.getBoundingClientRect(),mx=(e.clientX-r.left)*cv.width/r.width,my=(e.clientY-r.top)*cv.height/r.height,T=visTx(cv,cur.isl||0);
     let best=-1,bd=1e9;(cur.t||[]).forEach((t,i)=>{const q=T(iso(t[0]+.5,t[1]+.5)),dx=mx-q.x,dy=my-(q.y-16*q.f),d=dx*dx+dy*dy;if(d<bd){bd=d;best=i}});
     if(best<0)return;const q=T({x:0,y:0});if(Math.sqrt(bd)>Math.max(26,34*q.f))return;
     if((S.cl[cur.id]||0)>=5){toast('Ya has recogido 5 basuras hoy en esta isla');return}
     const t=cur.t[best];cur.t=cur.t.filter((_,i)=>i!==best);draw();
     const {error}=await SB.from('cleanups').insert({to_id:cur.id,from_id:ME,x:t[0],y:t[1]});if(error){toast('No se pudo recoger la basura');return}
-    S.cl[cur.id]=(S.cl[cur.id]||0)+1;S.coins+=2;S.cleaned=(S.cleaned||0)+1;gain(3);save();hud();info();toast(`¡Has recogido basura en la isla de ${cur.name}! +2 monedas`)};
+    S.cl[cur.id]=(S.cl[cur.id]||0)+1;S.coins+=2;S.cleaned=(S.cleaned||0)+1;icAdd('cleaned',1);gain(3);save();hud();info();toast(`¡Has recogido basura en la isla de ${cur.name}! +2 monedas`)};
   if($('vS')){$('vS').onclick=()=>sendGift(p.id,'shells',$('vS'));$('vF').onclick=()=>sendGift(p.id,'fruit',$('vF'))}}
 function showLogin(mode='in'){
   modal(`<h2>${mode==='in'?'Entrar':'Crear cuenta'}</h2><p style="margin:0 0 10px;font-weight:700">${mode==='in'?'Entra con tu nombre de jugador para guardar tu partida y jugar con tus amigos.':'Elige un nombre de jugador y una contraseña. Tu partida actual se guardará en tu cuenta.'}</p>
@@ -1155,10 +1381,10 @@ function updAcc(){$('friendsBtn').querySelector('span').textContent=ME?'Amigos':
 async function showFriends(){if(!SB){modal(`<h2>Amigos</h2><p style="font-weight:700">El juego todavía no está conectado a Supabase. Sigue la guía para pegar tus claves en config.js.</p>`);return}
   if(!ME){showLogin('in');return}
   modal(`<h2>Amigos</h2><p>Cargando jugadores…</p>`);await cloudSave();
-  const {data:ps,error}=await SB.from('profiles').select('id,name,av,iname,lvl,app,isl,n,b,t,updated_at').order('lvl',{ascending:false}).order('app',{ascending:false}).limit(50);
+  const {data:ps,error}=await SB.from('profiles').select('id,name,av,iname,isls,lvl,app,isl,n,b,t,updated_at').order('lvl',{ascending:false}).order('app',{ascending:false}).limit(50);
   if(error){modal(`<h2>Amigos</h2><p>No se han podido cargar los jugadores. Inténtalo de nuevo.</p>`);return}
   const day=new Date().toDateString();S.gl=S.gl||{};
-  modal(`<h2>Amigos</h2><p style="margin:0 0 8px;font-weight:700">Clasificación de resorts · has entrado como ${esc(MYNAME)}</p><div class="flist">${ps.map((p,i)=>`<div class="frow${p.id===ME?' me':''}"><span class="pos">${i+1}</span><div class="fav"><img src="ui/av_${AVS.includes(p.av)?p.av:'tiki'}.webp" alt=""><span><span class="nm">${p.id!==ME&&isOn(p)?'<i class="ondot" title="Jugando ahora"></i>':''}${esc(p.id===ME?'Tú':p.name)}</span><small>Nivel ${+p.lvl||1} · atractivo ${+p.app||0} · ${+p.n||1} ${(+p.n||1)>1?'islas':'isla'}</small></span></div><div class="acts"><button class="b3 g" data-v="${i}">Visitar</button>${p.id!==ME?`<button class="b3 r" data-g="${i}" ${S.gl[p.id]===day?'disabled':''}>Regalar</button>`:''}</div></div>`).join('')}</div>
+  modal(`<h2>Amigos</h2><p style="margin:0 0 8px;font-weight:700">Clasificación de resorts · has entrado como ${esc(MYNAME)}</p><div class="flist">${ps.map((p,i)=>`<div class="frow${p.id===ME?' me':''}"><span class="pos">${i+1}</span><div class="fav"><img src="ui/av_${AVS.includes(p.av)?p.av:'tiki'}.webp" alt=""><span><span class="nm">${p.id!==ME&&isOn(p)?'<i class="ondot" title="Jugando ahora"></i>':''}${esc(p.id===ME?'Tú':p.name)}</span><small>Nivel ${+p.lvl||1} · atractivo ${+p.app||0} · ${+p.n||1} ${(+p.n||1)>1?'islas':'isla'}</small></span></div><div class="acts"><button class="b3 g" data-v="${i}">Visitar</button>${p.id!==ME?`<button class="b3 r" data-g="${i}" ${giftLeft(p.id)>0?'disabled':''}>${giftLeft(p.id)>0?fmtT(giftLeft(p.id)):'Regalar'}</button>`:''}</div></div>`).join('')}</div>
   ${ps.length<2?'<p style="margin-top:10px">Aún no hay más jugadores. ¡Invita a tus amigos con el enlace de abajo!</p>':''}<div class="invbox"><b>Invita a tus amigos</b><span>Mándales este enlace para que se creen una cuenta y aparezcan aquí:</span><div class="invrow"><input id="invurl" readonly value="${location.origin}/"><button class="b3 g" id="invcp">Copiar</button></div>${navigator.share?'<button class="b3 g" id="invsh" style="margin-top:6px">Compartir por WhatsApp, etc.</button>':''}</div><div class="btns" style="margin-top:12px"><button class="b3 r" id="lout" style="font-size:14px;padding:4px 14px;min-height:34px">Cerrar sesión</button></div>`);
   $('parch').querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>showVisit(ps[+b.dataset.v]));
   $('parch').querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>sendGift(ps[+b.dataset.g].id,rnd()<.5?'shells':'fruit',b));
